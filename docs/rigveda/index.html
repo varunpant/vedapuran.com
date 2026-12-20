@@ -1,61 +1,90 @@
 <!doctype html>
-<html class="no-js" lang="">
-
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>RigVeda App | Ios </title>
-  <meta name="description" content="rigveda app.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="../css/app.css">
+  <title>Rigveda for iPhone: Sanskrit hymns with Hindi and English</title>
+  <meta name="description" content="The Rigveda app for iPhone: every hymn in Sanskrit with its Hindi meaning, or in transliteration with an English translation. Browse by mandala and sukta, bookmark hymns, choose your text size.">
+  <link rel="canonical" href="https://vedapuran.com/rigveda/">
+  <meta name="theme-color" content="#5B1616">
+  <meta name="apple-itunes-app" content="app-id=1480430857">
 
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://vedapuran.com/rigveda/">
+  <meta property="og:title" content="Rigveda for iPhone">
+  <meta property="og:description" content="Every hymn of the Rigveda in Sanskrit, with Hindi and English.">
+  <meta property="og:image" content="https://vedapuran.com/vid/rigveda-poster.jpg">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+
+  <link rel="preload" href="../fonts/tiro-sanskrit.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/vedapuran.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MobileApplication",
+    "name": "Rigveda",
+    "alternateName": "ऋग्वेद",
+    "operatingSystem": "iOS",
+    "applicationCategory": "BookApplication",
+    "inLanguage": ["sa", "hi", "en"],
+    "url": "https://vedapuran.com/rigveda/",
+    "installUrl": "https://apps.apple.com/app/rigveda/id1480430857"
+  }
+  </script>
 </head>
 
 <body>
-  <!--[if IE]>
-    <p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="https://browsehappy.com/">upgrade your browser</a> to improve your experience and security.</p>
-  <![endif]-->
-  <main>
+  <nav class="crumb" aria-label="Site">
+    <a href="../" lang="sa" title="Vedapuran home">वेद पुराण</a>
+  </nav>
 
-  <div id="app_bg">
-      <div id="app_container">
-      <video id="vid" height="100%"  autoplay>
-        <source src="../vid/rigveda.mp4" type="video/mp4">
-        
-      </video>
-
-      </div>
-      <a href="https://apps.apple.com/us/app/rigveda/id1480430857">
-            <img border="0" alt="W3Schools" src="../img/app-store-badge/512x512.png" width="100" height="100">
+  <main class="app">
+    <div class="app-intro">
+      <h1 lang="sa">ऋग्वेद<span class="latin" lang="en">Rigveda for iPhone</span></h1>
+      <p class="opening" lang="sa">अग्निमीळे पुरोहितं यज्ञस्य देवमृत्विजम्</p>
+      <p class="lede">The hymns of the oldest Veda, in Sanskrit with Hindi and English, to read anywhere.</p>
+      <a class="store" href="https://apps.apple.com/app/rigveda/id1480430857">
+        <img src="../img/app-store-badge/badge.png" alt="Download on the App Store" width="512" height="162">
       </a>
-  </div>
+    </div>
 
+    <figure class="phone">
+      <video autoplay muted loop playsinline preload="metadata"
+             poster="../vid/rigveda-poster.jpg" width="886" height="1920"
+             aria-label="The app in use: reading a hymn, switching between English and Sanskrit, using the menu and changing the text size">
+        <source src="../vid/rigveda.mp4" type="video/mp4">
+      </video>
+    </figure>
+
+    <div class="app-detail">
+      <ul class="features palm">
+        <li>Read each hymn in Sanskrit with its Hindi meaning, or in transliteration with an English translation.</li>
+        <li>Browse by mandala and sukta, with each hymn’s deity beside it.</li>
+        <li>Bookmark a hymn to come back to it.</li>
+        <li>Choose small, medium or large text, and tap the right edge to turn the page.</li>
+      </ul>
+    </div>
   </main>
-  
-     
 
-   
+  <footer>
+    <a href="../">Vedapuran</a>
+    <a href="privacy.html">Privacy</a>
+  </footer>
 
-
-  <!-- Google Analytics: change UA-XXXXX-Y to be your site's ID. -->
   <script>
-    window.ga = function () { ga.q.push(arguments) }; ga.q = []; ga.l = +new Date;
-    ga('create', 'UA-XXXXX-Y', 'auto'); ga('set', 'transport', 'beacon'); ga('send', 'pageview')
+    // Respect reduced motion: hold the demo still and let the reader start it.
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      var v = document.querySelector("video");
+      v.removeAttribute("autoplay");
+      v.pause();
+      v.controls = true;
+    }
   </script>
-
-
-
-  <script src="https://www.google-analytics.com/analytics.js" async></script>
-<script>
-    var promise = document.querySelector('video').play();
-
-if (promise !== undefined) {
-  promise.then(_ => {
-    // Autoplay started!
-  }).catch(error => {
-     vid.setAttribute("controls","controls")   
-  });
-}
-</script>
 </body>
-
 </html>

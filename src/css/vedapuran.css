@@ -1,0 +1,409 @@
+/* vedapuran.com: the hub page and the Rigveda app page.
+   The works are drawn as palm-leaf manuscript leaves (a pothi). */
+
+/* Tiro Devanagari Sanskrit (SIL OFL), self-hosted and subset to the
+   characters these pages use. Re-cut with tools/cut_font.py after any
+   copy change, or new letters fall back to another face. */
+@font-face {
+  font-family: "Tiro Sanskrit";
+  src: url("../fonts/tiro-sanskrit.woff2") format("woff2");
+  font-display: swap;
+}
+
+:root {
+  --kumkum: #5B1616;
+  --kumkum-deep: #3F0D0D;
+  --gold: #E0B04A;
+  --leaf: #E9CF94;
+  --leaf-edge: #CFAE6A;
+  --ink: #2A1709;
+  --sindoor: #B3261E;
+  --kesari: #F39A1E;
+  --leaf-soft: rgba(233, 207, 148, .9);
+  --leaf-dim: rgba(233, 207, 148, .8);
+  --serif: "Tiro Sanskrit", "Noto Serif Devanagari", "Kohinoor Devanagari", Georgia, serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--serif);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--leaf);
+  background:
+    radial-gradient(ellipse 90% 60% at 50% 0%, #6E1C1A 0%, transparent 70%),
+    var(--kumkum);
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: clamp(3rem, 10vh, 6.5rem) 1.25rem 3rem;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--kesari);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* ---- palm leaf: the one surface everything is written on ------- */
+
+.palm {
+  color: var(--ink);
+  /* The fibre that runs the length of a leaf. */
+  background:
+    repeating-linear-gradient(0deg, rgba(120, 80, 20, .05) 0 1px, transparent 1px 5px),
+    linear-gradient(180deg, #F0DAA5 0%, var(--leaf) 45%, #DFC07F 100%);
+  box-shadow:
+    inset 0 0 0 1px var(--leaf-edge),
+    0 1px 0 rgba(255, 240, 200, .25),
+    0 14px 24px -14px rgba(0, 0, 0, .55);
+}
+
+/* ---- hub: the name ---------------------------------------------- */
+
+.masthead { text-align: center; margin-bottom: clamp(2.5rem, 7vh, 4rem); }
+
+.masthead h1 {
+  margin: 0;
+  font-weight: 400;
+  font-size: clamp(3rem, 11vw, 4.75rem);
+  line-height: 1.15;
+  color: var(--gold);
+}
+
+.latin {
+  display: block;
+  margin-top: .35rem;
+  font-size: 1.125rem;
+  letter-spacing: .04em;
+  color: var(--leaf-dim);
+}
+
+.lede {
+  max-width: 34rem;
+  margin: 1.25rem auto 0;
+  color: var(--leaf-soft);
+}
+
+/* ---- hub: the pothi, one leaf per work -------------------------- */
+
+.pothi {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.leaf { position: relative; }
+
+.card {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: clamp(1.25rem, 4vw, 2.5rem);
+  align-items: center;
+  padding: 1.5rem clamp(3.25rem, 9vw, 5.5rem);
+  /* Rounded ends, like a cut palm leaf. */
+  border-radius: 2.5rem / 50%;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+/* The two red margin rules a scribe ruled near each end. */
+.card::before,
+.card::after {
+  content: "";
+  position: absolute;
+  top: 14%;
+  bottom: 14%;
+  width: 5px;
+  border-left: 1px solid var(--sindoor);
+  border-right: 1px solid var(--sindoor);
+  opacity: .7;
+  pointer-events: none;
+}
+.card::before { left: clamp(2rem, 6vw, 3.5rem); }
+.card::after  { right: clamp(2rem, 6vw, 3.5rem); }
+
+/* The string holes, through which the bundle is tied. */
+.leaf::before,
+.leaf::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  width: .7rem;
+  height: .7rem;
+  margin-top: -.35rem;
+  border-radius: 50%;
+  background: var(--kumkum-deep);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, .6);
+  pointer-events: none;
+  transition: transform .25s ease;
+}
+.leaf::before { left: clamp(1rem, 3vw, 1.6rem); }
+.leaf::after  { right: clamp(1rem, 3vw, 1.6rem); }
+
+.leaf:hover::before,
+.leaf:hover::after,
+.leaf:hover .card { transform: translateY(-3px); }
+.leaf:hover .card {
+  box-shadow:
+    inset 0 0 0 1px var(--leaf-edge),
+    0 1px 0 rgba(255, 240, 200, .25),
+    0 22px 30px -16px rgba(0, 0, 0, .6);
+}
+
+/* The leaf's main link covers the whole leaf; any other link sits above it. */
+.stretch::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+.stretch:focus-visible { outline: none; }
+.card:has(.stretch:focus-visible) {
+  outline: 3px solid var(--kesari);
+  outline-offset: 4px;
+}
+
+.title {
+  grid-row: span 3;
+  margin: 0;
+  padding-right: clamp(1.25rem, 4vw, 2.5rem);
+  border-right: 1px solid rgba(42, 23, 9, .2);
+  font-weight: 400;
+  font-size: clamp(1.9rem, 5vw, 2.45rem);
+  line-height: 1.2;
+  color: var(--sindoor);
+  white-space: nowrap;
+  /* One width for every title, so the dividers line up down the bundle. */
+  min-width: 5em;
+}
+
+.opening {
+  margin: 0;
+  font-size: clamp(1.15rem, 2.6vw, 1.35rem);
+  line-height: 1.5;
+}
+
+.about {
+  margin: .3rem 0 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: rgba(42, 23, 9, .78);
+}
+.about strong { font-weight: 400; color: var(--ink); }
+
+/* Where to read it: the web, the App Store, or both. */
+.ways {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .6rem 1.25rem;
+  margin: .85rem 0 0;
+}
+.ways a { position: relative; z-index: 2; }
+.ways .stretch { position: static; }
+.read {
+  color: var(--sindoor);
+  font-size: 1.0625rem;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.leaf:hover .read { text-decoration-thickness: 2px; }
+.ways .badge { display: block; line-height: 0; }
+.ways .badge img { display: block; height: 2.5rem; width: auto; }
+.ways a:not(.stretch):focus-visible { outline-offset: 3px; }
+
+/* ---- app page ---------------------------------------------------- */
+
+.crumb {
+  width: 100%;
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 1.25rem 1.25rem 0;
+}
+.crumb a {
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--gold);
+  text-decoration: none;
+}
+.crumb a:hover { color: #F0C868; }
+
+main.app {
+  max-width: 64rem;
+  padding-top: clamp(2rem, 7vh, 4.5rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "intro  phone"
+    "detail phone";
+  column-gap: clamp(2rem, 6vw, 5rem);
+  align-content: start;
+}
+
+.app-intro  { grid-area: intro; align-self: end; }
+.app-detail { grid-area: detail; align-self: start; }
+.phone      { grid-area: phone; align-self: center; }
+
+.app h1 {
+  margin: 0;
+  font-weight: 400;
+  font-size: clamp(3rem, 9vw, 4.5rem);
+  line-height: 1.1;
+  color: var(--gold);
+}
+
+.app .opening {
+  margin-top: 1rem;
+  color: var(--leaf);
+  font-size: clamp(1.25rem, 3vw, 1.5rem);
+}
+
+.app .lede {
+  margin: .75rem 0 0;
+  max-width: 30rem;
+}
+
+.store {
+  display: inline-block;
+  margin-top: 1.5rem;
+  line-height: 0;
+}
+.store img { display: block; width: auto; height: 3.25rem; }
+
+.features {
+  margin: 2.25rem 0 0;
+  padding: 1.5rem 1.75rem 1.5rem 2.5rem;
+  list-style: none;
+  border-radius: 1.25rem;
+  position: relative;
+  max-width: 32rem;
+}
+/* The scribe's margin rule, down the left of the leaf. */
+.features::before {
+  content: "";
+  position: absolute;
+  top: 1.25rem;
+  bottom: 1.25rem;
+  left: 1.1rem;
+  width: 5px;
+  border-left: 1px solid var(--sindoor);
+  border-right: 1px solid var(--sindoor);
+  opacity: .7;
+}
+.features li {
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+.features li + li {
+  margin-top: .7rem;
+  padding-top: .7rem;
+  border-top: 1px solid rgba(42, 23, 9, .14);
+}
+
+.phone {
+  width: clamp(15rem, 26vw, 18.5rem);
+  margin: 0;
+  padding: .6rem;
+  border-radius: 2.6rem;
+  background: #1C0808;
+  box-shadow:
+    inset 0 0 0 1px rgba(224, 176, 74, .45),
+    0 30px 50px -24px rgba(0, 0, 0, .7);
+}
+.phone video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 886 / 1920;
+  border-radius: 2rem;
+  background: #FAF6EC;
+  object-fit: cover;
+}
+
+/* ---- footer ------------------------------------------------------ */
+
+footer {
+  padding: 1.5rem 1.25rem 2rem;
+  text-align: center;
+  font-size: .9375rem;
+  color: var(--leaf-dim);
+}
+footer a { color: inherit; text-underline-offset: 3px; }
+footer a:hover { color: var(--gold); }
+footer a + a { margin-left: 1.5rem; }
+
+/* ---- one moment: the leaves settle onto the bundle --------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .leaf { animation: settle .7s cubic-bezier(.2, .7, .2, 1) both; }
+  .leaf:nth-child(2) { animation-delay: .12s; }
+  @keyframes settle {
+    from { opacity: 0; transform: translateY(-14px); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card, .leaf::before, .leaf::after { transition: none; }
+}
+
+/* ---- responsive -------------------------------------------------- */
+
+/* App page: one column, the phone between the pitch and the detail. */
+@media (max-width: 48rem) {
+  main.app {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "intro"
+      "phone"
+      "detail";
+    text-align: center;
+  }
+  .app .lede { margin-left: auto; margin-right: auto; }
+  .phone {
+    justify-self: center;
+    width: min(17rem, 72vw);
+    margin-top: 2.5rem;
+  }
+  .features { margin-left: auto; margin-right: auto; text-align: left; }
+}
+
+/* Hub: on a phone the title sits above the opening line. */
+@media (max-width: 34rem) {
+  .card {
+    grid-template-columns: 1fr;
+    row-gap: .35rem;
+    padding: 1.4rem 3.4rem 1.5rem;
+    border-radius: 2rem / 30%;
+  }
+  .title {
+    grid-row: auto;
+    min-width: 0;
+    padding: 0 0 .4rem;
+    border-right: 0;
+    border-bottom: 1px solid rgba(42, 23, 9, .2);
+  }
+}
+
+/* ---- 404 --------------------------------------------------------- */
+
+.missing { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.missing .lede + .lede { margin-top: .5rem; }
+.missing a { color: var(--gold); text-underline-offset: 3px; }
+.missing a:hover { color: #F0C868; }

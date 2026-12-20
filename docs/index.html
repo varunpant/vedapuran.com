@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Vedapuran: the Bhagavad Gita and the Rigveda</title>
-  <meta name="description" content="Read Hindu scripture in the original Sanskrit: all 701 verses of the Bhagavad Gita online with Hindi and English translation, and the Rigveda app for iPhone.">
+  <meta name="description" content="Read Hindu scripture in the original Sanskrit: all 701 verses of the Bhagavad Gita with Hindi and English translation, online or in the app for iPhone and iPad, and the Rigveda app for iPhone.">
   <link rel="canonical" href="https://vedapuran.com/">
   <meta name="theme-color" content="#5B1616">
 
@@ -14,8 +14,9 @@
   <meta property="og:description" content="Hindu scripture in the original Sanskrit, with Hindi and English.">
   <meta name="twitter:card" content="summary">
 
-  <link rel="icon" href="favicon.ico" sizes="any">
-  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
 
   <link rel="preload" href="fonts/tiro-sanskrit.woff2" as="font" type="font/woff2" crossorigin>
@@ -29,265 +30,51 @@
     "url": "https://vedapuran.com/",
     "hasPart": [
       {"@type": "Book", "name": "Bhagavad Gita", "inLanguage": ["sa", "hi", "en"], "url": "https://vedapuran.com/bhagwadgita/"},
-      {"@type": "MobileApplication", "name": "Rigveda", "operatingSystem": "iOS", "applicationCategory": "BookApplication", "url": "https://apps.apple.com/us/app/rigveda/id1480430857"}
+      {"@type": "MobileApplication", "name": "Gita - Bhagavad Gita", "operatingSystem": "iOS", "applicationCategory": "BookApplication", "url": "https://apps.apple.com/app/gita-bhagavad-gita/id6808530056"},
+      {"@type": "MobileApplication", "name": "Rigveda", "operatingSystem": "iOS", "applicationCategory": "BookApplication", "url": "https://apps.apple.com/app/rigveda/id1480430857"}
+    ], "url": "https://vedapuran.com/bhagwadgita/"},
+      {"@type": "MobileApplication", "name": "Rigveda", "operatingSystem": "iOS", "applicationCategory": "BookApplication", "url": "https://vedapuran.com/rigveda/"}
     ]
   }
   </script>
 
-  <style>
-    /* Tiro Devanagari Sanskrit (SIL OFL), self-hosted and subset to the
-       characters this page uses. Re-subset if the copy changes. */
-    @font-face {
-      font-family: "Tiro Sanskrit";
-      src: url("fonts/tiro-sanskrit.woff2") format("woff2");
-      font-display: swap;
-    }
-
-    :root {
-      --kumkum: #5B1616;
-      --kumkum-deep: #3F0D0D;
-      --gold: #E0B04A;
-      --leaf: #E9CF94;
-      --leaf-edge: #CFAE6A;
-      --ink: #2A1709;
-      --sindoor: #B3261E;
-      --kesari: #F39A1E;
-      --serif: "Tiro Sanskrit", "Noto Serif Devanagari", "Kohinoor Devanagari", Georgia, serif;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; }
-
-    html { -webkit-text-size-adjust: 100%; }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      min-height: 100svh;
-      display: flex;
-      flex-direction: column;
-      font-family: var(--serif);
-      font-size: 1.125rem;
-      line-height: 1.6;
-      color: var(--leaf);
-      background:
-        radial-gradient(ellipse 90% 60% at 50% 0%, #6E1C1A 0%, transparent 70%),
-        var(--kumkum);
-    }
-
-    main {
-      flex: 1;
-      width: 100%;
-      max-width: 52rem;
-      margin: 0 auto;
-      padding: clamp(3rem, 10vh, 6.5rem) 1.25rem 3rem;
-    }
-
-    /* ---- the name ------------------------------------------------ */
-
-    header { text-align: center; margin-bottom: clamp(2.5rem, 7vh, 4rem); }
-
-    h1 {
-      margin: 0;
-      font-weight: 400;
-      font-size: clamp(3rem, 11vw, 4.75rem);
-      line-height: 1.15;
-      color: var(--gold);
-    }
-    h1 .latin {
-      display: block;
-      margin-top: .35rem;
-      font-size: 1.125rem;
-      letter-spacing: .04em;
-      color: rgba(233, 207, 148, .75);
-    }
-
-    .lede {
-      max-width: 34rem;
-      margin: 1.25rem auto 0;
-      color: rgba(233, 207, 148, .9);
-    }
-
-    /* ---- the pothi: one palm leaf per work ----------------------- */
-
-    .pothi {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: grid;
-      gap: 1.25rem;
-    }
-
-    .leaf { position: relative; }
-
-    .leaf a {
-      position: relative;
-      display: grid;
-      grid-template-columns: auto 1fr;
-      column-gap: clamp(1.25rem, 4vw, 2.5rem);
-      align-items: center;
-      padding: 1.5rem clamp(3.25rem, 9vw, 5.5rem);
-      color: var(--ink);
-      text-decoration: none;
-      /* Rounded ends, like a cut palm leaf, and the fibre that runs its length. */
-      border-radius: 2.5rem / 50%;
-      background:
-        repeating-linear-gradient(0deg, rgba(120, 80, 20, .05) 0 1px, transparent 1px 5px),
-        linear-gradient(180deg, #F0DAA5 0%, var(--leaf) 45%, #DFC07F 100%);
-      box-shadow:
-        inset 0 0 0 1px var(--leaf-edge),
-        0 1px 0 rgba(255, 240, 200, .25),
-        0 14px 24px -14px rgba(0, 0, 0, .55);
-      transition: transform .25s ease, box-shadow .25s ease;
-    }
-
-    /* The two red margin rules a scribe ruled near each end. */
-    .leaf a::before,
-    .leaf a::after {
-      content: "";
-      position: absolute;
-      top: 14%;
-      bottom: 14%;
-      width: 5px;
-      border-left: 1px solid var(--sindoor);
-      border-right: 1px solid var(--sindoor);
-      opacity: .7;
-    }
-    .leaf a::before { left: clamp(2rem, 6vw, 3.5rem); }
-    .leaf a::after  { right: clamp(2rem, 6vw, 3.5rem); }
-
-    /* The string holes, through which the bundle is tied. */
-    .leaf::before,
-    .leaf::after {
-      content: "";
-      position: absolute;
-      z-index: 1;
-      top: 50%;
-      width: .7rem;
-      height: .7rem;
-      margin-top: -.35rem;
-      border-radius: 50%;
-      background: var(--kumkum-deep);
-      box-shadow: inset 0 1px 2px rgba(0, 0, 0, .6);
-      pointer-events: none;
-      transition: transform .25s ease;
-    }
-    .leaf::before { left: clamp(1rem, 3vw, 1.6rem); }
-    .leaf::after  { right: clamp(1rem, 3vw, 1.6rem); }
-
-    .leaf:hover::before,
-    .leaf:hover::after,
-    .leaf a:hover { transform: translateY(-3px); }
-    .leaf a:hover {
-      box-shadow:
-        inset 0 0 0 1px var(--leaf-edge),
-        0 1px 0 rgba(255, 240, 200, .25),
-        0 22px 30px -16px rgba(0, 0, 0, .6);
-    }
-    .leaf a:focus-visible {
-      outline: 3px solid var(--kesari);
-      outline-offset: 4px;
-    }
-
-    .title {
-      grid-row: span 2;
-      margin: 0;
-      padding-right: clamp(1.25rem, 4vw, 2.5rem);
-      border-right: 1px solid rgba(42, 23, 9, .2);
-      font-weight: 400;
-      line-height: 1.2;
-      color: var(--sindoor);
-      white-space: nowrap;
-      /* One width for every title, so the dividers line up down the bundle. */
-      min-width: 5em;
-      font-size: clamp(1.9rem, 5vw, 2.45rem);
-    }
-
-    .opening {
-      margin: 0;
-      font-size: clamp(1.15rem, 2.6vw, 1.35rem);
-      line-height: 1.5;
-    }
-
-    .about {
-      margin: .3rem 0 0;
-      font-size: 1rem;
-      line-height: 1.5;
-      color: rgba(42, 23, 9, .78);
-    }
-    .about strong { font-weight: 400; color: var(--ink); }
-
-    /* ---- footer -------------------------------------------------- */
-
-    footer {
-      padding: 1.5rem 1.25rem 2rem;
-      text-align: center;
-      font-size: .9375rem;
-      color: rgba(233, 207, 148, .8);
-    }
-    footer a { color: inherit; text-underline-offset: 3px; }
-    footer a:hover { color: var(--gold); }
-    footer a:focus-visible { outline: 2px solid var(--kesari); outline-offset: 3px; }
-
-    /* ---- one moment: the leaves settle onto the bundle ------------ */
-
-    @media (prefers-reduced-motion: no-preference) {
-      .leaf { animation: settle .7s cubic-bezier(.2, .7, .2, 1) both; }
-      .leaf:nth-child(2) { animation-delay: .12s; }
-      @keyframes settle {
-        from { opacity: 0; transform: translateY(-14px); }
-      }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .leaf a, .leaf::before, .leaf::after { transition: none; }
-    }
-
-    /* ---- narrow screens: the title sits above the line ------------ */
-
-    @media (max-width: 34rem) {
-      .leaf a {
-        grid-template-columns: 1fr;
-        row-gap: .35rem;
-        padding: 1.4rem 3.4rem 1.5rem;
-        border-radius: 2rem / 30%;
-      }
-      .title {
-        grid-row: auto;
-        padding: 0 0 .4rem;
-        border-right: 0;
-        border-bottom: 1px solid rgba(42, 23, 9, .2);
-        min-width: 0;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="css/vedapuran.css">
 </head>
 
 <body>
   <main>
-    <header>
+    <header class="masthead">
       <h1 lang="sa">वेद पुराण<span class="latin" lang="en">Vedapuran</span></h1>
       <p class="lede">Hindu scripture in the original Sanskrit, with Hindi and English beside it.</p>
     </header>
 
     <ul class="pothi">
       <li class="leaf">
-        <a href="bhagwadgita/">
+        <div class="card palm">
           <h2 class="title" lang="sa">भगवद्गीता</h2>
           <p class="opening" lang="sa">धर्मक्षेत्रे कुरुक्षेत्रे समवेता युयुत्सवः</p>
-          <p class="about"><strong>Bhagavad Gita.</strong> All 701 verses, with translation and commentary. Read online.</p>
-        </a>
+          <p class="about"><strong>Bhagavad Gita.</strong> All 701 verses, with translation and commentary.</p>
+          <p class="ways">
+            <a class="read stretch" href="bhagwadgita/">Read online</a>
+            <a class="badge" href="https://apps.apple.com/app/gita-bhagavad-gita/id6808530056"><img src="img/app-store-badge/badge.png" alt="Get the Bhagavad Gita app on the App Store" width="512" height="162"></a>
+          </p>
+        </div>
       </li>
       <li class="leaf">
-        <a href="rigveda/index.html">
+        <div class="card palm">
           <h2 class="title" lang="sa">ऋग्वेद</h2>
           <p class="opening" lang="sa">अग्निमीळे पुरोहितं यज्ञस्य देवमृत्विजम्</p>
           <p class="about"><strong>Rigveda.</strong> The hymns of the oldest Veda, in an app for iPhone.</p>
-        </a>
+          <p class="ways">
+            <a class="badge stretch" href="https://apps.apple.com/app/rigveda/id1480430857"><img src="img/app-store-badge/badge.png" alt="Get the Rigveda app on the App Store" width="512" height="162"></a>
+          </p>
+        </div>
       </li>
     </ul>
   </main>
 
   <footer>
-    <a href="rigveda/privacy.html">Privacy</a>
+    <a href="rigveda/privacy.html">Rigveda privacy policy</a>
   </footer>
 </body>
 </html>

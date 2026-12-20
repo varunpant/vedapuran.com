@@ -4,29 +4,44 @@ GitHub Pages repo for **vedapuran.com**. Pages serves `master` / `docs/`.
 
 | Path | What | Built by |
 | --- | --- | --- |
-| `src/` → `docs/` | Hand-written hub: landing page, `rigveda/` app pages (index, privacy, support) | Copied by hand |
+| `src/` → `docs/` | Hand-written hub: landing page, `rigveda/` app pages (index, privacy, support), 404 | `rsync` (below) |
 | `bhagwadgita/` → `docs/bhagwadgita/` | Hugo site: all 701 verses of the Bhagavad Gita, served at **vedapuran.com/bhagwadgita/** | `./publish.sh` |
 
 `docs/` is build output **and** the deploy: whatever is committed there is live
 within a minute or two of a push. There is no CI.
 
-## The landing page (`src/index.html`)
+## The hand-written pages (`src/`)
 
-One self-contained file: inline CSS, no JavaScript, no third-party requests.
-The works are drawn as palm-leaf manuscript leaves (a pothi), each showing its
-name and real opening line in Devanagari. Palette and rules are CSS custom
-properties at the top of the `<style>`.
+`index.html` (the hub), `rigveda/index.html` (the Rigveda app page) and
+`404.html` share one stylesheet, `css/vedapuran.css`: palette and rules are
+custom properties at its top. Each work is drawn as a palm-leaf manuscript leaf
+(a pothi) carrying its Devanagari name and real opening line. No third-party
+requests. The only JavaScript is three lines on the app page that stop the demo
+video autoplaying for reduced-motion users.
 
-- Edit `src/`, then copy the changed files to `docs/`. Nothing does that for you.
-- The font, Tiro Devanagari Sanskrit (SIL OFL), is self-hosted as
-  `fonts/tiro-sanskrit.woff2` and **subset to exactly the characters on the
-  page**. If the copy gains a letter it doesn't have, that letter silently falls
-  back to another face. Re-cut it after any copy change: collect the page's
-  visible characters, then fetch
-  `https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Sanskrit&text=<chars>`
-  with a browser User-Agent and save the woff2 it points at.
-- The Rigveda pages use only `css/app.css`. The boilerplate jQuery, Modernizr,
-  normalize.css and placeholder analytics were removed in December 2026.
+- **Publish:** edit `src/`, then `rsync -a --exclude .DS_Store src/ docs/` and
+  commit. Never use `--delete`: `docs/` also holds `CNAME`, `robots.txt` and
+  the Gita build.
+- **Hub leaves link out.** The Gita leaf opens the website, with an App Store
+  badge for the app (id 6808530056). The Rigveda leaf opens the App Store
+  (id 1480430857). Each leaf's main link is `.stretch`, whose `::after` covers
+  the leaf; any second link sits above it. Links can't nest, so never wrap a
+  leaf in an `<a>`. Use region-less store URLs (`apps.apple.com/app/...`).
+- **Font:** Tiro Devanagari Sanskrit (SIL OFL) is self-hosted as
+  `fonts/tiro-sanskrit.woff2` and **subset to the characters these pages use**.
+  A letter the file lacks silently falls back to another face, so run
+  `python3 tools/cut_font.py` after any copy change.
+- **Icons:** an open book, gold cover and palm-leaf pages on kumkum.
+  `favicon.svg` is the source for the tab icon. `favicon.ico` (16/32/48),
+  `apple-touch-icon.png` (180) and `icon-192/512.png` (full bleed, maskable)
+  are rasterised from it. The Gita site under `bhagwadgita/` keeps its own icon,
+  the app's mark.
+- **404.html** is served at any missing path, so its URLs are root-absolute.
+- **Video:** `vid/rigveda.mp4` is 444x962 H.264 without audio (about 1 MB),
+  `muted playsinline` so it can autoplay. `vid/rigveda-poster.jpg` is the frame
+  at 3 s, which shows the opening hymn.
+- `rigveda/support.html` is empty. `privacy.html` still has its original
+  styling.
 
 ---
 
