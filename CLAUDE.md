@@ -31,7 +31,10 @@ video autoplaying for reduced-motion users.
   `fonts/tiro-sanskrit.woff2` and **subset to the characters these pages use**.
   A letter the file lacks silently falls back to another face, so run
   `python3 tools/cut_font.py` after any copy change.
-- **Icons:** an open book, gold cover and palm-leaf pages on kumkum.
+- **Icons:** two palm leaves from the pothi, as the hub draws them: rounded
+  ends, red margin rules, string holes, on kumkum. The home-screen sizes add
+  lines of script hung from a shirorekha; the tab icon leaves them out, because
+  they blur at 16 px.
   `favicon.svg` is the source for the tab icon. `favicon.ico` (16/32/48),
   `apple-touch-icon.png` (180) and `icon-192/512.png` (full bleed, maskable)
   are rasterised from it. The Gita site under `bhagwadgita/` keeps its own icon,
