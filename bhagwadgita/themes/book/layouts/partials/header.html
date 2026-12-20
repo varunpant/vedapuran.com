@@ -1,0 +1,15 @@
+<header class="header">
+  {{/* The burger is gone: the rail carries the contents now, on every screen —
+       down the left edge on a desktop, along the foot on a phone. Two controls
+       opening the same drawer, one of them hidden behind an icon nobody had to
+       learn, was one too many. */}}
+  {{/* The site name is the <h1> only on the homepage. On a verse page the
+       verse itself is the h1, so each of the 700 pages has a heading that
+       describes its own content rather than repeating the site name. */}}
+  {{ if .IsHome }}
+    <h1 class="site-title"><a href="{{ "" | relURL }}">{{ site.Title }}</a></h1>
+  {{ else }}
+    <p class="site-title"><a href="{{ "" | relURL }}">{{ site.Title }}</a></p>
+  {{ end }}
+  <span class="header__spacer" aria-hidden="true"></span>
+</header>

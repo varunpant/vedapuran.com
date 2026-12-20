@@ -1,0 +1,109 @@
+{{/*
+  The rail, as the app has it.
+
+  A gradient strip down the left edge carrying the same moves the iOS app puts
+  there: the contents, the reading language's size, the appearance, and the way
+  home. Deliberately *not* a copy of the app's icon column — every control does
+  something this website can actually do. A search glyph would be the obvious
+  fifth, and there is no search index behind these pages, so it is not drawn.
+
+  Rendered on every page. The contents button drives the existing `#sidenav`
+  through the same `data-nav-toggle` hook the burger used, so the drawer's
+  behaviour, focus trap and escape handling are unchanged.
+*/}}
+<nav class="rail" aria-label="Reading controls">
+  <a class="rail__mark" href="{{ "" | relURL }}" aria-label="Home">ग</a>
+
+  <div class="rail__group">
+    <button type="button" class="rail__btn" data-nav-toggle
+            aria-controls="sidenav" aria-expanded="false" aria-label="Contents">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+
+    <button type="button" class="rail__btn" data-jump-toggle
+            aria-controls="jump" aria-expanded="false" aria-label="Go to a verse">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </button>
+
+    <button type="button" class="rail__btn" data-size-cycle
+            aria-label="Text size">
+      <span class="rail__aa" aria-hidden="true">Aa</span>
+    </button>
+
+    <button type="button" class="rail__btn" data-theme-cycle
+            aria-label="Appearance">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="7"/><path d="M12 5v14" fill="currentColor"/>
+      </svg>
+    </button>
+
+    <button type="button" class="rail__btn" data-settings-toggle
+            aria-controls="settings" aria-expanded="false" aria-label="Settings">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="3.2"/>
+        <path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5v.2a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/>
+      </svg>
+    </button>
+  </div>
+</nav>
+
+{{/* Which parts of a verse are on the page.
+
+     The same switches the app keeps under Settings → Verse details, and for
+     the same reason: a page carrying the shloka, a transliteration, two
+     translations, a commentary, two meanings and two word lists is complete
+     and, for most readers, too much at once. Nothing is deleted — it is turned
+     off, and turned back on here.
+
+     The shloka has no switch. It is the verse. */}}
+<div class="settings" id="settings" hidden>
+  <button type="button" class="panel__close" data-close-panel="settings"
+          aria-label="Close">&times;</button>
+  <p class="settings__title">Verse details</p>
+
+  {{/* Grouped by language, because that is the cut a reader actually wants:
+       someone who does not read Devanagari wants the Hindi gone, not "the
+       commentary" gone. One switch for each block a verse page
+       carries, plus the two renderings — one switch each, so nothing is hidden by a
+       control that does not name
+       it. */}}
+  <p class="settings__group">Sanskrit</p>
+  <ul class="settings__list">
+    <li><label><input type="checkbox" data-part="translit" checked> Transliteration</label></li>
+  </ul>
+
+  <p class="settings__group">हिन्दी</p>
+  <ul class="settings__list">
+    <li><label><input type="checkbox" data-part="hi-rendering" checked> अनुवाद</label></li>
+    <li><label><input type="checkbox" data-part="hi-translation" checked>
+      Translation <span class="settings__by">Swami Ramsukhdas</span></label></li>
+    <li><label><input type="checkbox" data-part="hi-commentary" checked>
+      Commentary <span class="settings__by">Swami Chinmayananda</span></label></li>
+    <li><label><input type="checkbox" data-part="hi-meaning" checked> भावार्थ</label></li>
+    <li><label><input type="checkbox" data-part="hi-words"> शब्दार्थ</label></li>
+  </ul>
+
+  <p class="settings__group">English</p>
+  <ul class="settings__list">
+    <li><label><input type="checkbox" data-part="en-rendering" checked> Translation</label></li>
+    <li><label><input type="checkbox" data-part="en-translation" checked>
+      Translation <span class="settings__by">Swami Sivananda</span></label></li>
+    <li><label><input type="checkbox" data-part="en-meaning" checked> Meaning</label></li>
+    <li><label><input type="checkbox" data-part="en-words"> Word by word</label></li>
+  </ul>
+
+  <p class="settings__note">Remembered in this browser.</p>
+</div>
+
+{{/* Jump to a verse by its number — the one thing people arrive knowing. */}}
+<div class="jump" id="jump" hidden>
+  <button type="button" class="panel__close" data-close-panel="jump"
+          aria-label="Close">&times;</button>
+  <form class="jump__form" data-jump-form>
+    <label class="jump__label" for="jump-input">Go to verse</label>
+    <input class="jump__input" id="jump-input" type="text" inputmode="decimal"
+           placeholder="2.47" autocomplete="off" spellcheck="false">
+    <button class="btn btn--primary" type="submit">Open</button>
+  </form>
+  <p class="jump__hint" data-jump-hint>Chapter and verse, like <b>2.47</b> or <b>18 66</b>.</p>
+</div>
