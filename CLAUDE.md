@@ -43,8 +43,10 @@ video autoplaying for reduced-motion users.
 - **Video:** `vid/rigveda.mp4` is 444x962 H.264 without audio (about 1 MB),
   `muted playsinline` so it can autoplay. `vid/rigveda-poster.jpg` is the frame
   at 3 s, which shows the opening hymn.
-- `rigveda/support.html` is empty. `privacy.html` still has its original
-  styling.
+- `rigveda/support.html` is the App Store support page: contact (the address the
+  privacy policy already publishes), common questions, requirements. Keep its
+  requirements in step with the store listing. `privacy.html` still has its
+  original styling.
 
 ---
 

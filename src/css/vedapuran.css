@@ -407,3 +407,69 @@ footer a + a { margin-left: 1.5rem; }
 .missing .lede + .lede { margin-top: .5rem; }
 .missing a { color: var(--gold); text-underline-offset: 3px; }
 .missing a:hover { color: #F0C868; }
+
+/* ---- document pages: support ------------------------------------- */
+
+main.doc { max-width: 42rem; padding-top: clamp(2rem, 6vh, 4rem); }
+.doc h1 {
+  margin: 0;
+  font-weight: 400;
+  font-size: clamp(2.6rem, 8vw, 3.5rem);
+  line-height: 1.15;
+  color: var(--gold);
+}
+.doc h1 .latin { font-size: 1.25rem; }
+.doc .lede { margin: 1rem 0 0; max-width: none; }
+.doc h2 {
+  margin: 2.75rem 0 .75rem;
+  font-weight: 400;
+  font-size: 1.6rem;
+  line-height: 1.25;
+  color: var(--gold);
+}
+.doc p { margin: .6rem 0 0; }
+.doc a { color: var(--gold); text-underline-offset: 3px; }
+.doc a:hover { color: #F0C868; }
+
+.contact {
+  margin-top: 2.25rem;
+  padding: 1.5rem 1.75rem 1.6rem 2.75rem;
+  border-radius: 1.25rem;
+  position: relative;
+}
+.contact::before {
+  content: "";
+  position: absolute;
+  top: 1.25rem;
+  bottom: 1.25rem;
+  left: 1.2rem;
+  width: 5px;
+  border-left: 1px solid var(--sindoor);
+  border-right: 1px solid var(--sindoor);
+  opacity: .7;
+}
+.contact h2 { margin-top: 0; color: var(--sindoor); }
+.contact a { color: var(--sindoor); }
+.contact a:hover { color: var(--ink); }
+.contact ul { margin: .5rem 0 0; padding-left: 1.2rem; }
+.contact li { margin-top: .2rem; }
+
+.doc details {
+  border-top: 1px solid rgba(233, 207, 148, .22);
+  padding: .2rem 0;
+}
+.doc details:last-of-type { border-bottom: 1px solid rgba(233, 207, 148, .22); }
+.doc summary {
+  cursor: pointer;
+  padding: .75rem 0;
+  color: var(--leaf);
+  list-style-position: outside;
+}
+.doc summary:hover { color: var(--gold); }
+.doc summary:focus-visible { outline: 3px solid var(--kesari); outline-offset: 2px; border-radius: 4px; }
+.doc details p { margin: 0 0 1rem; color: var(--leaf-soft); }
+.key {
+  padding: 0 .35em;
+  border: 1px solid rgba(233, 207, 148, .5);
+  border-radius: 4px;
+}

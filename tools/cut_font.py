@@ -19,7 +19,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PAGES = ["src/index.html", "src/rigveda/index.html", "src/404.html"]
+PAGES = ["src/index.html", "src/rigveda/index.html", "src/rigveda/support.html", "src/404.html"]
 OUT = ROOT / "src/fonts/tiro-sanskrit.woff2"
 FAMILY = "Tiro Devanagari Sanskrit"
 # Google serves woff2 only to a browser it recognises.
@@ -45,8 +45,9 @@ def main() -> None:
     chars = set()
     for p in PAGES:
         chars |= set(visible_text((ROOT / p).read_text(encoding="utf-8")))
-    # Digits and common punctuation, so a small copy edit doesn't need a re-cut.
-    chars |= set("0123456789.,:;!?'’“”()-–")
+    # All of printable ASCII and common typographic punctuation, so a Latin copy
+    # edit never needs a re-cut. Only new Devanagari does.
+    chars |= {chr(c) for c in range(0x21, 0x7F)} | set("’‘“”–—…")
     text = "".join(sorted(chars - set(" \n\t\r")))
     print(f"{len(text)} characters: {text}")
 
