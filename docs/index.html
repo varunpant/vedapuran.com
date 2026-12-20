@@ -1,79 +1,293 @@
 <!doctype html>
-<html class="no-js" lang="">
-
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>vedapuran</title>
-  <meta name="description" content="">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vedapuran: the Bhagavad Gita and the Rigveda</title>
+  <meta name="description" content="Read Hindu scripture in the original Sanskrit: all 701 verses of the Bhagavad Gita online with Hindi and English translation, and the Rigveda app for iPhone.">
+  <link rel="canonical" href="https://vedapuran.com/">
+  <meta name="theme-color" content="#5B1616">
 
-  <link rel="manifest" href="site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://vedapuran.com/">
+  <meta property="og:title" content="Vedapuran: the Bhagavad Gita and the Rigveda">
+  <meta property="og:description" content="Hindu scripture in the original Sanskrit, with Hindi and English.">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="icon.png">
-  <!-- Place favicon.ico in the root directory -->
+  <link rel="manifest" href="site.webmanifest">
 
-  <link rel="stylesheet" href="css/normalize.css">
-  <link rel="stylesheet" href="css/main.css">
+  <link rel="preload" href="fonts/tiro-sanskrit.woff2" as="font" type="font/woff2" crossorigin>
 
-  <meta name="theme-color" content="#fafafa">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Vedapuran",
+    "alternateName": "वेद पुराण",
+    "url": "https://vedapuran.com/",
+    "hasPart": [
+      {"@type": "Book", "name": "Bhagavad Gita", "inLanguage": ["sa", "hi", "en"], "url": "https://vedapuran.com/bhagwadgita/"},
+      {"@type": "MobileApplication", "name": "Rigveda", "operatingSystem": "iOS", "applicationCategory": "BookApplication", "url": "https://apps.apple.com/us/app/rigveda/id1480430857"}
+    ]
+  }
+  </script>
+
+  <style>
+    /* Tiro Devanagari Sanskrit (SIL OFL), self-hosted and subset to the
+       characters this page uses. Re-subset if the copy changes. */
+    @font-face {
+      font-family: "Tiro Sanskrit";
+      src: url("fonts/tiro-sanskrit.woff2") format("woff2");
+      font-display: swap;
+    }
+
+    :root {
+      --kumkum: #5B1616;
+      --kumkum-deep: #3F0D0D;
+      --gold: #E0B04A;
+      --leaf: #E9CF94;
+      --leaf-edge: #CFAE6A;
+      --ink: #2A1709;
+      --sindoor: #B3261E;
+      --kesari: #F39A1E;
+      --serif: "Tiro Sanskrit", "Noto Serif Devanagari", "Kohinoor Devanagari", Georgia, serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      font-family: var(--serif);
+      font-size: 1.125rem;
+      line-height: 1.6;
+      color: var(--leaf);
+      background:
+        radial-gradient(ellipse 90% 60% at 50% 0%, #6E1C1A 0%, transparent 70%),
+        var(--kumkum);
+    }
+
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 52rem;
+      margin: 0 auto;
+      padding: clamp(3rem, 10vh, 6.5rem) 1.25rem 3rem;
+    }
+
+    /* ---- the name ------------------------------------------------ */
+
+    header { text-align: center; margin-bottom: clamp(2.5rem, 7vh, 4rem); }
+
+    h1 {
+      margin: 0;
+      font-weight: 400;
+      font-size: clamp(3rem, 11vw, 4.75rem);
+      line-height: 1.15;
+      color: var(--gold);
+    }
+    h1 .latin {
+      display: block;
+      margin-top: .35rem;
+      font-size: 1.125rem;
+      letter-spacing: .04em;
+      color: rgba(233, 207, 148, .75);
+    }
+
+    .lede {
+      max-width: 34rem;
+      margin: 1.25rem auto 0;
+      color: rgba(233, 207, 148, .9);
+    }
+
+    /* ---- the pothi: one palm leaf per work ----------------------- */
+
+    .pothi {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .leaf { position: relative; }
+
+    .leaf a {
+      position: relative;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      column-gap: clamp(1.25rem, 4vw, 2.5rem);
+      align-items: center;
+      padding: 1.5rem clamp(3.25rem, 9vw, 5.5rem);
+      color: var(--ink);
+      text-decoration: none;
+      /* Rounded ends, like a cut palm leaf, and the fibre that runs its length. */
+      border-radius: 2.5rem / 50%;
+      background:
+        repeating-linear-gradient(0deg, rgba(120, 80, 20, .05) 0 1px, transparent 1px 5px),
+        linear-gradient(180deg, #F0DAA5 0%, var(--leaf) 45%, #DFC07F 100%);
+      box-shadow:
+        inset 0 0 0 1px var(--leaf-edge),
+        0 1px 0 rgba(255, 240, 200, .25),
+        0 14px 24px -14px rgba(0, 0, 0, .55);
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+    /* The two red margin rules a scribe ruled near each end. */
+    .leaf a::before,
+    .leaf a::after {
+      content: "";
+      position: absolute;
+      top: 14%;
+      bottom: 14%;
+      width: 5px;
+      border-left: 1px solid var(--sindoor);
+      border-right: 1px solid var(--sindoor);
+      opacity: .7;
+    }
+    .leaf a::before { left: clamp(2rem, 6vw, 3.5rem); }
+    .leaf a::after  { right: clamp(2rem, 6vw, 3.5rem); }
+
+    /* The string holes, through which the bundle is tied. */
+    .leaf::before,
+    .leaf::after {
+      content: "";
+      position: absolute;
+      z-index: 1;
+      top: 50%;
+      width: .7rem;
+      height: .7rem;
+      margin-top: -.35rem;
+      border-radius: 50%;
+      background: var(--kumkum-deep);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, .6);
+      pointer-events: none;
+      transition: transform .25s ease;
+    }
+    .leaf::before { left: clamp(1rem, 3vw, 1.6rem); }
+    .leaf::after  { right: clamp(1rem, 3vw, 1.6rem); }
+
+    .leaf:hover::before,
+    .leaf:hover::after,
+    .leaf a:hover { transform: translateY(-3px); }
+    .leaf a:hover {
+      box-shadow:
+        inset 0 0 0 1px var(--leaf-edge),
+        0 1px 0 rgba(255, 240, 200, .25),
+        0 22px 30px -16px rgba(0, 0, 0, .6);
+    }
+    .leaf a:focus-visible {
+      outline: 3px solid var(--kesari);
+      outline-offset: 4px;
+    }
+
+    .title {
+      grid-row: span 2;
+      margin: 0;
+      padding-right: clamp(1.25rem, 4vw, 2.5rem);
+      border-right: 1px solid rgba(42, 23, 9, .2);
+      font-weight: 400;
+      line-height: 1.2;
+      color: var(--sindoor);
+      white-space: nowrap;
+      /* One width for every title, so the dividers line up down the bundle. */
+      min-width: 5em;
+      font-size: clamp(1.9rem, 5vw, 2.45rem);
+    }
+
+    .opening {
+      margin: 0;
+      font-size: clamp(1.15rem, 2.6vw, 1.35rem);
+      line-height: 1.5;
+    }
+
+    .about {
+      margin: .3rem 0 0;
+      font-size: 1rem;
+      line-height: 1.5;
+      color: rgba(42, 23, 9, .78);
+    }
+    .about strong { font-weight: 400; color: var(--ink); }
+
+    /* ---- footer -------------------------------------------------- */
+
+    footer {
+      padding: 1.5rem 1.25rem 2rem;
+      text-align: center;
+      font-size: .9375rem;
+      color: rgba(233, 207, 148, .8);
+    }
+    footer a { color: inherit; text-underline-offset: 3px; }
+    footer a:hover { color: var(--gold); }
+    footer a:focus-visible { outline: 2px solid var(--kesari); outline-offset: 3px; }
+
+    /* ---- one moment: the leaves settle onto the bundle ------------ */
+
+    @media (prefers-reduced-motion: no-preference) {
+      .leaf { animation: settle .7s cubic-bezier(.2, .7, .2, 1) both; }
+      .leaf:nth-child(2) { animation-delay: .12s; }
+      @keyframes settle {
+        from { opacity: 0; transform: translateY(-14px); }
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .leaf a, .leaf::before, .leaf::after { transition: none; }
+    }
+
+    /* ---- narrow screens: the title sits above the line ------------ */
+
+    @media (max-width: 34rem) {
+      .leaf a {
+        grid-template-columns: 1fr;
+        row-gap: .35rem;
+        padding: 1.4rem 3.4rem 1.5rem;
+        border-radius: 2rem / 30%;
+      }
+      .title {
+        grid-row: auto;
+        padding: 0 0 .4rem;
+        border-right: 0;
+        border-bottom: 1px solid rgba(42, 23, 9, .2);
+        min-width: 0;
+      }
+    }
+  </style>
 </head>
 
 <body>
-  <!--[if IE]>
-    <p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="https://browsehappy.com/">upgrade your browser</a> to improve your experience and security.</p>
-  <![endif]-->
+  <main>
+    <header>
+      <h1 lang="sa">वेद पुराण<span class="latin" lang="en">Vedapuran</span></h1>
+      <p class="lede">Hindu scripture in the original Sanskrit, with Hindi and English beside it.</p>
+    </header>
 
-  <section class="cards">
-    <article class="card card--1">
-      <div class="card__info-hover"> </div>
-      <div class="card__img"></div>
-      <a href="bhagwadgita/" class="card_link">
-        <div class="card__img--hover"></div>
-      </a>
-      <div class="card__info">
-        <span class="card__category">Web</span>
-        <h3 class="card__title">Bhagavad Gita</h3>
-        
-      </div>
-    </article>
+    <ul class="pothi">
+      <li class="leaf">
+        <a href="bhagwadgita/">
+          <h2 class="title" lang="sa">भगवद्गीता</h2>
+          <p class="opening" lang="sa">धर्मक्षेत्रे कुरुक्षेत्रे समवेता युयुत्सवः</p>
+          <p class="about"><strong>Bhagavad Gita.</strong> All 701 verses, with translation and commentary. Read online.</p>
+        </a>
+      </li>
+      <li class="leaf">
+        <a href="rigveda/index.html">
+          <h2 class="title" lang="sa">ऋग्वेद</h2>
+          <p class="opening" lang="sa">अग्निमीळे पुरोहितं यज्ञस्य देवमृत्विजम्</p>
+          <p class="about"><strong>Rigveda.</strong> The hymns of the oldest Veda, in an app for iPhone.</p>
+        </a>
+      </li>
+    </ul>
+  </main>
 
-
-    <article class="card card--2">
-      <div class="card__info-hover"> </div>
-      <div class="card__img"></div>
-      <a href="rigveda/index.html" class="card_link">
-        <div class="card__img--hover"></div>
-      </a>
-      <div class="card__info">
-        <span class="card__category">iOS</span>
-        <h3 class="card__title">rig veda app</h3>
-        
-      </div>
-    </article>
-
-
-
-  </section>
-
- 
-
-
-  <script src="js/vendor/modernizr-3.8.0.min.js"></script>
-  <script src="https://code.jquery.com/jquery-3.4.1.min.js"
-    integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo=" crossorigin="anonymous"></script>
-  <script>window.jQuery || document.write('<script src="js/vendor/jquery-3.4.1.min.js"><\/script>')</script>
-  <script src="js/plugins.js"></script>
-  <script src="js/main.js"></script>
-
-  <!-- Google Analytics: change UA-XXXXX-Y to be your site's ID. -->
-  <script>
-    window.ga = function () { ga.q.push(arguments) }; ga.q = []; ga.l = +new Date;
-    ga('create', 'UA-XXXXX-Y', 'auto'); ga('set', 'transport', 'beacon'); ga('send', 'pageview')
-  </script>
-
-
-
-  <script src="https://www.google-analytics.com/analytics.js" async></script>
-
+  <footer>
+    <a href="rigveda/privacy.html">Privacy</a>
+  </footer>
 </body>
-
 </html>

@@ -1,12 +1,13 @@
 {
-  "short_name": "vedapuran",
-  "name": "vedapuran",
+  "short_name": "Vedapuran",
+  "name": "Vedapuran: the Bhagavad Gita and the Rigveda",
   "icons": [{
     "src": "icon.png",
     "type": "image/png",
     "sizes": "192x192"
   }],
-  "start_url": "/?utm_source=homescreen",
-  "background_color": "#fafafa",
-  "theme_color": "#fafafa"
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#5B1616",
+  "theme_color": "#5B1616"
 }

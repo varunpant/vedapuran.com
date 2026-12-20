@@ -10,6 +10,24 @@ GitHub Pages repo for **vedapuran.com**. Pages serves `master` / `docs/`.
 `docs/` is build output **and** the deploy: whatever is committed there is live
 within a minute or two of a push. There is no CI.
 
+## The landing page (`src/index.html`)
+
+One self-contained file: inline CSS, no JavaScript, no third-party requests.
+The works are drawn as palm-leaf manuscript leaves (a pothi), each showing its
+name and real opening line in Devanagari. Palette and rules are CSS custom
+properties at the top of the `<style>`.
+
+- Edit `src/`, then copy the changed files to `docs/`. Nothing does that for you.
+- The font, Tiro Devanagari Sanskrit (SIL OFL), is self-hosted as
+  `fonts/tiro-sanskrit.woff2` and **subset to exactly the characters on the
+  page**. If the copy gains a letter it doesn't have, that letter silently falls
+  back to another face. Re-cut it after any copy change: collect the page's
+  visible characters, then fetch
+  `https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Sanskrit&text=<chars>`
+  with a browser User-Agent and save the woff2 it points at.
+- The Rigveda pages use only `css/app.css`. The boilerplate jQuery, Modernizr,
+  normalize.css and placeholder analytics were removed in December 2026.
+
 ---
 
 ## The Gita site (`bhagwadgita/`)
