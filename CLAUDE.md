@@ -16,15 +16,14 @@ within a minute or two of a push. There is no CI.
 `404.html` share one stylesheet, `css/vedapuran.css`: palette and rules are
 custom properties at its top. Each work is drawn as a palm-leaf manuscript leaf
 (a pothi) carrying its Devanagari name and real opening line. No third-party
-requests. The only JavaScript is three lines on the app page that stop the demo
-video autoplaying for reduced-motion users.
+requests, and no JavaScript.
 
 - **Publish:** edit `src/`, then `rsync -a --exclude .DS_Store src/ docs/` and
   commit. Never use `--delete`: `docs/` also holds `CNAME`, `robots.txt` and
   the Gita build.
-- **Hub leaves link out.** The Gita leaf opens the website, with an App Store
-  badge for the app (id 6808530056). The Rigveda leaf opens the App Store
-  (id 1480430857). Each leaf's main link is `.stretch`, whose `::after` covers
+- **Hub leaves:** the Gita leaf opens the website and the Rigveda leaf opens
+  its page (`rigveda/`). Each also carries an App Store badge (Gita id
+  6808530056, Rigveda id 1480430857). Each leaf's main link is `.stretch`, whose `::after` covers
   the leaf; any second link sits above it. Links can't nest, so never wrap a
   leaf in an `<a>`. Use region-less store URLs (`apps.apple.com/app/...`).
 - **Font:** Tiro Devanagari Sanskrit (SIL OFL) is self-hosted as
@@ -40,12 +39,17 @@ video autoplaying for reduced-motion users.
   are rasterised from it. The Gita site under `bhagwadgita/` keeps its own icon,
   the app's mark.
 - **404.html** is served at any missing path, so its URLs are root-absolute.
-- **Video:** `vid/rigveda.mp4` is 444x962 H.264 without audio (about 1 MB),
-  `muted playsinline` so it can autoplay. `vid/rigveda-poster.jpg` is the frame
-  at 3 s, which shows the opening hymn.
+- **Rigveda page** (`rigveda/index.html`) is the app's marketing page, written
+  for **version 2.0** (the SwiftUI rebuild: iPhone, iPad and Mac, iOS 17+).
+  Its copy follows the app repo's `design/appstore/description.txt`. Its
+  screens are the raw captures from that repo's
+  `design/screenshots/app-screenshots/v5/raw/iphone/`, converted to WebP at
+  360 and 720 wide in `img/rigveda/app/`. When a newer store set lands, take
+  its raw captures, not the captioned store frames.
 - `rigveda/support.html` is the App Store support page: contact (the address the
-  privacy policy already publishes), common questions, requirements. Keep its
-  requirements in step with the store listing. `privacy.html` still has its
+  privacy policy already publishes), common questions, requirements. Its
+  answers and its iOS 15.5 requirement still describe **1.x**: update both
+  when 2.0 ships (side rail instead of a bottom toolbar, iOS 17). `privacy.html` still has its
   original styling.
 
 ---
