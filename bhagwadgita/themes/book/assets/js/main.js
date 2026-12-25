@@ -594,6 +594,38 @@
     swipeStage.addEventListener("touchcancel", finishSwipe, { passive: true });
   }
 
+  /* ---------- auto-hide reader chrome on inactivity (2 min) --------- */
+
+  if (pageEl) {
+    var IDLE_MS = 120000; /* 2 minutes of inactivity */
+    var idleTimer = null;
+
+    function anyOverlayOpen() {
+      if (root.classList.contains("nav-open")) return true;
+      for (var i = 0; i < PANEL_IDS.length; i++) {
+        var el = document.getElementById(PANEL_IDS[i]);
+        if (el && !el.hidden) return true;
+      }
+      return false;
+    }
+
+    function wakeChrome() {
+      if (root.classList.contains("is-idle")) {
+        root.classList.remove("is-idle");
+      }
+      clearTimeout(idleTimer);
+      idleTimer = setTimeout(function () {
+        if (!anyOverlayOpen()) root.classList.add("is-idle");
+      }, IDLE_MS);
+    }
+
+    var wakeEvents = ["pointerdown", "pointermove", "touchstart", "scroll", "keydown", "wheel"];
+    for (var w = 0; w < wakeEvents.length; w++) {
+      window.addEventListener(wakeEvents[w], wakeChrome, { passive: true });
+    }
+    wakeChrome();
+  }
+
   /* Keyboard shortcuts: Escape closes modals, Left/Right turn verses, 'g' jumps. */
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") {

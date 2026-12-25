@@ -223,17 +223,50 @@ a:link, a:visited {
     z-index: 25;
     border-bottom: 1px solid var(--rule);
     min-height: 60px;
-    padding: 10px 20px;
+    padding: 8px 14px;
     background: color-mix(in srgb, var(--page-bg) 88%, transparent);
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: space-between;
+    gap: 10px;
+    transition: opacity 360ms ease, transform 360ms var(--nav-ease);
+}
+
+.header__burger,
+.header__jump {
+    display: none;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--gold);
+    place-items: center;
+    cursor: pointer;
+    transition: background 140ms ease;
+}
+
+.header__burger:hover,
+.header__jump:hover {
+    background: var(--surface-soft);
+}
+
+.header__burger svg,
+.header__jump svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
 .site-title {
-    margin: 0;
+    margin: 0 auto;
     font-family: var(--font-sanskrit);
     font-size: 1.45rem;
     font-weight: 400;
@@ -247,7 +280,27 @@ a:link, a:visited {
     text-decoration: none;
 }
 
-.header__spacer { display: none; }
+/* Auto-hide reader chrome on inactivity (restored immediately on any input) */
+html.is-idle .header {
+    opacity: 0;
+    transform: translateY(-100%);
+    pointer-events: none;
+}
+
+html.is-idle .reader-dock {
+    opacity: 0;
+    transform: translate(-50%, 140%);
+    pointer-events: none;
+}
+
+html.is-idle .rail {
+    opacity: .12;
+}
+
+html.is-idle .side-nav {
+    opacity: 0;
+    pointer-events: none;
+}
 
 /* ---------- Main Column ------------------------------------------- */
 
@@ -756,6 +809,7 @@ html[data-theme="light"] .shloka-feather {
     -webkit-backdrop-filter: blur(14px);
     backdrop-filter: blur(14px);
     font-family: var(--font-ui);
+    transition: opacity 360ms ease, transform 360ms var(--nav-ease);
 }
 
 .dock-btn {
@@ -871,6 +925,7 @@ html[data-theme="light"] .shloka-feather {
     background: var(--rail-grad);
     border-right: 1px solid var(--rail-border);
     color: var(--rail-fg);
+    transition: opacity 360ms ease;
 }
 
 .rail__mark {
@@ -940,6 +995,8 @@ html[data-theme="light"] .shloka-feather {
 @media (max-width: 720px) {
     :root { --rail-width: 0px; }
     body { padding-left: 0; }
+    .header__burger,
+    .header__jump { display: grid; }
 
     /* On verse pages, the floating Reader Dock replaces the rail cleanly */
     body:has(.reader-dock) .rail { display: none; }

@@ -1,15 +1,15 @@
 <header class="header">
-  {{/* The burger is gone: the rail carries the contents now, on every screen —
-       down the left edge on a desktop, along the foot on a phone. Two controls
-       opening the same drawer, one of them hidden behind an icon nobody had to
-       learn, was one too many. */}}
-  {{/* The site name is the <h1> only on the homepage. On a verse page the
-       verse itself is the h1, so each of the 700 pages has a heading that
-       describes its own content rather than repeating the site name. */}}
+  <button type="button" class="header__burger" data-nav-toggle
+          aria-controls="sidenav" aria-expanded="false" aria-label="Chapters and verses">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+  </button>
   {{ if .IsHome }}
     <h1 class="site-title"><a href="{{ "" | relURL }}">{{ site.Title }}</a></h1>
   {{ else }}
     <p class="site-title"><a href="{{ "" | relURL }}">{{ site.Title }}</a></p>
   {{ end }}
-  <span class="header__spacer" aria-hidden="true"></span>
+  <button type="button" class="header__jump" data-jump-toggle
+          aria-controls="jump" aria-expanded="false" aria-label="Go to a verse">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+  </button>
 </header>
