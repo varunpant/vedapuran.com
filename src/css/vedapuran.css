@@ -383,6 +383,8 @@ main.app {
 .phone,
 .tablet,
 .duo {
+  --rx: 0deg;
+  --ry: 0deg;
   position: relative;
   overflow: hidden;
   margin: 0;
@@ -391,21 +393,8 @@ main.app {
   box-shadow:
     inset 0 0 0 1px rgba(224, 176, 74, .45),
     0 30px 50px -24px rgba(0, 0, 0, .7);
-  transition: transform .48s cubic-bezier(.22, 1, .36, 1), box-shadow .48s cubic-bezier(.22, 1, .36, 1);
-  will-change: transform;
-}
-/* Subtle metallic gold sheen sweep on hover */
-.phone::before,
-.tablet::before,
-.duo::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  background: linear-gradient(115deg, transparent 28%, rgba(252, 228, 152, .16) 50%, transparent 72%);
-  transform: translate3d(-120%, 0, 0);
-  transition: transform .72s cubic-bezier(.22, 1, .36, 1);
-  pointer-events: none;
+  transform: perspective(1400px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform .9s cubic-bezier(.16, 1, .3, 1);
 }
 .phone {
   width: clamp(15rem, 26vw, 18.5rem);
@@ -432,7 +421,6 @@ main.app {
   width: 10px;
   transform: translateX(-50%);
   background: linear-gradient(90deg, transparent, rgba(0, 0, 0, .14) 50%, transparent);
-  transition: opacity .42s ease;
   pointer-events: none;
 }
 .phone img,
@@ -442,43 +430,10 @@ main.app {
   width: 100%;
   height: auto;
   background: #FAF6EC;
-  transition: transform .55s cubic-bezier(.22, 1, .36, 1);
 }
 .phone img  { border-radius: 2rem; }
 .tablet img { border-radius: 1.1rem; }
 .duo img    { border-radius: .9rem; }
-
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .app > .phone:hover {
-    transform: translate3d(0, -10px, 0) scale(1.015);
-    box-shadow:
-      inset 0 0 0 1px rgba(252, 228, 152, .72),
-      0 40px 64px -22px rgba(0, 0, 0, .82);
-  }
-  .feature:nth-child(odd):hover :is(.phone, .tablet, .duo) {
-    transform: translate3d(-12px, -8px, 0) scale(1.015);
-    box-shadow:
-      inset 0 0 0 1px rgba(252, 228, 152, .72),
-      0 40px 64px -22px rgba(0, 0, 0, .82);
-  }
-  .feature:nth-child(even):hover :is(.phone, .tablet, .duo) {
-    transform: translate3d(12px, -8px, 0) scale(1.015);
-    box-shadow:
-      inset 0 0 0 1px rgba(252, 228, 152, .72),
-      0 40px 64px -22px rgba(0, 0, 0, .82);
-  }
-  .app > .phone:hover::before,
-  .feature:hover :is(.phone, .tablet, .duo)::before {
-    transform: translate3d(120%, 0, 0);
-  }
-  .app > .phone:hover img,
-  .feature:hover :is(.phone, .tablet, .duo) img {
-    transform: scale(1.02);
-  }
-  .feature:hover .duo::after {
-    opacity: .55;
-  }
-}
 
 .device-tag {
   display: inline-block;
@@ -595,9 +550,7 @@ footer a + a { margin-left: .8rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .card, .leaf::before, .leaf::after,
-  .phone, .tablet, .duo,
-  .phone::before, .tablet::before, .duo::before,
-  .phone img, .tablet img, .duo img { transition: none; }
+  .phone, .tablet, .duo { transition: none; transform: none; }
 }
 
 /* ---- responsive -------------------------------------------------- */

@@ -201,5 +201,24 @@
     <a href="../bhagwadgita/">Read Gita online</a>
     <a href="../">Vedapuran</a>
   </footer>
+
+  <script>
+    (function () {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+      document.querySelectorAll('.phone, .tablet, .duo').forEach(function (el) {
+        var area = el.closest('.feature, .app') || el;
+        area.addEventListener('pointermove', function (e) {
+          var r = el.getBoundingClientRect();
+          el.style.setProperty('--ry', (((e.clientX - (r.left + r.width / 2)) / innerWidth) * 12).toFixed(2) + 'deg');
+          el.style.setProperty('--rx', ((-(e.clientY - (r.top + r.height / 2)) / innerHeight) * 9).toFixed(2) + 'deg');
+        });
+        area.addEventListener('pointerleave', function () {
+          el.style.setProperty('--ry', '0deg');
+          el.style.setProperty('--rx', '0deg');
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
