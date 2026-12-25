@@ -214,21 +214,21 @@
       if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
       document.querySelectorAll('.phone, .tablet, .duo').forEach(function (el) {
         var area = el.closest('.feature, .app') || el;
-        var maxY = el.classList.contains('duo') ? 13 : 18;
-        var maxX = el.classList.contains('duo') ? 9 : 12;
+        var maxY = el.classList.contains('duo') ? 7 : 10;
+        var maxX = el.classList.contains('duo') ? 5 : 7;
         area.addEventListener('pointermove', function (e) {
           var r = el.getBoundingClientRect();
           var cx = r.left + r.width / 2;
           var cy = r.top + r.height / 2;
-          var nx = Math.max(-1, Math.min(1, (e.clientX - cx) / (el.offsetWidth * 0.5)));
-          var ny = Math.max(-1, Math.min(1, (e.clientY - cy) / (el.offsetHeight * 0.55)));
+          var nx = Math.max(-1, Math.min(1, (e.clientX - cx) / (el.offsetWidth * 0.65)));
+          var ny = Math.max(-1, Math.min(1, (e.clientY - cy) / (el.offsetHeight * 0.65)));
           var ry = nx * maxY;
           var rx = -ny * maxX;
           el.classList.add('is-tilting');
           el.style.setProperty('--ry', ry.toFixed(2) + 'deg');
           el.style.setProperty('--rx', rx.toFixed(2) + 'deg');
-          el.style.setProperty('--sx', (-ry * 1.4).toFixed(1) + 'px');
-          el.style.setProperty('--sy', (rx * 1.2).toFixed(1) + 'px');
+          el.style.setProperty('--sx', (-ry * 0.9).toFixed(1) + 'px');
+          el.style.setProperty('--sy', (rx * 0.8).toFixed(1) + 'px');
           el.style.setProperty('--mx', (((e.clientX - r.left) / r.width) * 100).toFixed(1) + '%');
           el.style.setProperty('--my', (((e.clientY - r.top) / r.height) * 100).toFixed(1) + '%');
         });

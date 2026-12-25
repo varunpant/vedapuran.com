@@ -414,7 +414,7 @@ main.app {
   box-shadow:
     inset 0 0 0 1px rgba(224, 176, 74, .45),
     var(--sx) calc(30px + var(--sy)) 54px -22px rgba(0, 0, 0, .74);
-  transform: perspective(800px) rotateX(var(--rx)) rotateY(var(--ry));
+  transform: perspective(1100px) rotateX(var(--rx)) rotateY(var(--ry));
   transition: transform .75s cubic-bezier(.16, 1, .3, 1), box-shadow .75s cubic-bezier(.16, 1, .3, 1);
   will-change: transform;
 }
@@ -422,9 +422,9 @@ main.app {
 .tablet.is-tilting,
 .duo.is-tilting {
   box-shadow:
-    inset 0 0 0 1px rgba(252, 228, 152, .72),
-    var(--sx) calc(34px + var(--sy)) 64px -18px rgba(0, 0, 0, .86);
-  transition: transform .12s ease-out, box-shadow .18s ease-out;
+    inset 0 0 0 1px rgba(252, 228, 152, .65),
+    var(--sx) calc(32px + var(--sy)) 60px -20px rgba(0, 0, 0, .82);
+  transition: transform .24s cubic-bezier(.22, 1, .36, 1), box-shadow .28s ease-out;
 }
 .phone::before,
 .tablet::before,
