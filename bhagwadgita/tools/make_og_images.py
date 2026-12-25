@@ -34,6 +34,7 @@ DOCS_IMG_DIR = REPO_ROOT / "docs" / "img"
 FRAME_GOLD = TOOLS_DIR / "og-frame-gold.webp"
 MORPANKH = STATIC_DIR / "morpankh-gold.webp"
 CHARIOT = STATIC_DIR / "chariot-gold.webp"
+APP_BADGE = REPO_ROOT / "src" / "img" / "app-store-badge" / "badge.png"
 
 W, H = 1200, 630
 
@@ -280,102 +281,171 @@ def render_verse_card(base: Image.Image, ch: int, su: int, sh_lines: list[str], 
     return im
 
 
-def render_hero_card(watermark: Path | None, kicker_sa: str, title: str, subtitle: str, footer_url: str, wm_mode: str = "center") -> Image.Image:
+def render_hero_card(
+    watermark: Path | None,
+    kicker_sa: str,
+    title: str,
+    subtitle: str,
+    footer_url: str,
+    wm_mode: str = "center",
+    show_app_badge: bool = False,
+    badge_caption: str = "",
+) -> Image.Image:
     im = make_base_canvas(watermark, wm_opacity=0.22, wm_mode=wm_mode)
     d = ImageDraw.Draw(im)
 
-    f_kicker = font(DEVA_BOLD, 50)
+    y_kicker = 122 if show_app_badge else 146
+    f_kicker = font(DEVA_BOLD, 46 if show_app_badge else 50)
     kw = d.textlength(kicker_sa, font=f_kicker)
-    d.text(((W - kw) / 2, 146), kicker_sa, font=f_kicker, fill=GOLD_BRIGHT)
+    d.text(((W - kw) / 2, y_kicker), kicker_sa, font=f_kicker, fill=GOLD_BRIGHT)
 
-    f_title = font(LATIN_BOLD, 54)
+    y_title = 198 if show_app_badge else 232
+    f_title = font(LATIN_BOLD, 48 if show_app_badge else 54)
     tw = d.textlength(title, font=f_title)
-    d.text(((W - tw) / 2, 232), title, font=f_title, fill=CREAM)
+    d.text(((W - tw) / 2, y_title), title, font=f_title, fill=CREAM)
 
-    d.line([(W // 2 - 76, 314), (W // 2 + 76, 314)], fill=GOLD_MID, width=2)
-    draw_diamond(d, W // 2, 314, 5.5, 5.5, GOLD_BRIGHT)
+    y_div = 272 if show_app_badge else 314
+    d.line([(W // 2 - 76, y_div), (W // 2 + 76, y_div)], fill=GOLD_MID, width=2)
+    draw_diamond(d, W // 2, y_div, 5.5, 5.5, GOLD_BRIGHT)
 
-    f_sub = font(LATIN_REG, 24)
-    sub_lines = wrap_by_width(d, subtitle, f_sub, 780, 2)
-    y = 340
+    f_sub = font(LATIN_REG, 22 if show_app_badge else 24)
+    sub_lines = wrap_by_width(d, subtitle, f_sub, 770, 2)
+    y = y_div + 22
     for line in sub_lines:
         lw = d.textlength(line, font=f_sub)
         d.text(((W - lw) / 2, y), line, font=f_sub, fill=CREAM_SOFT)
-        y += 36
+        y += 33
 
-    d.line([(220, 478), (W - 220, 478)], fill=(224, 176, 74, 105), width=1)
-    f_foot = font(LATIN_BOLD, 19)
+    if show_app_badge and APP_BADGE.exists():
+        badge = Image.open(APP_BADGE).convert("RGBA")
+        bh = 56
+        bw = round(badge.width * bh / badge.height)
+        badge = badge.resize((bw, bh), Image.Resampling.LANCZOS)
+        # Draw subtle gold outline around the dark App Store pill so it pops on Kumkum
+        bx = (W - bw) // 2
+        by = 392
+        d.rounded_rectangle([bx - 2, by - 2, bx + bw + 2, by + bh + 2], radius=12, outline=GOLD_MID, width=2)
+        im.paste(badge, (bx, by), badge)
+        if badge_caption:
+            f_cap = font(LATIN_REG, 16)
+            cw = d.textlength(badge_caption, font=f_cap)
+            d.text(((W - cw) / 2, by + bh + 8), badge_caption, font=f_cap, fill=CREAM_SOFT)
+
+    d.line([(220, 482), (W - 220, 482)], fill=(224, 176, 74, 105), width=1)
+    f_foot = font(LATIN_BOLD, 18)
     fw = d.textlength(footer_url, font=f_foot)
-    d.text(((W - fw) / 2, 490), footer_url, font=f_foot, fill=GOLD)
+    d.text(((W - fw) / 2, 494), footer_url, font=f_foot, fill=GOLD)
     return im
 
 
 def main():
     sample_only = "--sample" in sys.argv
+    site_only = "--site-only" in sys.argv
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     SRC_IMG_DIR.mkdir(parents=True, exist_ok=True)
     DOCS_IMG_DIR.mkdir(parents=True, exist_ok=True)
 
-    base = make_base_canvas(MORPANKH, wm_opacity=0.24, wm_mode="right")
-    if sample_only:
-        files = [
-            str(CONTENT_DIR / "chapter-1" / "sutra-1.md"),
-            str(CONTENT_DIR / "chapter-2" / "sutra-47.md"),
-        ]
-    else:
-        files = sorted(glob.glob(str(CONTENT_DIR / "chapter-*" / "sutra-*.md")))
-
     count = 0
-    for fpath in files:
-        parsed = parse_verse_md(Path(fpath))
-        if not parsed:
-            continue
-        ch, su, sh_lines, en_text = parsed
-        card = render_verse_card(base, ch, su, sh_lines, en_text)
-        card.save(OUT_DIR / f"{ch}-{su}.jpg", "JPEG", quality=86, optimize=True, progressive=True)
-        count += 1
+    if not site_only:
+        base = make_base_canvas(MORPANKH, wm_opacity=0.24, wm_mode="right")
+        if sample_only:
+            files = [
+                str(CONTENT_DIR / "chapter-1" / "sutra-1.md"),
+                str(CONTENT_DIR / "chapter-2" / "sutra-47.md"),
+            ]
+        else:
+            files = sorted(glob.glob(str(CONTENT_DIR / "chapter-*" / "sutra-*.md")))
 
-    gita_default = render_hero_card(
-        CHARIOT,
-        "श्रीमद् भगवद्गीता",
-        "Bhagavad Gita",
-        "All 18 chapters and 701 verses in original Sanskrit, pure Hindi & English — with commentaries and word-by-word meanings.",
-        "vedapuran.com/bhagwadgita",
-        wm_mode="center",
-    )
-    gita_default.save(OUT_DIR / "default.jpg", "JPEG", quality=86, optimize=True, progressive=True)
+        for fpath in files:
+            parsed = parse_verse_md(Path(fpath))
+            if not parsed:
+                continue
+            ch, su, sh_lines, en_text = parsed
+            card = render_verse_card(base, ch, su, sh_lines, en_text)
+            card.save(OUT_DIR / f"{ch}-{su}.jpg", "JPEG", quality=86, optimize=True, progressive=True)
+            count += 1
+
+        gita_default = render_hero_card(
+            CHARIOT,
+            "श्रीमद् भगवद्गीता",
+            "Bhagavad Gita",
+            "All 18 chapters and 701 verses in original Sanskrit, pure Hindi & English — online or in the offline Apple app.",
+            "vedapuran.com/bhagwadgita",
+            wm_mode="center",
+            show_app_badge=True,
+        )
+        gita_default.save(OUT_DIR / "default.jpg", "JPEG", quality=86, optimize=True, progressive=True)
 
     root_cards = {
         "og-vedapuran.jpg": render_hero_card(
             CHARIOT,
             "वेद पुराण",
             "Vedapuran",
-            "Hindu scripture in the original Sanskrit, with Hindi and English — the complete Bhagavad Gita and Rigveda.",
+            "Hindu scripture in original Sanskrit, Hindi & English — the complete Bhagavad Gita and Rigveda on iPhone, iPad & Mac.",
             "vedapuran.com",
             wm_mode="center",
+            show_app_badge=True,
         ),
         "og-gita.jpg": render_hero_card(
             MORPANKH,
             "भगवद्गीता",
-            "Gita for iPhone, iPad & Mac",
-            "All 701 verses across 18 chapters — Sanskrit, Hindi & English, word-by-word meanings, offline search and reading progress.",
+            "Gita — iPhone, iPad & Mac",
+            "All 701 verses across 18 chapters — Sanskrit, Hindi & English, Duo two-page spreads, word-by-word meanings & offline search.",
             "vedapuran.com/gita",
             wm_mode="right",
+            show_app_badge=True,
+        ),
+        "og-gita-support.jpg": render_hero_card(
+            MORPANKH,
+            "भगवद्गीता",
+            "Bhagavad Gita — App Support",
+            "Help, FAQs, widgets, Duo two-page reading, offline search and direct contact for the Bhagavad Gita Apple app.",
+            "vedapuran.com/gita/support",
+            wm_mode="right",
+            show_app_badge=True,
+        ),
+        "og-gita-privacy.jpg": render_hero_card(
+            MORPANKH,
+            "भगवद्गीता",
+            "Bhagavad Gita — Privacy Policy",
+            "Zero tracking, no account, no ads, completely offline. Your bookmarks and reading progress never leave your device.",
+            "vedapuran.com/gita/privacy",
+            wm_mode="right",
+            show_app_badge=True,
         ),
         "og-rigveda.jpg": render_hero_card(
             None,
             "ऋग्वेद",
-            "Rigveda for iPhone, iPad & Mac",
-            "All 10,535 mantras across 1,028 hymns and 10 mandalas in Sanskrit with Hindi, English and word-by-word meanings. Entirely offline.",
+            "Rigveda — iPhone, iPad & Mac",
+            "All 10,535 mantras across 10 mandalas — Sanskrit, Hindi & English, Duo book spreads & on-device semantic search.",
             "vedapuran.com/rigveda",
             wm_mode="center",
+            show_app_badge=True,
+        ),
+        "og-rigveda-support.jpg": render_hero_card(
+            None,
+            "ऋग्वेद",
+            "Rigveda — App Support",
+            "Help, FAQs, offline semantic search, Duo & iPad reading, widgets and direct support for the Rigveda Apple app.",
+            "vedapuran.com/rigveda/support",
+            wm_mode="center",
+            show_app_badge=True,
+        ),
+        "og-rigveda-privacy.jpg": render_hero_card(
+            None,
+            "ऋग्वेद",
+            "Rigveda — Privacy Policy",
+            "Zero tracking, no account, no ads, completely offline. All 10,535 mantras and your reading progress stay on your device.",
+            "vedapuran.com/rigveda/privacy",
+            wm_mode="center",
+            show_app_badge=True,
         ),
     }
     for name, img in root_cards.items():
         img.save(SRC_IMG_DIR / name, "JPEG", quality=86, optimize=True, progressive=True)
         img.save(DOCS_IMG_DIR / name, "JPEG", quality=86, optimize=True, progressive=True)
 
-    print(f"Generated {count} verse OG cards + default.jpg + {len(root_cards)} root site OG cards.")
+    print(f"Generated {count} verse OG cards + {len(root_cards)} main/app meta OG cards.")
 
 
 if __name__ == "__main__":
