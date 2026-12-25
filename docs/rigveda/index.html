@@ -225,14 +225,29 @@
       if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
       document.querySelectorAll('.phone, .tablet, .duo').forEach(function (el) {
         var area = el.closest('.feature, .app') || el;
+        var maxY = el.classList.contains('duo') ? 10 : 14;
+        var maxX = el.classList.contains('duo') ? 8 : 11;
         area.addEventListener('pointermove', function (e) {
+          var ar = area.getBoundingClientRect();
           var r = el.getBoundingClientRect();
-          el.style.setProperty('--ry', (((e.clientX - (r.left + r.width / 2)) / innerWidth) * 12).toFixed(2) + 'deg');
-          el.style.setProperty('--rx', ((-(e.clientY - (r.top + r.height / 2)) / innerHeight) * 9).toFixed(2) + 'deg');
+          var nx = Math.max(-1, Math.min(1, ((e.clientX - (ar.left + ar.width / 2)) / (ar.width / 2))));
+          var ny = Math.max(-1, Math.min(1, ((e.clientY - (ar.top + ar.height / 2)) / (ar.height / 2))));
+          var ry = nx * maxY;
+          var rx = -ny * maxX;
+          el.classList.add('is-tilting');
+          el.style.setProperty('--ry', ry.toFixed(2) + 'deg');
+          el.style.setProperty('--rx', rx.toFixed(2) + 'deg');
+          el.style.setProperty('--sx', (-ry * 1.4).toFixed(1) + 'px');
+          el.style.setProperty('--sy', (rx * 1.2).toFixed(1) + 'px');
+          el.style.setProperty('--mx', (((e.clientX - r.left) / r.width) * 100).toFixed(1) + '%');
+          el.style.setProperty('--my', (((e.clientY - r.top) / r.height) * 100).toFixed(1) + '%');
         });
         area.addEventListener('pointerleave', function () {
+          el.classList.remove('is-tilting');
           el.style.setProperty('--ry', '0deg');
           el.style.setProperty('--rx', '0deg');
+          el.style.setProperty('--sx', '0px');
+          el.style.setProperty('--sy', '0px');
         });
       });
     })();
