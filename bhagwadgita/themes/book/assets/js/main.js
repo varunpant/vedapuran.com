@@ -9,6 +9,7 @@
   var THEME_KEY = "gita:theme";
   var SIZE_KEY = "gita:size";
   var PART_KEY = "gita:parts";
+  var BOOKMARK_KEY = "gita:bookmarks";
   var root = document.documentElement;
   var BASE = (document.currentScript && document.currentScript.dataset.base) || "/";
   var CHAPTER_LENGTHS = [47, 72, 43, 42, 29, 47, 30, 28, 34, 42, 55, 20, 34, 27, 20, 24, 28, 78];
@@ -28,7 +29,7 @@
 
   /* ---------- panel manager (only one popover open at a time) ------- */
 
-  var PANEL_IDS = ["appearance", "settings", "jump"];
+  var PANEL_IDS = ["appearance", "settings", "jump", "bookmarks"];
 
   function setPanel(id, open, fromDock) {
     for (var i = 0; i < PANEL_IDS.length; i++) {
@@ -48,6 +49,9 @@
       if (shouldOpen && pid === "jump" && el) {
         var inp = el.querySelector("input");
         if (inp) inp.focus();
+      }
+      if (shouldOpen && pid === "bookmarks") {
+        renderBookmarks();
       }
     }
   }
@@ -390,6 +394,129 @@
       remember(PART_KEY, JSON.stringify(chosen));
     });
   }
+
+  /* ---------- bookmarks (localStorage, sorted in book order) -------- */
+
+  function readBookmarks() {
+    try {
+      var arr = JSON.parse(localStorage.getItem(BOOKMARK_KEY) || "[]");
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function writeBookmarks(list) {
+    list.sort(function (a, b) { return a.ch !== b.ch ? a.ch - b.ch : a.su - b.su; });
+    remember(BOOKMARK_KEY, JSON.stringify(list));
+  }
+
+  function isBookmarked(list, ch, su) {
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].ch === ch && list[i].su === su) return true;
+    }
+    return false;
+  }
+
+  var toastEl = null;
+  var toastTimer = null;
+  function showToast(msg) {
+    if (!toastEl) {
+      toastEl = document.createElement("div");
+      toastEl.className = "reader-toast";
+      toastEl.setAttribute("role", "status");
+      toastEl.setAttribute("aria-live", "polite");
+      document.body.appendChild(toastEl);
+    }
+    toastEl.textContent = msg;
+    toastEl.classList.add("is-visible");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toastEl.classList.remove("is-visible");
+    }, 1800);
+  }
+
+  function syncBookmarkButtons() {
+    var list = readBookmarks();
+    var btns = document.querySelectorAll("[data-bookmark-current]");
+    for (var i = 0; i < btns.length; i++) {
+      var ch = parseInt(btns[i].getAttribute("data-bm-ch"), 10);
+      var su = parseInt(btns[i].getAttribute("data-bm-su"), 10);
+      var saved = isBookmarked(list, ch, su);
+      btns[i].classList.toggle("is-saved", saved);
+      btns[i].setAttribute("aria-pressed", saved ? "true" : "false");
+      btns[i].setAttribute("aria-label", saved ? "Remove bookmark for " + ch + "." + su : "Bookmark verse " + ch + "." + su);
+    }
+  }
+
+  function renderBookmarks() {
+    var listEl = document.querySelector("[data-bookmarks-list]");
+    var emptyEl = document.querySelector("[data-bookmarks-empty]");
+    if (!listEl || !emptyEl) return;
+    var list = readBookmarks();
+    listEl.innerHTML = "";
+    emptyEl.hidden = list.length > 0;
+    for (var i = 0; i < list.length; i++) {
+      (function (item) {
+        var li = document.createElement("li");
+        li.className = "bookmarks__item";
+        var a = document.createElement("a");
+        a.className = "bookmarks__link";
+        a.href = BASE + "chapter-" + item.ch + "/sutra-" + item.su + "/";
+        var ref = document.createElement("span");
+        ref.className = "bookmarks__ref";
+        ref.textContent = item.ch + "." + item.su + (item.chName ? " \u00b7 " + item.chName : "");
+        a.appendChild(ref);
+        if (item.sa) {
+          var snip = document.createElement("span");
+          snip.className = "bookmarks__snip";
+          snip.textContent = item.sa;
+          a.appendChild(snip);
+        }
+        var rm = document.createElement("button");
+        rm.type = "button";
+        rm.className = "bookmarks__rm";
+        rm.setAttribute("aria-label", "Remove bookmark " + item.ch + "." + item.su);
+        rm.innerHTML = "&times;";
+        rm.addEventListener("click", function (e) {
+          e.stopPropagation();
+          var next = readBookmarks().filter(function (x) { return !(x.ch === item.ch && x.su === item.su); });
+          writeBookmarks(next);
+          syncBookmarkButtons();
+          renderBookmarks();
+        });
+        li.appendChild(a);
+        li.appendChild(rm);
+        listEl.appendChild(li);
+      })(list[i]);
+    }
+  }
+
+  var bmBtns = document.querySelectorAll("[data-bookmark-current]");
+  for (var bm = 0; bm < bmBtns.length; bm++) {
+    bmBtns[bm].addEventListener("click", function (e) {
+      e.stopPropagation();
+      var ch = parseInt(this.getAttribute("data-bm-ch"), 10);
+      var su = parseInt(this.getAttribute("data-bm-su"), 10);
+      var chName = this.getAttribute("data-bm-chname") || "";
+      var list = readBookmarks();
+      if (isBookmarked(list, ch, su)) {
+        list = list.filter(function (x) { return !(x.ch === ch && x.su === su); });
+        writeBookmarks(list);
+        showToast("Removed bookmark " + ch + "." + su);
+      } else {
+        var code = document.querySelector(".shloka-sanctuary pre.verse-lines code");
+        var firstLine = code ? code.textContent.trim().split("\n")[0].trim() : "";
+        list.push({ ch: ch, su: su, chName: chName, sa: firstLine });
+        writeBookmarks(list);
+        showToast("Bookmarked verse " + ch + "." + su);
+      }
+      syncBookmarkButtons();
+      renderBookmarks();
+    });
+  }
+
+  syncBookmarkButtons();
 
   /* ---------- horizontal touch swipe + keyboard navigation ---------- */
 

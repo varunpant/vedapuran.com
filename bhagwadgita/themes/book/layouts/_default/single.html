@@ -34,7 +34,8 @@
 {{ $feather := partial "peacock-feather.html" . }}
 {{ $content := .Content }}
 {{ $shlokaPattern := `(?s)(<h3[^>]*>मूल श्लोक\s*:?</h3>\s*<pre class="verse-lines"><code>.*?</code></pre>)` }}
-{{ $replacement := printf `<section class="shloka-sanctuary" aria-label="Sanskrit shloka">%s<div class="shloka-sanctuary__body">$1</div></section>` $feather }}
+{{ $bmBtn := printf `<button type="button" class="shloka-bm" data-bookmark-current data-bm-ch="%d" data-bm-su="%d" data-bm-chname="%s" aria-pressed="false" aria-label="Bookmark verse %d.%d" title="Bookmark verse %d.%d"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12a1 1 0 0 1 1 1v15l-7-4.5L5 20V5a1 1 0 0 1 1-1z"/></svg></button>` $ch $su (cond (ne $meta nil) $meta.sa "") $ch $su $ch $su }}
+{{ $replacement := printf `<section class="shloka-sanctuary" aria-label="Sanskrit shloka">%s%s<div class="shloka-sanctuary__body">$1</div></section>` $feather $bmBtn }}
 {{ $rendered := replaceRE $shlokaPattern $replacement $content | safeHTML }}
 
 <div class="swipe-stage" data-swipe-stage {{ with $prevHref }}data-prev-url="{{ . }}" data-prev-label="{{ $prevLabel }}"{{ end }} {{ with $nextHref }}data-next-url="{{ . }}" data-next-label="{{ $nextLabel }}"{{ end }}>
@@ -97,6 +98,10 @@
     <svg class="dock-sliders" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/><circle cx="5.5" cy="4" r="1.4" fill="currentColor"/><circle cx="10.5" cy="8" r="1.4" fill="currentColor"/><circle cx="6.5" cy="12" r="1.4" fill="currentColor"/></svg>
     <span data-dock-preset-label>Sections</span>
     <span class="dock-badge" data-dock-count>8/10</span>
+  </button>
+
+  <button type="button" class="dock-btn dock-btn--icon dock-btn--bm" data-bookmark-current data-bm-ch="{{ $ch }}" data-bm-su="{{ $su }}" data-bm-chname="{{ with $meta }}{{ .sa }}{{ end }}" aria-pressed="false" aria-label="Bookmark verse {{ $ch }}.{{ $su }}" title="Bookmark verse">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12a1 1 0 0 1 1 1v15l-7-4.5L5 20V5a1 1 0 0 1 1-1z"/></svg>
   </button>
 
   <button type="button" class="dock-btn dock-btn--icon dock-btn--aa" data-appearance-toggle aria-controls="appearance" aria-expanded="false" aria-label="Appearance and text size" title="Appearance &amp; text size">Aa</button>

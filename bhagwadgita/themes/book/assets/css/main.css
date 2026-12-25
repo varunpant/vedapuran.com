@@ -53,7 +53,7 @@
     --shloka-bg: linear-gradient(180deg, rgba(72, 16, 16, .88) 0%, rgba(56, 11, 11, .94) 100%);
     --shloka-color: #F7D884;
     --shloka-shadow: 0 2px 18px rgba(24, 3, 3, .45);
-    --feather-opacity: .17;
+    --feather-opacity: .22;
 
     --dock-bg: rgba(54, 11, 11, .88);
     --dock-border: rgba(224, 176, 74, .34);
@@ -388,9 +388,11 @@ a:link, a:visited {
     position: absolute;
     top: 50%;
     left: 50%;
-    transform: translate(-50%, -50%);
-    width: min(350px, 82%);
-    height: auto;
+    transform: translate(-50%, -50%) rotate(8deg);
+    height: 112%;
+    width: auto;
+    max-width: 82%;
+    object-fit: contain;
     opacity: var(--feather-opacity);
     pointer-events: none;
     z-index: 0;
@@ -398,12 +400,147 @@ a:link, a:visited {
 
 html[data-theme="sepia"] .shloka-feather,
 html[data-theme="light"] .shloka-feather {
-    filter: brightness(.62) saturate(1.25);
+    filter: brightness(.56) saturate(1.3);
+    opacity: .18;
 }
 
 .shloka-sanctuary__body {
     position: relative;
     z-index: 1;
+}
+
+/* Bookmark button tucked gracefully in top-right of the shloka sanctuary */
+.shloka-bm {
+    position: absolute;
+    top: 14px;
+    right: 26px;
+    z-index: 2;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--rule);
+    background: var(--surface-soft);
+    color: var(--ink-soft);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: border-color 150ms ease, color 150ms ease, background 150ms ease, transform 150ms var(--nav-ease);
+}
+
+.shloka-bm:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    transform: scale(1.06);
+}
+
+.shloka-bm svg,
+.dock-btn--bm svg {
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.shloka-bm.is-saved,
+.dock-btn--bm.is-saved {
+    color: var(--gold) !important;
+    border-color: var(--gold);
+}
+
+.shloka-bm.is-saved svg,
+.dock-btn--bm.is-saved svg {
+    fill: currentColor;
+}
+
+/* Bookmarks list popover */
+.bookmarks__list {
+    list-style: none;
+    margin: 12px 0 0;
+    padding: 0;
+}
+
+.bookmarks__item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--rule);
+}
+
+.bookmarks__item:last-child { border-bottom: 0; }
+
+.bookmarks__link {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.bookmarks__ref {
+    font-size: .86rem;
+    font-weight: 600;
+    color: var(--gold);
+}
+
+.bookmarks__snip {
+    font-family: var(--font-sanskrit);
+    font-size: .84rem;
+    color: var(--ink-soft);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.bookmarks__rm {
+    flex: none;
+    width: 28px;
+    height: 28px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--ink-soft);
+    font-size: 1.2rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.bookmarks__rm:hover { background: var(--surface-soft); color: var(--ink); }
+
+.bookmarks__empty {
+    margin-top: 12px;
+    font-size: .86rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+}
+
+/* Gentle bookmark toast above the dock */
+.reader-toast {
+    position: fixed;
+    left: calc(var(--rail-width) + (100vw - var(--rail-width)) / 2);
+    bottom: calc(70px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 8px);
+    z-index: 70;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: var(--dock-bg);
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-family: var(--font-ui);
+    font-size: .82rem;
+    font-weight: 600;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, .35);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 160ms ease, transform 160ms var(--nav-ease);
+}
+
+.reader-toast.is-visible {
+    opacity: 1;
+    transform: translate(-50%, 0);
 }
 
 .shloka-sanctuary h3 {
@@ -840,6 +977,7 @@ html[data-theme="light"] .shloka-feather {
         padding: 1.85rem 1.15rem;
         border-radius: 18px;
     }
+    .shloka-bm { top: 10px; right: 12px; width: 34px; height: 34px; }
     .shloka-sanctuary::before,
     .shloka-sanctuary::after { display: none; }
 }
@@ -1190,6 +1328,35 @@ html[data-theme="light"] .shloka-feather {
     font-size: 1.3rem;
     font-weight: 400;
     color: var(--gold);
+}
+
+.sidenav__actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.sidenav__bm {
+    flex: none;
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    border: 0;
+    border-radius: 8px;
+    background: var(--surface-soft);
+    color: var(--gold);
+}
+
+.sidenav__bm svg {
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
 .sidenav__close {

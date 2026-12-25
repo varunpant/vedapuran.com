@@ -11,6 +11,11 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
     </button>
 
+    <button type="button" class="rail__btn" data-bookmarks-toggle
+            aria-controls="bookmarks" aria-expanded="false" aria-label="Saved bookmarks" title="Bookmarks">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12a1 1 0 0 1 1 1v15l-7-4.5L5 20V5a1 1 0 0 1 1-1z"/></svg>
+    </button>
+
     <button type="button" class="rail__btn" data-jump-toggle
             aria-controls="jump" aria-expanded="false" aria-label="Go to a verse" title="Go to verse (g)">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
@@ -101,6 +106,16 @@
   </ul>
 
   <p class="settings__note">Toggle any commentator or section on or off. Saved in this browser.</p>
+</div>
+
+{{/* Saved Bookmarks popover */}}
+<div class="panel bookmarks" id="bookmarks" hidden>
+  <button type="button" class="panel__close" data-close-panel="bookmarks"
+          aria-label="Close">&times;</button>
+  <p class="panel__title">Bookmarks</p>
+  <ul class="bookmarks__list" data-bookmarks-list></ul>
+  <p class="bookmarks__empty" data-bookmarks-empty>No saved verses yet. Tap the bookmark ribbon on any verse to keep it here.</p>
+  <p class="settings__note">Saved locally in this browser.</p>
 </div>
 
 {{/* Jump to any verse */}}
