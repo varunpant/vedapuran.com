@@ -65,11 +65,11 @@
   <p class="settings__note">Saved locally in this browser.</p>
 </div>
 
-{{/* Language Presets & Verse Details popover */}}
+{{/* Commentators & Verse Sections toggle popover */}}
 <div class="panel settings" id="settings" hidden>
   <button type="button" class="panel__close" data-close-panel="settings"
           aria-label="Close">&times;</button>
-  <p class="panel__title">Translations &amp; details</p>
+  <p class="panel__title">Commentators &amp; sections</p>
 
   <div class="preset-row" role="group" aria-label="Quick reading presets">
     <button type="button" class="preset-btn" data-preset="all">All</button>
@@ -80,30 +80,27 @@
 
   <p class="settings__group">Sanskrit</p>
   <ul class="settings__list">
-    <li><label><input type="checkbox" data-part="translit" checked> Transliteration (IAST)</label></li>
+    <li><label><span class="toggle-text"><span>Transliteration</span><span class="settings__by">IAST Roman script</span></span><input type="checkbox" class="toggle-switch" data-part="translit" checked></label></li>
   </ul>
 
-  <p class="settings__group">हिन्दी</p>
+  <p class="settings__group">English explanations</p>
   <ul class="settings__list">
-    <li><label><input type="checkbox" data-part="hi-rendering" checked> अनुवाद</label></li>
-    <li><label><input type="checkbox" data-part="hi-translation" checked>
-      Translation <span class="settings__by">Swami Ramsukhdas</span></label></li>
-    <li><label><input type="checkbox" data-part="hi-commentary" checked>
-      Commentary <span class="settings__by">Swami Chinmayananda</span></label></li>
-    <li><label><input type="checkbox" data-part="hi-meaning" checked> भावार्थ</label></li>
-    <li><label><input type="checkbox" data-part="hi-words"> शब्दार्थ</label></li>
+    <li><label><span class="toggle-text"><span>Swami Sivananda</span><span class="settings__by">Classic English translation</span></span><input type="checkbox" class="toggle-switch" data-part="en-translation" checked></label></li>
+    <li><label><span class="toggle-text"><span>Modern Translation</span><span class="settings__by">Concise English rendering</span></span><input type="checkbox" class="toggle-switch" data-part="en-rendering" checked></label></li>
+    <li><label><span class="toggle-text"><span>Meaning</span><span class="settings__by">Verse explanation &amp; context</span></span><input type="checkbox" class="toggle-switch" data-part="en-meaning" checked></label></li>
+    <li><label><span class="toggle-text"><span>Word by word</span><span class="settings__by">Sanskrit terms explained</span></span><input type="checkbox" class="toggle-switch" data-part="en-words"></label></li>
   </ul>
 
-  <p class="settings__group">English</p>
+  <p class="settings__group">हिन्दी व्याख्या एवं अनुवाद</p>
   <ul class="settings__list">
-    <li><label><input type="checkbox" data-part="en-rendering" checked> Translation</label></li>
-    <li><label><input type="checkbox" data-part="en-translation" checked>
-      Translation <span class="settings__by">Swami Sivananda</span></label></li>
-    <li><label><input type="checkbox" data-part="en-meaning" checked> Meaning</label></li>
-    <li><label><input type="checkbox" data-part="en-words"> Word by word</label></li>
+    <li><label><span class="toggle-text"><span>Swami Ramsukhdas</span><span class="settings__by">हिन्दी अनुवाद</span></span><input type="checkbox" class="toggle-switch" data-part="hi-translation" checked></label></li>
+    <li><label><span class="toggle-text"><span>Swami Chinmayananda</span><span class="settings__by">हिन्दी भाष्य (Commentary)</span></span><input type="checkbox" class="toggle-switch" data-part="hi-commentary" checked></label></li>
+    <li><label><span class="toggle-text"><span>अनुवाद</span><span class="settings__by">सरल हिन्दी अनुवाद</span></span><input type="checkbox" class="toggle-switch" data-part="hi-rendering" checked></label></li>
+    <li><label><span class="toggle-text"><span>भावार्थ</span><span class="settings__by">श्लोक का सार</span></span><input type="checkbox" class="toggle-switch" data-part="hi-meaning" checked></label></li>
+    <li><label><span class="toggle-text"><span>शब्दार्थ</span><span class="settings__by">प्रत्येक शब्द का अर्थ</span></span><input type="checkbox" class="toggle-switch" data-part="hi-words"></label></li>
   </ul>
 
-  <p class="settings__note">Remembered in this browser.</p>
+  <p class="settings__note">Toggle any commentator or section on or off. Saved in this browser.</p>
 </div>
 
 {{/* Jump to any verse */}}

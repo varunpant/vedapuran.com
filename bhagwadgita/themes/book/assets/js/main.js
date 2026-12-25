@@ -30,12 +30,17 @@
 
   var PANEL_IDS = ["appearance", "settings", "jump"];
 
-  function setPanel(id, open) {
+  function setPanel(id, open, fromDock) {
     for (var i = 0; i < PANEL_IDS.length; i++) {
       var pid = PANEL_IDS[i];
       var el = document.getElementById(pid);
       var shouldOpen = pid === id && open;
-      if (el) el.hidden = !shouldOpen;
+      if (el) {
+        el.hidden = !shouldOpen;
+        if (shouldOpen) {
+          el.classList.toggle("panel--dock", !!fromDock);
+        }
+      }
       var btns = document.querySelectorAll("[data-" + pid + "-toggle]");
       for (var b = 0; b < btns.length; b++) {
         btns[b].setAttribute("aria-expanded", shouldOpen ? "true" : "false");
@@ -48,7 +53,7 @@
   }
 
   function closeAllPanels() {
-    setPanel("", false);
+    setPanel("", false, false);
   }
 
   for (var p = 0; p < PANEL_IDS.length; p++) {
@@ -60,7 +65,8 @@
           var el = document.getElementById(pid);
           if (!el) return;
           if (root.classList.contains("nav-open")) setNav(false);
-          setPanel(pid, el.hidden);
+          var fromDock = !!(this.closest && this.closest(".reader-dock"));
+          setPanel(pid, el.hidden, fromDock);
         });
       }
     })(PANEL_IDS[p]);
@@ -303,9 +309,9 @@
   function detectPresetLabel(chosen) {
     var hasHi = chosen["hi-rendering"] || chosen["hi-translation"] || chosen["hi-commentary"] || chosen["hi-meaning"] || chosen["hi-words"];
     var hasEn = chosen["en-rendering"] || chosen["en-translation"] || chosen["en-meaning"] || chosen["en-words"];
-    if (hasHi && hasEn) return "SA \u00b7 HI \u00b7 EN";
-    if (hasEn) return "SA \u00b7 EN";
-    if (hasHi) return "SA \u00b7 \u0939\u093f\u0928\u094d\u0926\u0940";
+    if (hasHi && hasEn) return "Sections";
+    if (hasEn) return "English";
+    if (hasHi) return "हिन्दी";
     return "Shloka";
   }
 
@@ -338,11 +344,19 @@
 
   function syncDockAndBoxes() {
     var boxes = document.querySelectorAll("[data-part]");
+    var enabled = 0;
+    var total = 0;
+    for (var k in PART_DEFAULTS) {
+      total++;
+      if (chosen[k]) enabled++;
+    }
     for (var b = 0; b < boxes.length; b++) {
       boxes[b].checked = !!chosen[boxes[b].getAttribute("data-part")];
     }
     var lbl = document.querySelector("[data-dock-preset-label]");
     if (lbl) lbl.textContent = detectPresetLabel(chosen);
+    var cnt = document.querySelector("[data-dock-count]");
+    if (cnt) cnt.textContent = enabled + "/" + total;
   }
 
   function applyParts() {
