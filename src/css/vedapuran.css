@@ -318,13 +318,30 @@ a:focus-visible {
 .crumb a {
   display: inline-flex;
   align-items: center;
+  gap: .6rem;
   min-height: 44px;
   font-size: 1.55rem;
   line-height: 1;
   color: var(--gold);
   text-decoration: none;
 }
+.crumb-mark {
+  display: block;
+  width: 2.15rem;
+  height: auto;
+  flex: none;
+  filter: drop-shadow(0 1px 6px rgba(242, 203, 110, .28));
+  transition: transform .3s ease, filter .3s ease;
+}
+.crumb a span {
+  display: inline-block;
+  padding-top: .16em;
+}
 .crumb a:hover { color: #FCE498; }
+.crumb a:hover .crumb-mark {
+  transform: translateY(-1px);
+  filter: drop-shadow(0 2px 10px rgba(252, 228, 152, .45));
+}
 
 .app .latin,
 .doc .latin {
@@ -550,7 +567,7 @@ footer a + a { margin-left: .8rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .card, .leaf::before, .leaf::after,
-  .phone, .tablet, .duo { transition: none; transform: none; }
+  .crumb-mark, .phone, .tablet, .duo { transition: none; transform: none; }
 }
 
 /* ---- responsive -------------------------------------------------- */
