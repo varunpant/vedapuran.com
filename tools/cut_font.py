@@ -19,7 +19,16 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PAGES = ["src/index.html", "src/rigveda/index.html", "src/rigveda/support.html", "src/404.html"]
+PAGES = [
+    "src/index.html",
+    "src/rigveda/index.html",
+    "src/rigveda/support/index.html",
+    "src/rigveda/privacy/index.html",
+    "src/gita/index.html",
+    "src/gita/support/index.html",
+    "src/gita/privacy/index.html",
+    "src/404.html",
+]
 OUT = ROOT / "src/fonts/tiro-sanskrit.woff2"
 FAMILY = "Tiro Devanagari Sanskrit"
 # Google serves woff2 only to a browser it recognises.

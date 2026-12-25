@@ -284,6 +284,13 @@ main.app {
   line-height: 0;
 }
 .store img { display: block; width: auto; height: 3.25rem; }
+.alt-link {
+  margin: .9rem 0 0;
+  font-size: 1rem;
+  color: var(--leaf-dim);
+}
+.alt-link a { color: var(--gold); text-underline-offset: 3px; }
+.alt-link a:hover { color: #F0C868; }
 
 .phone {
   width: clamp(15rem, 26vw, 18.5rem);
