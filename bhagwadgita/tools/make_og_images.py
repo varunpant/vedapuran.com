@@ -372,7 +372,6 @@ def main():
             "All 18 chapters and 701 verses in original Sanskrit, pure Hindi & English — online or in the offline Apple app.",
             "vedapuran.com/bhagwadgita",
             wm_mode="center",
-            show_app_badge=True,
         )
         gita_default.save(OUT_DIR / "default.jpg", "JPEG", quality=86, optimize=True, progressive=True)
 
@@ -384,16 +383,14 @@ def main():
             "Hindu scripture in original Sanskrit, Hindi & English — the complete Bhagavad Gita and Rigveda on iPhone, iPad & Mac.",
             "vedapuran.com",
             wm_mode="center",
-            show_app_badge=True,
         ),
         "og-gita.jpg": render_hero_card(
             MORPANKH,
             "भगवद्गीता",
-            "Gita — iPhone, iPad & Mac",
+            "Bhagavad Gita",
             "All 701 verses across 18 chapters — Sanskrit, Hindi & English, Duo two-page spreads, word-by-word meanings & offline search.",
-            "vedapuran.com/gita",
+            "vedapuran.com/gita  ·  iPhone · iPad · Mac",
             wm_mode="right",
-            show_app_badge=True,
         ),
         "og-gita-support.jpg": render_hero_card(
             MORPANKH,
@@ -402,7 +399,6 @@ def main():
             "Help, FAQs, widgets, Duo two-page reading, offline search and direct contact for the Bhagavad Gita Apple app.",
             "vedapuran.com/gita/support",
             wm_mode="right",
-            show_app_badge=True,
         ),
         "og-gita-privacy.jpg": render_hero_card(
             MORPANKH,
@@ -411,16 +407,14 @@ def main():
             "Zero tracking, no account, no ads, completely offline. Your bookmarks and reading progress never leave your device.",
             "vedapuran.com/gita/privacy",
             wm_mode="right",
-            show_app_badge=True,
         ),
         "og-rigveda.jpg": render_hero_card(
             None,
             "ऋग्वेद",
-            "Rigveda — iPhone, iPad & Mac",
+            "Rigveda",
             "All 10,535 mantras across 10 mandalas — Sanskrit, Hindi & English, Duo book spreads & on-device semantic search.",
-            "vedapuran.com/rigveda",
+            "vedapuran.com/rigveda  ·  iPhone · iPad · Mac",
             wm_mode="center",
-            show_app_badge=True,
         ),
         "og-rigveda-support.jpg": render_hero_card(
             None,
@@ -429,7 +423,6 @@ def main():
             "Help, FAQs, offline semantic search, Duo & iPad reading, widgets and direct support for the Rigveda Apple app.",
             "vedapuran.com/rigveda/support",
             wm_mode="center",
-            show_app_badge=True,
         ),
         "og-rigveda-privacy.jpg": render_hero_card(
             None,
@@ -438,7 +431,6 @@ def main():
             "Zero tracking, no account, no ads, completely offline. All 10,535 mantras and your reading progress stay on your device.",
             "vedapuran.com/rigveda/privacy",
             wm_mode="center",
-            show_app_badge=True,
         ),
     }
     for name, img in root_cards.items():
