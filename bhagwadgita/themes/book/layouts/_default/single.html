@@ -1,17 +1,112 @@
 {{ define "main" }}
-{{ $meta := index hugo.Data.chapters (string .Params.chapter) }}
+{{ $ch := int .Params.chapter }}
+{{ $su := int .Params.sutra }}
+{{ $meta := index hugo.Data.chapters (string $ch) }}
 
-<article class="verse-page">
-  <p class="verse-page__eyebrow">
-    <a href="{{ printf "chapter-%v/" .Params.chapter | relURL }}">Chapter {{ .Params.chapter }}</a>
-    {{ with $meta }} &middot; <span class="verse-page__chapter-name">{{ .sa }}</span>{{ end }}
-  </p>
-  {{/* Rendered from the params rather than .Title ("Verse: 2,47") so the
-       heading reads the way the verse is actually cited. */}}
-  <h1 class="title">Bhagavad Gita {{ .Params.chapter }}.{{ .Params.sutra }}</h1>
+{{/* Compute adjacent verses across chapter boundaries (1.47 -> 2.1, 2.1 -> 1.47) */}}
+{{ $lengths := slice 47 72 43 42 29 47 30 28 34 42 55 20 34 27 20 24 28 78 }}
+{{ $chLen := index $lengths (sub $ch 1) }}
+{{ $prevHref := "" }}
+{{ $prevLabel := "" }}
+{{ if gt $su 1 }}
+  {{ $prevHref = printf "chapter-%d/sutra-%d/" $ch (sub $su 1) | relURL }}
+  {{ $prevLabel = printf "%d.%d" $ch (sub $su 1) }}
+{{ else if gt $ch 1 }}
+  {{ $prevCh := sub $ch 1 }}
+  {{ $prevSu := index $lengths (sub $prevCh 1) }}
+  {{ $prevHref = printf "chapter-%d/sutra-%d/" $prevCh $prevSu | relURL }}
+  {{ $prevLabel = printf "%d.%d" $prevCh $prevSu }}
+{{ end }}
 
-  {{ .Content }}
-</article>
+{{ $nextHref := "" }}
+{{ $nextLabel := "" }}
+{{ if lt $su $chLen }}
+  {{ $nextHref = printf "chapter-%d/sutra-%d/" $ch (add $su 1) | relURL }}
+  {{ $nextLabel = printf "%d.%d" $ch (add $su 1) }}
+{{ else if lt $ch 18 }}
+  {{ $nextCh := add $ch 1 }}
+  {{ $nextHref = printf "chapter-%d/sutra-1/" $nextCh | relURL }}
+  {{ $nextLabel = printf "%d.1" $nextCh }}
+{{ end }}
 
-{{ partial "pagination.html" . }}
+{{/* Wrap the Sanskrit shloka (<h3 ...>मूल श्लोक :</h3><pre class="verse-lines">...</pre>)
+     inside a dedicated sanctuary card with the faded golden Krishna peacock feather SVG behind it. */}}
+{{ $feather := partial "peacock-feather.html" . }}
+{{ $content := .Content }}
+{{ $shlokaPattern := `(?s)(<h3[^>]*>मूल श्लोक\s*:?</h3>\s*<pre class="verse-lines"><code>.*?</code></pre>)` }}
+{{ $replacement := printf `<section class="shloka-sanctuary" aria-label="Sanskrit shloka">%s<div class="shloka-sanctuary__body">$1</div></section>` $feather }}
+{{ $rendered := replaceRE $shlokaPattern $replacement $content | safeHTML }}
+
+<div class="swipe-stage" data-swipe-stage {{ with $prevHref }}data-prev-url="{{ . }}" data-prev-label="{{ $prevLabel }}"{{ end }} {{ with $nextHref }}data-next-url="{{ . }}" data-next-label="{{ $nextLabel }}"{{ end }}>
+  <div class="swipe-hint swipe-hint--prev" aria-hidden="true">{{ with $prevLabel }}&lsaquo; {{ . }}{{ end }}</div>
+  <div class="swipe-hint swipe-hint--next" aria-hidden="true">{{ with $nextLabel }}{{ . }} &rsaquo;{{ end }}</div>
+
+  <article class="verse-page">
+    <header class="verse-page__header">
+      <p class="verse-page__eyebrow">
+        <a href="{{ printf "chapter-%d/" $ch | relURL }}">Chapter {{ $ch }}</a>
+        {{ with $meta }}
+          <span class="verse-page__sep" aria-hidden="true">&middot;</span>
+          <span class="verse-page__chapter-name" lang="sa">{{ .sa }}</span>
+          <span class="verse-page__chapter-en">({{ .en }})</span>
+        {{ end }}
+      </p>
+      <h1 class="title">Bhagavad Gita <span class="title__ref">{{ $ch }}.{{ $su }}</span></h1>
+    </header>
+
+    <div class="verse-body">
+      {{ $rendered }}
+    </div>
+  </article>
+</div>
+
+{{/* Desktop subtle side arrows */}}
+{{ with $prevHref }}
+<a class="side-nav side-nav--prev" href="{{ . }}" aria-label="Previous verse {{ $prevLabel }}" title="Previous verse ({{ $prevLabel }})">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+</a>
+{{ end }}
+{{ with $nextHref }}
+<a class="side-nav side-nav--next" href="{{ . }}" aria-label="Next verse {{ $nextLabel }}" title="Next verse ({{ $nextLabel }})">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+</a>
+{{ end }}
+
+{{/* Mere-Bible-inspired Floating Bottom Reader Control Dock */}}
+<nav class="reader-dock" aria-label="Verse navigation and reading controls">
+  <a class="dock-btn dock-btn--icon dock-btn--home" href="{{ "" | relURL }}" aria-label="Bhagavad Gita home" title="Home">ग</a>
+
+  {{ if $prevHref }}
+  <a class="dock-btn dock-btn--icon" href="{{ $prevHref }}" aria-label="Previous verse {{ $prevLabel }}" title="Previous ({{ $prevLabel }})">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+  </a>
+  {{ else }}
+  <span class="dock-btn dock-btn--icon is-disabled" aria-disabled="true">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+  </span>
+  {{ end }}
+
+  <button type="button" class="dock-btn dock-btn--pill dock-btn--ref" data-nav-toggle aria-controls="sidenav" aria-expanded="false">
+    <span class="dock-ref__ch">Ch {{ $ch }}</span>
+    <span class="dock-ref__dot" aria-hidden="true">&middot;</span>
+    <span class="dock-ref__vs">{{ $ch }}.{{ $su }}</span>
+    <svg class="dock-chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+  </button>
+
+  <button type="button" class="dock-btn dock-btn--pill dock-btn--lang" data-settings-toggle aria-controls="settings" aria-expanded="false">
+    <span data-dock-preset-label>SA · HI · EN</span>
+  </button>
+
+  <button type="button" class="dock-btn dock-btn--icon dock-btn--aa" data-appearance-toggle aria-controls="appearance" aria-expanded="false" aria-label="Appearance and text size" title="Appearance &amp; text size">Aa</button>
+
+  {{ if $nextHref }}
+  <a class="dock-btn dock-btn--icon" href="{{ $nextHref }}" aria-label="Next verse {{ $nextLabel }}" title="Next ({{ $nextLabel }})">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+  </a>
+  {{ else }}
+  <span class="dock-btn dock-btn--icon is-disabled" aria-disabled="true">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+  </span>
+  {{ end }}
+</nav>
 {{ end }}

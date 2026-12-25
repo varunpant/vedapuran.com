@@ -1,10 +1,7 @@
 /* =================================================================
-   Bhagavad Gita — theme "book"
+   Bhagavad Gita — Vedapuran × Mere-Bible Reader ("book" theme)
    ================================================================= */
 
-/* The app's two faces, self-hosted. Variable, so one file covers every weight
-   the site sets — and `font-display: swap` means the text is readable while
-   they load rather than invisible. */
 @font-face {
     font-family: 'Inter';
     src: url('../fonts/Inter-Variable.ttf') format('truetype-variations');
@@ -21,61 +18,188 @@
     font-display: swap;
 }
 
+/* ---------- Themes: Default = Vedapuran Kumkum & Gold -------------- */
+
 :root {
-    --nav-width: 300px;
+    --rail-width: 58px;
+    --nav-width: 316px;
     --nav-ease: cubic-bezier(.32, .72, 0, 1);
-    --nav-duration: 320ms;
+    --nav-duration: 300ms;
+    --read-scale: 1;
 
-    --ink: #2b2b2b;
-    --ink-soft: #6b6b6b;
-    --maroon: #800000;
-    --cream: #f7f7f0;
-    --rule: #e6e2d6;
+    /* Sacred Vedapuran Palette (default) */
+    --page-bg: #5B1616;
+    --page-bg-glow: radial-gradient(ellipse 90% 52% at 50% 0%, #6E1C1A 0%, transparent 72%);
+    --surface: #4B1111;
+    --surface-elev: rgba(63, 13, 13, .92);
+    --surface-soft: rgba(233, 207, 148, .08);
+    --cream: rgba(45, 9, 9, .58);
+    --ink: #F5E6C4;
+    --ink-soft: #D6BE8E;
+    --gold: #F2CB6E;
+    --gold-dim: #E0B04A;
+    --accent-1: #F2CB6E;
+    --accent-2: #E0B04A;
+    --maroon: #F2CB6E;
+    --rule: rgba(224, 176, 74, .22);
+    --rule-strong: rgba(224, 176, 74, .38);
 
-    /* highlight */
-    --accent-1: #ffd24a;
-    --accent-2: #ff8a1f;
-    --accent-grad: linear-gradient(135deg, #ffd24a 0%, #ffab2e 45%, #ff8a1f 100%);
-    --accent-grad-soft: linear-gradient(135deg, #fff3cf 0%, #ffe2ab 100%);
-    /* The app's rail, top to bottom: saffron into vermillion. */
-    --rail-grad: linear-gradient(180deg, #ffd24a 0%, #ffa21c 38%, #ff6f17 72%, #e8451e 100%);
+    --accent-grad: linear-gradient(135deg, #F5D47A 0%, #E0B04A 52%, #C98C28 100%);
+    --accent-grad-soft: rgba(224, 176, 74, .16);
+    --rail-grad: linear-gradient(180deg, #6E1B19 0%, #4C1010 55%, #370A0A 100%);
+    --rail-fg: #F2CB6E;
+    --rail-border: rgba(224, 176, 74, .26);
 
-    /* Devanagari first in the stack wherever the text may be in it: the two
-       faces have no overlapping glyphs, so a browser takes each character from
-       whichever covers it, and the fallback never shows. */
+    --shloka-bg: linear-gradient(180deg, rgba(72, 16, 16, .88) 0%, rgba(56, 11, 11, .94) 100%);
+    --shloka-color: #F7D884;
+    --shloka-shadow: 0 2px 18px rgba(24, 3, 3, .45);
+    --feather-opacity: .17;
+
+    --dock-bg: rgba(54, 11, 11, .88);
+    --dock-border: rgba(224, 176, 74, .34);
+    --dock-pill-bg: rgba(233, 207, 148, .12);
+    --dock-pill-hover: rgba(233, 207, 148, .22);
+    --dock-fg: #F5E6C4;
+    --dock-accent: #F2CB6E;
+
+    /* Typography: Tiro Devanagari Sanskrit + Noto Serif Devanagari + Newsreader */
     --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
-    --font-deva: 'Noto Sans Devanagari', 'Inter', sans-serif;
+    --font-sanskrit: 'Tiro Devanagari Sanskrit', 'Noto Serif Devanagari', 'Noto Sans Devanagari', Georgia, serif;
+    --font-hindi: 'Noto Serif Devanagari', 'Tiro Devanagari Sanskrit', 'Noto Sans Devanagari', Georgia, serif;
+    --font-english: 'Newsreader', Georgia, 'Iowan Old Style', serif;
+    --font-deva: 'Noto Serif Devanagari', 'Tiro Devanagari Sanskrit', 'Noto Sans Devanagari', serif;
 }
 
-*,
-*::before,
-*::after {
-    box-sizing: border-box;
+/* Palm Leaf (Sepia Manuscript) */
+html[data-theme="sepia"] {
+    --page-bg: #F2E5C6;
+    --page-bg-glow: radial-gradient(ellipse 90% 52% at 50% 0%, #F7EDD5 0%, transparent 72%);
+    --surface: #F8EED8;
+    --surface-elev: rgba(248, 238, 216, .95);
+    --surface-soft: rgba(138, 34, 24, .06);
+    --cream: rgba(138, 34, 24, .05);
+    --ink: #2B1A0D;
+    --ink-soft: #6C5238;
+    --gold: #8F1F18;
+    --gold-dim: #B57C1E;
+    --accent-1: #C88C24;
+    --accent-2: #9C2A1C;
+    --maroon: #8F1F18;
+    --rule: rgba(120, 82, 34, .2);
+    --rule-strong: rgba(143, 31, 24, .3);
+
+    --rail-grad: linear-gradient(180deg, #6E1B19 0%, #5B1616 55%, #420D0D 100%);
+    --rail-fg: #F2CB6E;
+    --rail-border: rgba(224, 176, 74, .28);
+
+    --shloka-bg: linear-gradient(180deg, #FBF3E0 0%, #F1DFB6 100%);
+    --shloka-color: #7D1B15;
+    --shloka-shadow: none;
+    --feather-opacity: .20;
+
+    --dock-bg: rgba(250, 242, 224, .92);
+    --dock-border: rgba(140, 96, 36, .28);
+    --dock-pill-bg: rgba(143, 31, 24, .08);
+    --dock-pill-hover: rgba(143, 31, 24, .16);
+    --dock-fg: #2B1A0D;
+    --dock-accent: #8F1F18;
 }
 
-* {
-    margin: 0;
-    padding: 0;
+/* Parchment (Mere Bible Day Paper) */
+html[data-theme="light"] {
+    --page-bg: #F5F2EB;
+    --page-bg-glow: none;
+    --surface: #FFFFFF;
+    --surface-elev: rgba(255, 255, 255, .96);
+    --surface-soft: rgba(91, 22, 22, .05);
+    --cream: #EFEBE1;
+    --ink: #2C2722;
+    --ink-soft: #6D655C;
+    --gold: #7A1E1B;
+    --gold-dim: #B07C1F;
+    --accent-1: #D49A2A;
+    --accent-2: #8F241C;
+    --maroon: #7A1E1B;
+    --rule: #E4DDD0;
+    --rule-strong: #D0C5B2;
+
+    --rail-grad: linear-gradient(180deg, #7A1E1B 0%, #5B1616 60%, #440E0E 100%);
+    --rail-fg: #F5D78B;
+    --rail-border: rgba(224, 176, 74, .25);
+
+    --shloka-bg: linear-gradient(180deg, #FFFFFF 0%, #FAF6EC 100%);
+    --shloka-color: #6B1916;
+    --shloka-shadow: none;
+    --feather-opacity: .16;
+
+    --dock-bg: rgba(255, 255, 255, .92);
+    --dock-border: rgba(44, 39, 34, .12);
+    --dock-pill-bg: #F2EEE5;
+    --dock-pill-hover: #E8E1D4;
+    --dock-fg: #2C2722;
+    --dock-accent: #7A1E1B;
 }
 
-html,
-body {
+/* Night (Obsidian & Gold) */
+html[data-theme="dark"] {
+    --page-bg: #120E0D;
+    --page-bg-glow: radial-gradient(ellipse 80% 45% at 50% 0%, #241614 0%, transparent 72%);
+    --surface: #1B1513;
+    --surface-elev: rgba(27, 21, 19, .95);
+    --surface-soft: rgba(236, 193, 100, .08);
+    --cream: #1B1513;
+    --ink: #EAE1D0;
+    --ink-soft: #A89A84;
+    --gold: #ECC164;
+    --gold-dim: #C99A3B;
+    --accent-1: #ECC164;
+    --accent-2: #E0A23B;
+    --maroon: #ECC164;
+    --rule: rgba(236, 193, 100, .16);
+    --rule-strong: rgba(236, 193, 100, .3);
+
+    --rail-grad: linear-gradient(180deg, #271211 0%, #190C0B 60%, #100807 100%);
+    --rail-fg: #ECC164;
+    --rail-border: rgba(236, 193, 100, .18);
+
+    --shloka-bg: linear-gradient(180deg, #1E1513 0%, #150F0E 100%);
+    --shloka-color: #F4CF7A;
+    --shloka-shadow: 0 2px 18px rgba(0, 0, 0, .55);
+    --feather-opacity: .16;
+
+    --dock-bg: rgba(24, 18, 16, .92);
+    --dock-border: rgba(236, 193, 100, .24);
+    --dock-pill-bg: rgba(236, 193, 100, .1);
+    --dock-pill-hover: rgba(236, 193, 100, .2);
+    --dock-fg: #EAE1D0;
+    --dock-accent: #ECC164;
+}
+
+/* ---------- Reset & Base ------------------------------------------ */
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; padding: 0; }
+
+html, body {
     max-width: 100%;
     overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
 }
 
 body {
-    font-family: var(--font-deva), var(--font-ui);
-    font-size: 1em;
-    line-height: 2em;
+    font-family: var(--font-english);
+    font-size: 1.0625rem;
+    line-height: 1.8;
     color: var(--ink);
-    background: #fff;
+    background: var(--page-bg-glow), var(--page-bg);
+    min-height: 100vh;
+    min-height: 100svh;
+    padding-left: var(--rail-width);
 }
 
-a:link,
-a:visited {
+a:link, a:visited {
     text-decoration: none;
-    color: var(--maroon);
+    color: var(--gold);
 }
 
 .skip-link {
@@ -83,229 +207,1007 @@ a:visited {
     left: -9999px;
     top: 0;
     z-index: 100;
-    background: #fff;
+    background: var(--surface);
+    color: var(--ink);
     padding: 10px 16px;
-    border: 2px solid var(--accent-2);
+    border: 2px solid var(--gold);
 }
 
-.skip-link:focus {
-    left: 8px;
-    top: 8px;
-}
+.skip-link:focus { left: 8px; top: 8px; }
 
-/* ---------- header ------------------------------------------------ */
+/* ---------- Header (Serene, Minimal) ------------------------------ */
 
 .header {
     position: sticky;
     top: 0;
-    z-index: 30;
+    z-index: 25;
     border-bottom: 1px solid var(--rule);
-    min-height: 70px;
-    padding: 10px 16px;
-    background: var(--page-bg);
+    min-height: 60px;
+    padding: 10px 20px;
+    background: color-mix(in srgb, var(--page-bg) 88%, transparent);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
     display: flex;
     align-items: center;
-    gap: 12px;
+    justify-content: center;
 }
 
 .site-title {
-    margin: 0 auto;
-    font-size: 1.6rem;
-    line-height: 1.4;
+    margin: 0;
+    font-family: var(--font-sanskrit);
+    font-size: 1.45rem;
+    font-weight: 400;
+    line-height: 1.3;
+    letter-spacing: .01em;
     text-align: center;
 }
 
 .site-title a {
-    line-height: inherit;
+    color: var(--gold);
     text-decoration: none;
 }
 
-/* Keeps the title optically centred against the burger on the left. */
-.header__spacer {
-    width: 35px;
-    flex: none;
-}
+.header__spacer { display: none; }
 
-/* ---------- burger ------------------------------------------------ */
-
-.burger {
-    flex: none;
-    cursor: pointer;
-    width: 40px;
-    height: 40px;
-    padding: 8px 7px;
-    background: none;
-    border: 0;
-    border-radius: 8px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 5px;
-}
-
-.burger:hover {
-    background: var(--accent-grad-soft);
-}
-
-.burger:focus-visible {
-    outline: 2px solid var(--accent-2);
-    outline-offset: 2px;
-}
-
-.burger .bar {
-    display: block;
-    width: 25px;
-    height: 3px;
-    border-radius: 2px;
-    background-color: #333;
-    transition: transform var(--nav-duration) var(--nav-ease),
-                opacity 160ms linear;
-}
-
-.nav-open .burger .bar1 {
-    transform: translateY(8px) rotate(-45deg);
-}
-
-.nav-open .burger .bar2 {
-    opacity: 0;
-}
-
-.nav-open .burger .bar3 {
-    transform: translateY(-8px) rotate(45deg);
-}
-
-/* ---------- content ----------------------------------------------- */
+/* ---------- Main Column ------------------------------------------- */
 
 .content {
     margin: 0 auto;
-    width: 83.33333%;
-    max-width: 900px;
-    padding-bottom: 40px;
+    width: min(92%, 880px);
+    padding-bottom: 104px;
 }
 
-h1,
-h2 {
-    margin: 20px 10px;
-    padding: 10px;
+/* ---------- Mere-Bible-Style Verse Reader ------------------------- */
+
+.swipe-stage {
+    position: relative;
+    touch-action: pan-y;
 }
 
-.content h1.title {
-    font-size: 1.9rem;
-    line-height: 1.3;
+.swipe-hint {
+    position: fixed;
+    top: 50%;
+    z-index: 20;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: var(--dock-bg);
+    border: 1px solid var(--dock-border);
+    color: var(--dock-accent);
+    font-family: var(--font-ui);
+    font-size: .85rem;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-50%);
+    transition: opacity 120ms ease;
 }
 
-h3 {
-    margin: 10px 20px;
+.swipe-hint--prev { left: calc(var(--rail-width) + 16px); }
+.swipe-hint--next { right: 16px; }
+
+.verse-page {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: clamp(1.5rem, 4vh, 2.75rem) 0 1.5rem;
+    will-change: transform;
 }
 
-pre {
-    white-space: pre-wrap;
-    word-wrap: break-word;
-    text-align: justify;
-    margin: 20px;
-    padding: 10px;
-    background: var(--cream);
-    border-left: 3px solid var(--accent-1);
-    border-radius: 0 6px 6px 0;
+.verse-page.is-sliding {
+    transition: transform 220ms var(--nav-ease), opacity 180ms ease;
 }
 
-code {
-    font-family: inherit !important;
-    font-size: larger !important;
-    line-height: inherit !important;
-    display: block;
+.verse-page__header {
     text-align: center;
-    /* Prose, so the scrape's own wrapping is not the reader's problem. */
-    white-space: normal;
-}
-
-/* The shloka and its transliteration are the exception. Their lines are
-   semantic — where a line ends is part of how the verse is composed — so the
-   breaks are kept, and `pre-wrap` still wraps a line too long for a narrow
-   screen. Selected by the `lines` shortcode's own class rather than by being
-   first on the page: that held only while the shloka was the one block of its
-   kind, and the transliteration added underneath it silently lost its break
-   and ran together as a paragraph. */
-.verse-page .verse-lines code {
-    white-space: pre-wrap;
+    margin-bottom: 1.75rem;
 }
 
 .verse-page__eyebrow {
-    margin: 18px 10px 0;
-    padding: 0 10px;
-    font-size: .85rem;
-    letter-spacing: .04em;
+    font-family: var(--font-ui);
+    font-size: .82rem;
+    font-weight: 500;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.verse-page__eyebrow a {
+    color: var(--gold);
+    font-weight: 600;
+}
+
+.verse-page__eyebrow a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.verse-page__chapter-name {
+    font-family: var(--font-sanskrit);
+    font-size: 1rem;
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--ink);
+}
+
+.verse-page__chapter-en {
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--ink-soft);
+}
+
+.verse-page .title {
+    margin: .45rem 0 0;
+    padding: 0;
+    font-family: var(--font-english);
+    font-size: clamp(1.85rem, 4.5vw, 2.5rem);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -.015em;
+    color: var(--gold);
+}
+
+.title__ref {
+    font-variant-numeric: oldstyle-nums;
+}
+
+/* ---------- Shloka Sanctuary + Faded Golden Krishna Peacock Feather */
+
+.shloka-sanctuary {
+    position: relative;
+    overflow: hidden;
+    margin: 0 0 2.4rem;
+    padding: clamp(2.1rem, 5vw, 3.25rem) clamp(1.25rem, 4vw, 2.75rem);
+    border-radius: 22px;
+    background: var(--shloka-bg);
+    border: 1px solid var(--rule-strong);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 240, 196, .14),
+        0 20px 44px -22px rgba(0, 0, 0, .55);
+    text-align: center;
+}
+
+/* Subtle manuscript inner corner lines */
+.shloka-sanctuary::before,
+.shloka-sanctuary::after {
+    content: "";
+    position: absolute;
+    top: 16%;
+    bottom: 16%;
+    width: 4px;
+    border-left: 1px solid var(--gold-dim);
+    border-right: 1px solid var(--gold-dim);
+    opacity: .34;
+    pointer-events: none;
+}
+
+.shloka-sanctuary::before { left: 16px; }
+.shloka-sanctuary::after  { right: 16px; }
+
+.shloka-feather {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(350px, 82%);
+    height: auto;
+    opacity: var(--feather-opacity);
+    pointer-events: none;
+    z-index: 0;
+}
+
+html[data-theme="sepia"] .shloka-feather,
+html[data-theme="light"] .shloka-feather {
+    filter: brightness(.62) saturate(1.25);
+}
+
+.shloka-sanctuary__body {
+    position: relative;
+    z-index: 1;
+}
+
+.shloka-sanctuary h3 {
+    margin: 0 0 .9rem !important;
+    padding: 0 !important;
+    border: 0 !important;
+    font-family: var(--font-sanskrit);
+    font-size: .92rem !important;
+    font-weight: 400;
+    letter-spacing: .06em;
+    color: var(--ink-soft) !important;
+    text-align: center;
+}
+
+.shloka-sanctuary pre.verse-lines {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    text-align: center;
+}
+
+.shloka-sanctuary pre.verse-lines code {
+    font-family: var(--font-sanskrit) !important;
+    font-size: calc(clamp(1.38rem, 3.4vw, 1.95rem) * var(--read-scale)) !important;
+    line-height: 1.95 !important;
+    font-weight: 400;
+    color: var(--shloka-color);
+    text-shadow: var(--shloka-shadow);
+    white-space: pre-wrap;
+    text-align: center;
+}
+
+/* ---------- Verse Body Sections (Language-specific typography) ---- */
+
+.verse-body > h3 {
+    margin: 2.1rem 0 .65rem;
+    padding: 1.25rem 0 0;
+    border-top: 1px solid var(--rule);
+    font-family: var(--font-ui);
+    font-size: .78rem;
+    font-weight: 600;
+    letter-spacing: .11em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+}
+
+.verse-body > h3[data-section-lang="hi"] {
+    font-family: var(--font-hindi);
+    font-size: .92rem;
+    letter-spacing: .02em;
+    text-transform: none;
+}
+
+.verse-body > pre {
+    margin: 0;
+    padding: 1.05rem 1.25rem;
+    background: var(--cream);
+    border-left: 2.5px solid var(--gold-dim);
+    border-radius: 0 12px 12px 0;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+.verse-body > pre code {
+    display: block;
+    font-family: var(--font-english) !important;
+    font-size: calc(1.08rem * var(--read-scale)) !important;
+    line-height: 1.85 !important;
+    color: var(--ink);
+    text-align: left;
+    white-space: normal;
+}
+
+.verse-body > pre[data-section-lang="hi"] code {
+    font-family: var(--font-hindi) !important;
+    font-size: calc(1.04rem * var(--read-scale)) !important;
+    line-height: 1.95 !important;
+}
+
+/* Transliteration: refined italic serif, centered */
+.verse-body > pre.verse-lines {
+    background: transparent;
+    border-left: 0;
+    padding: .25rem 0 .5rem;
+    text-align: center;
+}
+
+.verse-body > pre.verse-lines code {
+    font-family: var(--font-english) !important;
+    font-style: italic;
+    font-size: calc(1.12rem * var(--read-scale)) !important;
+    line-height: 1.85 !important;
+    color: var(--ink-soft);
+    white-space: pre-wrap;
+    text-align: center;
+}
+
+.verse-body > p {
+    margin: 0 0 .85rem;
+    font-family: var(--font-english);
+    font-size: calc(1.12rem * var(--read-scale));
+    line-height: 1.85;
+    color: var(--ink);
+}
+
+.verse-body > p[data-section-lang="hi"] {
+    font-family: var(--font-hindi);
+    font-size: calc(1.06rem * var(--read-scale));
+    line-height: 1.95;
+}
+
+/* Word-by-word tables */
+.verse-page table {
+    width: 100%;
+    margin: .35rem 0 .75rem;
+    border-collapse: collapse;
+    font-size: calc(1rem * var(--read-scale));
+    line-height: 1.7;
+}
+
+.verse-page table[data-section-lang="hi"] { font-family: var(--font-hindi); }
+.verse-page table[data-section-lang="en"] { font-family: var(--font-english); }
+
+.verse-page thead th {
+    padding: 8px 10px;
+    font-family: var(--font-ui);
+    font-size: .72rem;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    text-align: left;
+    color: var(--gold-dim);
+    border-bottom: 1px solid var(--rule-strong);
+}
+
+.verse-page tbody td {
+    padding: 7px 10px;
+    vertical-align: top;
+    border-bottom: 1px solid var(--rule);
+}
+
+.verse-page tbody td:first-child {
+    width: 38%;
+    font-weight: 600;
+    color: var(--gold);
+}
+
+.verse-page tbody td:last-child { color: var(--ink); }
+
+/* ---------- Desktop Subtle Side Nav Arrows ------------------------ */
+
+.side-nav {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 20;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--rule-strong);
+    background: var(--dock-bg);
+    color: var(--dock-accent) !important;
+    display: grid;
+    place-items: center;
+    opacity: .68;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    transition: opacity 160ms ease, transform 160ms var(--nav-ease), border-color 160ms ease;
+}
+
+.side-nav:hover {
+    opacity: 1;
+    border-color: var(--gold);
+    transform: translateY(-50%) scale(1.06);
+}
+
+.side-nav svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.side-nav--prev { left: calc(var(--rail-width) + 20px); }
+.side-nav--next { right: 20px; }
+
+@media (max-width: 1024px) {
+    .side-nav { display: none; }
+}
+
+/* ---------- Mere-Bible Floating Bottom Reader Dock ---------------- */
+
+.reader-dock {
+    position: fixed;
+    left: calc(var(--rail-width) + (100vw - var(--rail-width)) / 2);
+    bottom: max(14px, env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    z-index: 45;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 8px;
+    max-width: calc(100vw - var(--rail-width) - 20px);
+    border-radius: 999px;
+    background: var(--dock-bg);
+    border: 1px solid var(--dock-border);
+    box-shadow: 0 12px 34px rgba(0, 0, 0, .34);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    font-family: var(--font-ui);
+}
+
+.dock-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    height: 38px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--dock-pill-bg);
+    color: var(--dock-fg) !important;
+    font-family: var(--font-ui);
+    font-size: .84rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 140ms ease, color 140ms ease;
+}
+
+.dock-btn:hover { background: var(--dock-pill-hover); }
+
+.dock-btn--icon {
+    width: 38px;
+    padding: 0;
+    background: transparent;
+}
+
+.dock-btn--icon:hover { background: var(--dock-pill-bg); }
+
+.dock-btn--icon svg {
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.dock-btn--icon.is-disabled {
+    opacity: .3;
+    pointer-events: none;
+}
+
+.dock-btn--pill {
+    padding: 0 14px;
+}
+
+.dock-btn--ref {
+    color: var(--dock-accent) !important;
+}
+
+.dock-chev {
+    width: 13px;
+    height: 13px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: .75;
+}
+
+.dock-btn--aa {
+    font-size: .86rem;
+    font-weight: 700;
+    letter-spacing: -.01em;
+}
+
+.dock-btn--home {
+    display: none;
+    font-family: var(--font-sanskrit);
+    font-size: 1.15rem;
+    font-weight: 400;
+    color: var(--dock-accent) !important;
+}
+
+/* ---------- Slim Left Rail (Desktop) ------------------------------ */
+
+.rail {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    width: var(--rail-width);
+    height: 100%;
+    padding: 14px 0 18px;
+    background: var(--rail-grad);
+    border-right: 1px solid var(--rail-border);
+    color: var(--rail-fg);
+}
+
+.rail__mark {
+    font-family: var(--font-sanskrit);
+    font-size: 1.55rem;
+    font-weight: 400;
+    line-height: 1;
+    color: var(--rail-fg) !important;
+    opacity: .95;
+}
+
+.rail__mark:hover { opacity: 1; }
+
+.rail__home {
+    font-family: var(--font-sanskrit);
+    font-size: .88rem;
+    color: var(--rail-fg) !important;
+    opacity: .72;
+}
+
+.rail__home:hover { opacity: 1; }
+
+.rail__group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: auto;
+    margin-top: 26px;
+}
+
+.rail__btn {
+    display: grid;
+    place-items: center;
+    width: var(--rail-width);
+    height: 46px;
+    border: 0;
+    background: transparent;
+    color: var(--rail-fg);
+    cursor: pointer;
+    opacity: .84;
+    transition: opacity 140ms ease, background 140ms ease;
+}
+
+.rail__btn:hover,
+.rail__btn[aria-expanded="true"] {
+    opacity: 1;
+    background: rgba(242, 203, 110, .12);
+}
+
+.rail__btn svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.rail__aa {
+    font-family: var(--font-ui);
+    font-size: .95rem;
+    font-weight: 600;
+}
+
+/* Mobile (<= 720px): unified phone-friendly bottom bar, full-width reading */
+@media (max-width: 720px) {
+    :root { --rail-width: 0px; }
+    body { padding-left: 0; }
+
+    /* On verse pages, the floating Reader Dock replaces the rail cleanly */
+    body:has(.reader-dock) .rail { display: none; }
+    .dock-btn--home { display: inline-flex; }
+
+    /* On home / chapter pages without .reader-dock, keep a sleek bottom rail */
+    body:not(:has(.reader-dock)) { padding-bottom: 58px; }
+    .rail {
+        top: auto;
+        bottom: 0;
+        flex-direction: row;
+        width: 100%;
+        height: 56px;
+        padding: 0 12px;
+        border-right: 0;
+        border-top: 1px solid var(--rail-border);
+        background: linear-gradient(90deg, #6E1B19 0%, #4C1010 55%, #370A0A 100%);
+    }
+    .rail__group { flex-direction: row; gap: 4px; margin: 0; }
+    .rail__btn { width: 48px; height: 56px; }
+    .rail__home { display: none; }
+
+    .reader-dock {
+        left: 50%;
+        width: calc(100vw - 20px);
+        max-width: 440px;
+        justify-content: space-between;
+        padding: 6px 6px;
+        gap: 3px;
+    }
+    .dock-btn--pill { padding: 0 11px; font-size: .8rem; }
+    .dock-ref__ch, .dock-ref__dot { display: none; }
+
+    .shloka-sanctuary {
+        padding: 1.85rem 1.15rem;
+        border-radius: 18px;
+    }
+    .shloka-sanctuary::before,
+    .shloka-sanctuary::after { display: none; }
+}
+
+/* ---------- Popover Panels (Appearance, Settings, Jump) ----------- */
+
+.panel {
+    position: fixed;
+    z-index: 65;
+    top: 16px;
+    left: calc(var(--rail-width) + 14px);
+    width: min(332px, calc(100vw - var(--rail-width) - 28px));
+    max-height: calc(100vh - 104px);
+    overflow-y: auto;
+    padding: 18px 18px 14px;
+    border: 1px solid var(--rule-strong);
+    border-radius: 18px;
+    background: var(--surface-elev);
+    color: var(--ink);
+    box-shadow: 0 22px 52px rgba(0, 0, 0, .42);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    font-family: var(--font-ui);
+}
+
+.panel[hidden] { display: none; }
+
+@media (max-width: 720px) {
+    .panel {
+        top: auto;
+        bottom: calc(68px + env(safe-area-inset-bottom));
+        left: 12px;
+        width: calc(100vw - 24px);
+        max-height: 70vh;
+    }
+}
+
+.panel__close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 30px;
+    height: 30px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--ink-soft);
+    font-size: 1.35rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.panel__close:hover { background: var(--surface-soft); color: var(--ink); }
+
+.panel__title,
+.settings__title {
+    font-size: .74rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    padding-right: 32px;
+}
+
+.panel__group,
+.settings__group {
+    margin-top: 14px;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .09em;
     text-transform: uppercase;
     color: var(--ink-soft);
 }
 
-.verse-page__chapter-name {
-    text-transform: none;
-    letter-spacing: 0;
+/* Theme Swatches */
+.theme-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-top: 12px;
 }
 
-.title {
-    margin-top: 4px;
-}
-
-/* ---------- prev / next ------------------------------------------- */
-
-.circle-buttons {
-    background-color: #fff;
-    z-index: 5;
-    height: 50px;
-    width: 50px;
-    border-radius: 100%;
-    border: 1px solid #d4d4d4;
-    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, .23);
+.theme-swatch {
     display: flex;
     align-items: center;
-    transition: background 200ms linear, box-shadow 200ms linear;
+    gap: 9px;
+    padding: 9px 11px;
+    border-radius: 12px;
+    border: 1px solid var(--rule);
+    background: var(--surface-soft);
+    color: var(--ink);
+    font-family: var(--font-ui);
+    font-size: .84rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 140ms ease, background 140ms ease;
 }
 
-.circle-buttons:hover {
+.theme-swatch[aria-pressed="true"] {
+    border-color: var(--gold);
+    box-shadow: inset 0 0 0 1px var(--gold);
+}
+
+.theme-swatch__dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    flex: none;
+    border: 1.5px solid rgba(255, 255, 255, .35);
+}
+
+.theme-swatch--vedapuran .theme-swatch__dot { background: linear-gradient(135deg, #6E1C1A 45%, #E0B04A 100%); }
+.theme-swatch--sepia .theme-swatch__dot     { background: linear-gradient(135deg, #F2E5C6 55%, #8F1F18 100%); border-color: rgba(43,26,13,.25); }
+.theme-swatch--light .theme-swatch__dot     { background: #F5F2EB; border-color: rgba(44,39,34,.25); }
+.theme-swatch--dark .theme-swatch__dot      { background: linear-gradient(135deg, #120E0D 55%, #ECC164 100%); }
+
+/* Size Stepper */
+.size-stepper {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.size-btn {
+    padding: 8px 4px;
+    border-radius: 10px;
+    border: 1px solid var(--rule);
+    background: var(--surface-soft);
+    color: var(--ink);
+    font-family: var(--font-ui);
+    font-size: .82rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.size-btn[aria-pressed="true"] {
     background: var(--accent-grad);
     border-color: transparent;
-    box-shadow: 0 2px 10px rgba(255, 138, 31, .45);
+    color: #3A1504;
 }
 
-.reader-arrow {
-    margin: auto;
+/* Presets row */
+.preset-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-top: 12px;
 }
 
-/* Clear of the rail, not under it.
-   `position: fixed` is laid out against the viewport, so the body's
-   `padding-left: var(--rail-width)` does not move these — the previous arrow
-   sat beneath the rail with half of it showing. */
-.prev-arrow {
+.preset-btn {
+    padding: 7px 6px;
+    border-radius: 10px;
+    border: 1px solid var(--rule);
+    background: var(--surface-soft);
+    color: var(--ink);
+    font-family: var(--font-ui);
+    font-size: .78rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.preset-btn:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+}
+
+.settings__list {
+    margin: 6px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.settings__list label {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 9px;
+    padding: 6px 0;
+    font-size: .9rem;
+    color: var(--ink);
+    cursor: pointer;
+}
+
+.settings__list input {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--gold-dim);
+    cursor: pointer;
+}
+
+.settings__by {
+    flex: 1 0 100%;
+    padding-left: 25px;
+    font-size: .76rem;
+    color: var(--ink-soft);
+    margin-top: -5px;
+}
+
+.settings__note {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--rule);
+    font-size: .78rem;
+    color: var(--ink-soft);
+}
+
+/* Jump Panel */
+.jump__form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.jump__label {
+    flex: 1 0 100%;
+    font-size: .74rem;
+    font-weight: 700;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: var(--gold);
+    padding-right: 32px;
+}
+
+.jump__input {
+    flex: 1;
+    min-width: 0;
+    padding: 9px 12px;
+    font-family: var(--font-ui);
+    font-size: .98rem;
+    color: var(--ink);
+    background: var(--page-bg);
+    border: 1px solid var(--rule-strong);
+    border-radius: 10px;
+}
+
+.jump__input:focus {
+    outline: 2px solid var(--gold);
+    outline-offset: 1px;
+}
+
+.jump__hint {
+    margin-top: 10px;
+    font-size: .8rem;
+    line-height: 1.5;
+    color: var(--ink-soft);
+}
+
+.jump__hint--error { color: #ff8e72; }
+
+/* ---------- Side Navigation Drawer (Chapters & Verses) ------------ */
+
+.sidenav {
     position: fixed;
-    left: calc(var(--rail-width) + 20px);
-    top: 50%;
-    margin-top: -25px;
+    z-index: 55;
+    top: 0;
+    left: 0;
+    width: calc(var(--nav-width) + var(--rail-width));
+    padding-left: var(--rail-width);
+    max-width: 88vw;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border-right: 1px solid var(--rule-strong);
+    box-shadow: 6px 0 32px rgba(0, 0, 0, .35);
+    transform: translate3d(-100%, 0, 0);
+    transition: transform var(--nav-duration) var(--nav-ease), visibility 0s linear var(--nav-duration);
+    visibility: hidden;
+    will-change: transform;
+    font-family: var(--font-ui);
 }
 
-.next-arrow {
+.nav-open .sidenav {
+    transform: translate3d(0, 0, 0);
+    visibility: visible;
+    transition: transform var(--nav-duration) var(--nav-ease), visibility 0s;
+}
+
+.sidenav__head {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 62px;
+    padding: 10px 10px 10px 18px;
+    border-bottom: 1px solid var(--rule-strong);
+    background: var(--page-bg);
+}
+
+.sidenav__brand {
+    font-family: var(--font-sanskrit);
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: var(--gold);
+}
+
+.sidenav__close {
+    flex: none;
+    width: 36px;
+    height: 36px;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+    border: 0;
+    border-radius: 8px;
+    background: var(--surface-soft);
+    color: var(--ink);
+}
+
+.sidenav__scroll {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 84px;
+}
+
+.chapter { border-bottom: 1px solid var(--rule); }
+
+.chapter__summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 14px;
+    cursor: pointer;
+    list-style: none;
+    line-height: 1.35;
+    background: var(--surface);
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    transition: background 150ms ease;
+}
+
+.chapter__summary::-webkit-details-marker { display: none; }
+.chapter__summary:hover { background: var(--surface-soft); }
+
+.chapter[open] > .chapter__summary,
+.chapter.is-current-chapter > .chapter__summary {
+    background: var(--accent-grad-soft);
+}
+
+.chapter__num {
+    flex: none;
+    width: 28px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 1px solid var(--rule-strong);
+    background: var(--page-bg);
+    color: var(--gold);
+    font-size: .78rem;
+    font-weight: 700;
+}
+
+.chapter__names { flex: 1 1 auto; min-width: 0; }
+.chapter__sa, .chapter__en { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chapter__sa { font-family: var(--font-sanskrit); font-size: .96rem; color: var(--ink); }
+.chapter__en { font-size: .74rem; color: var(--ink-soft); }
+.chapter__count { flex: none; font-size: .72rem; color: var(--ink-soft); }
+
+.chapter__panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows var(--nav-duration) var(--nav-ease);
+}
+.chapter[open] .chapter__panel { grid-template-rows: 1fr; }
+.chapter__panel > .verse-grid { overflow: hidden; min-height: 0; padding: 0 14px; }
+.chapter[open] .chapter__panel > .verse-grid { padding: 10px 14px 14px; }
+
+.nav-backdrop {
     position: fixed;
-    right: 20px;
-    top: 50%;
-    margin-top: -25px;
+    inset: 0;
+    z-index: 50;
+    background: rgba(18, 4, 4, .56);
+    opacity: 0;
+    transition: opacity var(--nav-duration) var(--nav-ease);
 }
 
-/* 720px, not 700: the rail lies down along the foot at 720, and for the 20px
-   between the two breakpoints the arrows were being placed for a rail that had
-   already moved. One number, shared. */
-@media screen and (max-width: 720px) {
+.nav-backdrop[hidden] { display: block; pointer-events: none; }
+.nav-open .nav-backdrop { opacity: 1; }
+.nav-open body { overflow: hidden; }
 
-    .prev-arrow,
-    .next-arrow {
-        top: auto;
-        /* Above the rail, which is now a 56px bar across the foot. */
-        bottom: calc(56px + 14px);
-        margin-top: 0;
-    }
-}
-
-/* ---------- verse grids (homepage, chapter pages, nav) ------------- */
+/* ---------- Verse Grids (Directory, Chapter Pages, Drawer) -------- */
 
 .verse-grid {
     display: grid;
@@ -324,37 +1226,66 @@ code {
     justify-content: center;
     min-height: 40px;
     border: 1px solid var(--rule);
-    border-radius: 8px;
+    border-radius: 9px;
     background: var(--surface);
-    font-size: .95rem;
+    font-family: var(--font-ui);
+    font-size: .9rem;
+    font-weight: 500;
     line-height: 1;
     color: var(--ink) !important;
-    transition: background 180ms linear, border-color 180ms linear,
-                color 180ms linear, transform 180ms var(--nav-ease);
+    transition: background 150ms ease, border-color 150ms ease, transform 150ms var(--nav-ease);
 }
 
 .verse:hover {
     background: var(--accent-grad-soft);
-    border-color: var(--accent-1);
+    border-color: var(--gold);
+    color: var(--gold) !important;
     transform: translateY(-1px);
-}
-
-.verse:focus-visible {
-    outline: 2px solid var(--accent-2);
-    outline-offset: 1px;
 }
 
 .verse.is-current {
     background: var(--accent-grad);
     border-color: transparent;
-    color: #4a2600 !important;
+    color: #3A1504 !important;
     font-weight: 700;
-    box-shadow: 0 2px 8px rgba(255, 138, 31, .5);
+    box-shadow: 0 3px 10px rgba(224, 176, 74, .4);
 }
 
-/* ---------- homepage directory ------------------------------------ */
+/* ---------- Chapter Listing Page ---------------------------------- */
 
-/* ---------- homepage hero ----------------------------------------- */
+.chapter-page {
+    padding-top: 1.5rem;
+}
+
+.chapter-page .title {
+    margin: 0 10px .35rem;
+    font-family: var(--font-english);
+    font-size: clamp(1.8rem, 4.5vw, 2.4rem);
+    font-weight: 500;
+    color: var(--gold);
+}
+
+.chapter-page__names {
+    margin: 0 10px 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: baseline;
+}
+
+.chapter-page__sa {
+    font-family: var(--font-sanskrit);
+    font-size: 1.25rem;
+    color: var(--ink);
+}
+
+.chapter-page__en {
+    font-family: var(--font-ui);
+    font-size: .92rem;
+    color: var(--ink-soft);
+}
+
+/* ---------- Homepage Hero (Embossed Gold Kurukshetra Ratha) ------- */
 
 .hero {
     position: relative;
@@ -367,7 +1298,7 @@ code {
         radial-gradient(64% 78% at 50% 24%, rgba(255, 246, 178, .54) 0%, rgba(255, 214, 82, 0) 68%),
         radial-gradient(62% 76% at 88% 92%, rgba(188, 34, 10, .44) 0%, transparent 64%),
         linear-gradient(142deg, #ffd859 0%, #ffa31e 40%, #f26516 74%, #d43412 100%);
-    box-shadow: 0 18px 46px rgba(178, 56, 10, .28), inset 0 1px 0 rgba(255, 248, 210, .45);
+    box-shadow: 0 20px 48px rgba(0, 0, 0, .32), inset 0 1px 0 rgba(255, 248, 210, .45);
 }
 
 .hero__halo {
@@ -383,7 +1314,6 @@ code {
 .hero__halo--inner { width: 520px; height: 520px; }
 .hero__halo--outer { width: 760px; height: 760px; opacity: .65; }
 
-/* Embossed gold Kurukshetra ratha glowing behind the headline. */
 .hero__ratha {
     position: absolute;
     left: 50%;
@@ -404,14 +1334,8 @@ code {
     display: block;
 }
 
-.hero__ratha-img--shadow {
-    opacity: .18;
-    transform: translate(2px, 3px);
-}
-
-.hero__ratha-img--gold {
-    opacity: .28;
-}
+.hero__ratha-img--shadow { opacity: .18; transform: translate(2px, 3px); }
+.hero__ratha-img--gold   { opacity: .28; }
 
 .hero__inner {
     position: relative;
@@ -438,20 +1362,21 @@ code {
 }
 
 .hero__kicker {
-    font-size: 1.28rem;
+    font-family: var(--font-sanskrit);
+    font-size: 1.38rem;
     line-height: 1.45;
-    letter-spacing: .02em;
     color: #fff4c2;
-    text-shadow: 0 2px 12px rgba(104, 22, 4, .30);
+    text-shadow: 0 2px 12px rgba(104, 22, 4, .32);
 }
 
 .hero__title {
     margin: 6px 0 0;
     padding: 0;
-    font-size: clamp(2.35rem, 6.2vw, 3.65rem);
-    font-weight: 700;
+    font-family: var(--font-english);
+    font-size: clamp(2.4rem, 6.2vw, 3.7rem);
+    font-weight: 600;
     line-height: 1.08;
-    letter-spacing: -.03em;
+    letter-spacing: -.02em;
     color: #fffdf8;
     text-shadow: 0 4px 20px rgba(104, 22, 4, .34);
 }
@@ -459,7 +1384,8 @@ code {
 .hero__lede {
     margin: 14px auto 0;
     max-width: 50ch;
-    font-size: 1.05rem;
+    font-family: var(--font-english);
+    font-size: 1.08rem;
     line-height: 1.65;
     color: #fffdf8;
     text-shadow: 0 2px 14px rgba(104, 22, 4, .34);
@@ -482,56 +1408,38 @@ code {
     border: 1px solid rgba(74, 38, 0, .35);
     background: rgba(255, 255, 255, .55);
     color: #4a2600 !important;
-    font-size: .95rem;
+    font-family: var(--font-ui);
+    font-size: .92rem;
     font-weight: 600;
     line-height: 1.5;
-    transition: transform 160ms var(--nav-ease), box-shadow 160ms linear,
-                background 160ms linear;
+    cursor: pointer;
+    transition: transform 160ms var(--nav-ease), box-shadow 160ms linear, background 160ms linear;
 }
 
-.btn[hidden] {
-    display: none;
-}
-
-.btn:hover {
-    transform: translateY(-1px);
-    background: #fff;
-    box-shadow: 0 4px 14px rgba(74, 38, 0, .2);
-}
+.btn[hidden] { display: none; }
+.btn:hover { transform: translateY(-1px); background: #fff; box-shadow: 0 4px 14px rgba(0, 0, 0, .2); }
 
 .btn--primary {
     background: #3a1504;
     border-color: #3a1504;
     color: #fff5d6 !important;
-    box-shadow: 0 6px 18px rgba(58, 21, 4, .28);
+    box-shadow: 0 6px 18px rgba(58, 21, 4, .3);
 }
-
-.btn--primary:hover {
-    background: #521f07;
-    color: #fff !important;
-}
+.btn--primary:hover { background: #521f07; color: #fff !important; }
 
 .btn--light {
-    background: rgba(255, 251, 240, .92);
-    border-color: rgba(255, 245, 204, .85);
+    background: rgba(255, 251, 240, .94);
+    border-color: rgba(255, 245, 204, .88);
     color: #5c1e06 !important;
 }
-
-.btn--light:hover {
-    background: #fff;
-    color: #3a1504 !important;
-}
+.btn--light:hover { background: #fff; color: #3a1504 !important; }
 
 .btn--warm {
-    background: rgba(98, 22, 4, .26);
+    background: rgba(98, 22, 4, .28);
     border-color: rgba(255, 242, 184, .58);
     color: #fff8de !important;
 }
-
-.btn--warm:hover {
-    background: rgba(98, 22, 4, .42);
-    color: #fff !important;
-}
+.btn--warm:hover { background: rgba(98, 22, 4, .44); color: #fff !important; }
 
 .hero__stats {
     display: grid;
@@ -540,10 +1448,11 @@ code {
     margin-top: 28px;
     padding-top: 18px;
     border-top: 1px solid rgba(255, 245, 200, .28);
+    font-family: var(--font-ui);
 }
 
 .hero__stats dt {
-    font-size: .7rem;
+    font-size: .68rem;
     letter-spacing: .12em;
     text-transform: uppercase;
     color: rgba(255, 244, 198, .85);
@@ -551,13 +1460,13 @@ code {
 }
 
 .hero__stats dd {
-    font-size: 1.05rem;
+    font-size: 1.02rem;
     font-weight: 700;
     color: #fffdf8;
     line-height: 1.4;
 }
 
-/* ---------- famous verses quick strip ----------------------------- */
+/* ---------- Famous Verses Strip ----------------------------------- */
 
 .famous {
     margin: 0 10px 28px;
@@ -565,9 +1474,10 @@ code {
 }
 
 .famous__label {
-    font-size: .78rem;
+    font-family: var(--font-ui);
+    font-size: .74rem;
     font-weight: 600;
-    letter-spacing: .1em;
+    letter-spacing: .11em;
     text-transform: uppercase;
     color: var(--ink-soft);
     margin-bottom: 10px;
@@ -586,69 +1496,94 @@ code {
     gap: 6px;
     padding: 6px 14px;
     border-radius: 999px;
-    border: 1px solid var(--rule);
+    border: 1px solid var(--rule-strong);
     background: var(--surface);
     color: var(--ink) !important;
-    font-size: .88rem;
+    font-family: var(--font-ui);
+    font-size: .85rem;
     line-height: 1.4;
-    transition: border-color 160ms linear, background 160ms linear, transform 160ms var(--nav-ease);
+    transition: border-color 150ms ease, background 150ms ease, transform 150ms var(--nav-ease);
 }
 
 .famous__chip span {
     font-weight: 700;
-    color: #c43a10;
+    color: var(--gold);
 }
 
 .famous__chip:hover {
-    border-color: var(--accent-2);
+    border-color: var(--gold);
     background: var(--accent-grad-soft);
-    color: #3a1504 !important;
     transform: translateY(-1px);
 }
 
-@media screen and (max-width: 600px) {
-    .hero {
-        margin: 16px 0 22px;
-        padding: 30px 20px 24px;
-        border-radius: 16px;
-    }
+/* ---------- Homepage Features & Directory ------------------------- */
 
-    .hero__stats {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 14px 10px;
-    }
+.features {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px 44px;
+    max-width: 920px;
+    margin: 44px auto 12px;
+    padding: 0 12px;
+}
 
-    .famous {
-        margin-left: 0;
-        margin-right: 0;
-    }
+.feature { display: flex; gap: 16px; align-items: flex-start; }
+
+.feature__mark {
+    flex: 0 0 auto;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    color: #fffdf8;
+    background: linear-gradient(135deg, #f2cb6e 0%, #d4891c 100%);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, .24);
+}
+
+.feature__mark svg {
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.85;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.feature__mark--two   { background: linear-gradient(135deg, #ffab2e 0%, #c43a10 100%); }
+.feature__mark--three { background: linear-gradient(135deg, #e0b04a 0%, #a85414 100%); }
+.feature__mark--four  { background: linear-gradient(135deg, #e87a1c 0%, #8f1f18 100%); }
+
+.feature h3 {
+    margin: 2px 0 4px;
+    font-family: var(--font-english);
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--gold);
+}
+
+.feature p {
+    margin: 0;
+    font-family: var(--font-english);
+    font-size: .98rem;
+    line-height: 1.65;
+    color: var(--ink-soft);
 }
 
 .info {
-    margin: 20px 10px;
+    margin: 28px 10px 24px;
     padding: 16px 20px;
     background: var(--cream);
-    border-left: 3px solid var(--accent-1);
-    border-radius: 0 6px 6px 0;
-}
-
-.resume {
-    margin: 0 10px 20px;
-}
-
-.resume__link {
-    display: inline-block;
-    padding: 8px 18px;
-    border-radius: 999px;
-    background: var(--accent-grad);
-    color: #4a2600 !important;
-    font-weight: 600;
-    line-height: 1.6;
-    box-shadow: 0 2px 8px rgba(255, 138, 31, .4);
+    border-left: 3px solid var(--gold-dim);
+    border-radius: 0 12px 12px 0;
+    color: var(--ink-soft);
+    font-size: .98rem;
 }
 
 .directory__heading {
-    margin: 24px 10px 10px;
+    margin: 26px 10px 10px;
     padding-bottom: 6px;
     border-bottom: 1px solid var(--rule);
     font-size: 1rem;
@@ -662,428 +1597,32 @@ code {
 }
 
 .directory__num {
+    font-family: var(--font-ui);
+    font-size: .82rem;
     font-weight: 700;
-    letter-spacing: .04em;
+    letter-spacing: .06em;
     text-transform: uppercase;
+    color: var(--gold);
 }
 
 .directory__sa {
+    font-family: var(--font-sanskrit);
+    font-size: 1.15rem;
     color: var(--ink);
 }
 
 .directory__en {
-    color: var(--ink-soft);
-    font-size: .85rem;
-    font-weight: 400;
-}
-
-.chapter-page__names {
-    margin: 0 10px 20px;
-    padding: 0 10px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    align-items: baseline;
-}
-
-.chapter-page__en {
-    color: var(--ink-soft);
-    font-size: .9rem;
-}
-
-/* =================================================================
-   SIDE NAVIGATION
-   ================================================================= */
-
-.sidenav {
-    position: fixed;
-    z-index: 40;
-    top: 0;
-    left: 0;
-    /* Beside the rail, not beneath it. The rail is `z-index: 60` and 58px
-       wide, so a drawer opening at `left: 0` had its first 58px — the chapter
-       numbers, and its own close button — covered by it.
-       The panel still starts at 0 and is simply that much wider, with its
-       content inset past the rail: the strip behind the rail is never seen,
-       because the rail is opaque and on top of it. Offsetting `left` instead
-       would put a `calc()` with a percentage *and* a custom property inside
-       the closed `translate3d`, which this browser declines to interpolate —
-       the drawer then stays at its closed transform however the class is
-       set. */
-    width: calc(var(--nav-width) + var(--rail-width));
-    padding-left: var(--rail-width);
-    max-width: 86vw;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    background: #fff;
-    border-right: 1px solid var(--rule);
-    box-shadow: 4px 0 24px rgba(0, 0, 0, .08);
-
-    /* Animate transform, never width: width forces a full relayout of ~700
-       links on every frame, which is what made the old drawer stutter. */
-    transform: translate3d(-100%, 0, 0);
-    transition: transform var(--nav-duration) var(--nav-ease),
-                visibility 0s linear var(--nav-duration);
-    visibility: hidden;
-    will-change: transform;
-}
-
-.nav-open .sidenav {
-    transform: translate3d(0, 0, 0);
-    visibility: visible;
-    transition: transform var(--nav-duration) var(--nav-ease),
-                visibility 0s;
-}
-
-.sidenav__head {
-    flex: none;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    min-height: 70px;
-    padding: 10px 8px 10px 20px;
-    border-bottom: 1px solid var(--rule);
-    background: var(--accent-grad);
-}
-
-.sidenav__brand {
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: #4a2600;
-}
-
-.sidenav__close {
-    flex: none;
-    width: 40px;
-    height: 40px;
-    font-size: 1.6rem;
-    line-height: 1;
-    cursor: pointer;
-    border: 0;
-    border-radius: 8px;
-    background: rgba(255, 255, 255, .45);
-    color: #4a2600;
-}
-
-.sidenav__close:hover {
-    background: rgba(255, 255, 255, .8);
-}
-
-/* The scroll container, not the nav itself — the header stays pinned and
-   overscroll-behavior stops the page behind the drawer from scrolling. */
-.sidenav__scroll {
-    flex: 1 1 auto;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    -webkit-overflow-scrolling: touch;
-}
-
-/* On a phone the rail is a bar across the foot, so the last chapter in the
-   list would scroll to a stop underneath it. */
-@media (max-width: 720px) {
-    .sidenav__scroll {
-        padding-bottom: 56px;
-    }
-}
-
-/* ---------- chapter accordion (native <details>) ------------------- */
-
-.chapter {
-    border-bottom: 1px solid var(--rule);
-}
-
-.chapter__summary {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 10px 14px;
-    cursor: pointer;
-    list-style: none;
-    line-height: 1.35;
-    background: #fff;
-    transition: background 180ms linear;
-
-    /* Sticks while its (possibly 78-verse) grid scrolls past. */
-    position: sticky;
-    top: 0;
-    z-index: 1;
-}
-
-.chapter__summary::-webkit-details-marker {
-    display: none;
-}
-
-.chapter__summary:hover {
-    background: var(--accent-grad-soft);
-}
-
-.chapter__summary:focus-visible {
-    outline: 2px solid var(--accent-2);
-    outline-offset: -2px;
-}
-
-.chapter[open] > .chapter__summary,
-.chapter.is-current-chapter > .chapter__summary {
-    background: var(--accent-grad);
-}
-
-.chapter[open] > .chapter__summary .chapter__en,
-.chapter.is-current-chapter > .chapter__summary .chapter__en {
-    color: #6b3a00;
-}
-
-.chapter__num {
-    flex: none;
-    width: 28px;
-    height: 28px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    border: 1px solid var(--rule);
-    background: #fff;
-    font-size: .8rem;
-    font-weight: 700;
-}
-
-.chapter__names {
-    flex: 1 1 auto;
-    min-width: 0;
-}
-
-.chapter__sa,
-.chapter__en {
-    display: block;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-.chapter__sa {
-    font-size: .95rem;
-}
-
-.chapter__en {
-    font-size: .72rem;
+    font-family: var(--font-ui);
+    font-size: .84rem;
     color: var(--ink-soft);
 }
 
-.chapter__count {
-    flex: none;
-    font-size: .7rem;
-    color: var(--ink-soft);
-}
-
-/* Smooth open/close: animating grid-template-rows 0fr -> 1fr is the one
-   way to transition to an unknown content height without measuring it in JS. */
-.chapter__panel {
-    display: grid;
-    grid-template-rows: 0fr;
-    transition: grid-template-rows var(--nav-duration) var(--nav-ease);
-}
-
-.chapter[open] .chapter__panel {
-    grid-template-rows: 1fr;
-}
-
-.chapter__panel > .verse-grid {
-    overflow: hidden;
-    min-height: 0;
-    padding: 0 14px;
-}
-
-.chapter[open] .chapter__panel > .verse-grid {
-    padding: 10px 14px 14px;
-}
-
-/* ---------- backdrop ---------------------------------------------- */
-
-.nav-backdrop {
-    position: fixed;
-    inset: 0;
-    z-index: 35;
-    background: rgba(30, 20, 0, .35);
-    opacity: 0;
-    transition: opacity var(--nav-duration) var(--nav-ease);
-}
-
-.nav-backdrop[hidden] {
-    display: block;
-    pointer-events: none;
-}
-
-.nav-open .nav-backdrop {
-    opacity: 1;
-}
-
-/* Lock the page behind the drawer on touch sizes. */
-.nav-open body {
-    overflow: hidden;
-}
-
-/* ---------- responsive: dock the nav on wide screens --------------- */
-
-@media screen and (min-width: 1100px) {
-
-    .nav-open .content {
-        margin-left: var(--nav-width);
-        width: auto;
-        max-width: none;
-        padding: 0 6%;
-        transition: margin-left var(--nav-duration) var(--nav-ease);
-    }
-
-    /* Docked, not overlaid: no dimming and the page stays scrollable. */
-    .nav-open .nav-backdrop {
-        opacity: 0;
-        pointer-events: none;
-    }
-
-    .nav-open body {
-        overflow: visible;
-    }
-}
-
-@media screen and (max-width: 480px) {
-    :root {
-        --nav-width: 280px;
-    }
-
-    .site-title {
-        font-size: 1.25rem;
-    }
-
-    .content {
-        width: 92%;
-    }
-
-    pre {
-        margin: 16px 0;
-    }
-
-    h2 {
-        margin: 16px 0;
-        padding: 0;
-    }
-
-    .verse-grid--page,
-    .info,
-    .resume,
-    .directory__heading {
-        margin-left: 0;
-        margin-right: 0;
-    }
-}
-
-/* Respect the OS "reduce motion" setting. */
-@media (prefers-reduced-motion: reduce) {
-
-    *,
-    *::before,
-    *::after {
-        transition-duration: 1ms !important;
-        animation-duration: 1ms !important;
-    }
-}
-
-/* ---------- footer ------------------------------------------------ */
-
-.footer {
-    display: block;
-    padding: 20px 0 40px;
-}
-
-#foot-img {
-    display: flex;
-    justify-content: center;
-}
-
-#foot-img img {
-    height: 150px;
-    width: 150px;
-    border-radius: 50%;
-    margin: 20px;
-}
-
-
-/* =================================================================
-   Homepage — what the site is, and the way out of it
-   ================================================================= */
-
-.features {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 34px 48px;
-    max-width: 980px;
-    margin: 58px auto 10px;
-    padding: 0 24px;
-}
-
-.feature {
-    display: flex;
-    gap: 16px;
-    align-items: flex-start;
-}
-
-/* The gradient tile is the only ornament on the page, and it is the app's own
-   ramp rotated a quarter turn per tile — four grounds cut from one palette
-   rather than four colours chosen separately. */
-.feature__mark {
-    flex: 0 0 auto;
-    width: 44px;
-    height: 44px;
-    border-radius: 12px;
-    display: grid;
-    place-items: center;
-    color: #fffdf8;
-    background: linear-gradient(135deg, #ffd24a 0%, #ff8a1f 100%);
-    box-shadow: 0 6px 16px rgba(255, 138, 31, .28);
-}
-
-.feature__mark svg {
-    width: 21px;
-    height: 21px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.9;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
-.feature__mark--two { background: linear-gradient(135deg, #ffab2e 0%, #e8451e 100%); }
-.feature__mark--three { background: linear-gradient(135deg, #ffb830 0%, #f26516 100%); }
-.feature__mark--four { background: linear-gradient(135deg, #ff8a1f 0%, #c43412 100%); }
-
-.feature h3 {
-    margin: 2px 0 4px;
-    font-size: 1.06rem;
-    font-weight: 650;
-    line-height: 1.35;
-    letter-spacing: -.01em;
-    color: var(--ink);
-}
-
-.feature p {
-    margin: 0;
-    font-size: .965rem;
-    line-height: 1.6;
-    color: var(--ink-soft);
-}
-
-@media (max-width: 720px) {
-    .features {
-        grid-template-columns: 1fr;
-        gap: 26px;
-        margin-top: 40px;
-    }
-}
+/* ---------- Closing App Banner & Footer --------------------------- */
 
 .closing {
     position: relative;
     overflow: hidden;
-    margin: 56px 10px 44px;
+    margin: 56px 10px 36px;
     padding: 44px 36px;
     border-radius: 22px;
     text-align: center;
@@ -1091,7 +1630,7 @@ code {
     background:
         radial-gradient(65% 85% at 50% 20%, rgba(255, 240, 170, .35) 0%, transparent 65%),
         linear-gradient(142deg, #f7941d 0%, #e85516 55%, #b8290e 100%);
-    box-shadow: 0 16px 40px rgba(178, 56, 10, .24);
+    box-shadow: 0 18px 44px rgba(0, 0, 0, .3);
 }
 
 .closing__ratha {
@@ -1104,11 +1643,7 @@ code {
     opacity: .18;
 }
 
-.closing__ratha img {
-    width: 100%;
-    height: auto;
-    display: block;
-}
+.closing__ratha img { width: 100%; height: auto; display: block; }
 
 .closing__inner {
     position: relative;
@@ -1119,6 +1654,7 @@ code {
 
 .closing__kicker {
     margin: 0 0 6px;
+    font-family: var(--font-ui);
     font-size: .74rem;
     font-weight: 700;
     letter-spacing: .14em;
@@ -1129,10 +1665,10 @@ code {
 .closing h2 {
     margin: 0;
     padding: 0;
-    font-size: clamp(1.7rem, 4vw, 2.35rem);
-    font-weight: 700;
+    font-family: var(--font-english);
+    font-size: clamp(1.75rem, 4vw, 2.4rem);
+    font-weight: 600;
     line-height: 1.18;
-    letter-spacing: -.02em;
     color: #fffdf8;
     text-shadow: 0 3px 16px rgba(88, 22, 4, .32);
 }
@@ -1151,414 +1687,53 @@ code {
     margin-top: 24px;
 }
 
+.footer {
+    display: block;
+    padding: 12px 0 96px;
+}
+
+#foot-img {
+    display: flex;
+    justify-content: center;
+}
+
+#foot-img img {
+    height: 124px;
+    width: 124px;
+    border-radius: 50%;
+    margin: 14px;
+    border: 2px solid var(--rule-strong);
+}
+
 .footer__links {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: 8px 20px;
     margin-top: 4px;
-    font-size: .88rem;
-}
-
-.footer__links a {
-    color: var(--ink-soft);
-}
-
-.footer__links a:hover {
-    color: var(--accent-2);
-}
-
-html[data-theme="dark"] .site-title a {
-    color: #ffb84d;
-}
-
-html[data-theme="dark"] .famous__chip span {
-    color: #ffb84d;
-}
-
-html[data-theme="dark"] .famous__chip:hover {
-    background: rgba(255, 163, 30, .18);
-    color: #fff3cf !important;
-}
-
-/* An outline button for the second choice, so the primary keeps its weight. */
-.btn--ghost {
-    background: transparent;
-    border: 1px solid var(--rule);
-    color: var(--ink);
-}
-
-.btn--ghost:hover {
-    border-color: var(--accent-2);
-    color: var(--accent-2);
-}
-
-
-/* =================================================================
-   The rail — the app's menu, on the web
-   ================================================================= */
-
-:root {
-    --rail-width: 58px;
-    --page-bg: #fff;
-    --surface: #fff;
-    /* The reading size, cycled by the rail and remembered per browser. */
-    --read-scale: 1;
-}
-
-/* The three appearances the app offers, in the app's own colours. Set on
-   <html> so the whole page turns, chrome included, rather than the reading
-   column changing while the furniture around it stays light. */
-html[data-theme="sepia"] {
-    --page-bg: #F6EFDF;
-    --surface: #FBF6EA;
-    --ink: #3B2E1C;
-    --ink-soft: #6E5C43;
-    --rule: #E2D6BC;
-}
-
-html[data-theme="dark"] {
-    --page-bg: #131110;
-    --surface: #1B1917;
-    --ink: #ECE6DC;
-    --ink-soft: #A69C8D;
-    --rule: #2C2724;
-    --cream: #1B1917;
-}
-
-body {
-    background: var(--page-bg);
-    padding-left: var(--rail-width);
-}
-
-.rail {
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 60;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-between;
-    width: var(--rail-width);
-    height: 100%;
-    padding: 14px 0 18px;
-    background: var(--rail-grad);
-    color: #fff;
-}
-
-.rail__mark {
-    font-family: var(--font-deva);
-    font-size: 1.45rem;
-    font-weight: 300;
-    line-height: 1;
-    color: #fff;
-    opacity: .95;
-}
-
-.rail__mark:hover { opacity: 1; }
-
-.rail__group {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    margin-bottom: auto;
-    margin-top: 26px;
-}
-
-.rail__btn {
-    display: grid;
-    place-items: center;
-    width: var(--rail-width);
-    height: 46px;
-    border: 0;
-    background: transparent;
-    color: #fff;
-    cursor: pointer;
-    opacity: .9;
-}
-
-.rail__btn:hover,
-.rail__btn[aria-expanded="true"] { opacity: 1; }
-
-.rail__btn svg {
-    width: 21px;
-    height: 21px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.6;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
-/* The half-filled circle that means "appearance" is drawn, not stroked, so it
-   reads at 21px. Its own path carries the fill. */
-.rail__btn svg path[fill="currentColor"] { stroke: none; }
-
-.rail__aa {
     font-family: var(--font-ui);
-    font-size: .95rem;
-    font-weight: 600;
-    letter-spacing: -.01em;
+    font-size: .86rem;
 }
 
-/* The rail is furniture, and on a phone it is furniture in the way. It lies
-   down along the foot instead, where a thumb is anyway. */
-@media (max-width: 720px) {
-    :root { --rail-width: 0px; }
+.footer__links a { color: var(--ink-soft); }
+.footer__links a:hover { color: var(--gold); }
 
-    body { padding-left: 0; padding-bottom: 56px; }
-
-    .rail {
-        top: auto;
-        bottom: 0;
-        flex-direction: row;
-        width: 100%;
-        height: 56px;
-        padding: 0 10px;
-        background: linear-gradient(90deg, #ffd24a 0%, #ffa21c 38%, #ff6f17 72%, #e8451e 100%);
-    }
-
-    .rail__group {
-        flex-direction: row;
-        gap: 2px;
-        margin: 0;
-    }
-
-    .rail__btn { width: 52px; height: 56px; }
-}
-
-/* ---------- jump to a verse ---------- */
-
-.jump {
-    position: fixed;
-    z-index: 61;
-    top: 14px;
-    left: calc(var(--rail-width) + 14px);
-    width: min(340px, calc(100vw - var(--rail-width) - 28px));
-    padding: 16px 18px 14px;
-    border: 1px solid var(--rule);
-    border-radius: 16px;
-    background: var(--surface);
-    box-shadow: 0 18px 44px rgba(0, 0, 0, .18);
-}
-
-.jump__form {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    align-items: center;
-}
-
-.jump__label {
-    flex: 1 0 100%;
-    font-size: .78rem;
-    font-weight: 600;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-    color: var(--ink-soft);
-}
-
-.jump__input {
-    flex: 1;
-    min-width: 0;
-    padding: 9px 12px;
-    font: inherit;
-    font-size: 1rem;
-    color: var(--ink);
-    background: var(--page-bg);
-    border: 1px solid var(--rule);
-    border-radius: 10px;
-}
-
-.jump__input:focus {
-    outline: 2px solid var(--accent-2);
-    outline-offset: 1px;
-}
-
-.jump__hint {
-    margin-top: 10px;
-    font-size: .82rem;
-    line-height: 1.5;
-    color: var(--ink-soft);
-}
-
-.jump__hint--error { color: #b8451e; }
+/* ---------- Responsive Tweaks ------------------------------------- */
 
 @media (max-width: 720px) {
-    .jump {
-        top: auto;
-        bottom: 68px;
-        left: 14px;
-        width: calc(100vw - 28px);
+    .features { grid-template-columns: 1fr; gap: 24px; margin-top: 32px; }
+}
+
+@media (max-width: 600px) {
+    .hero { margin: 16px 0 22px; padding: 30px 20px 24px; border-radius: 16px; }
+    .hero__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 10px; }
+    .famous, .info, .closing, .directory__heading, .verse-grid--page { margin-left: 0; margin-right: 0; }
+    .closing { padding: 32px 20px; border-radius: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        transition-duration: 1ms !important;
+        animation-duration: 1ms !important;
     }
-}
-
-/* ---------- reading size ---------- */
-
-/* Only the verse itself scales. The chrome keeps its size, the way the app's
-   text-size setting moves the shloka and leaves the rail alone. */
-.verse-page .content-block,
-.verse-page pre,
-.verse-page p {
-    font-size: calc(1em * var(--read-scale));
-}
-
-
-/* ---------- settings ---------- */
-
-.settings {
-    position: fixed;
-    z-index: 61;
-    top: 14px;
-    left: calc(var(--rail-width) + 14px);
-    width: min(320px, calc(100vw - var(--rail-width) - 28px));
-    padding: 16px 18px 12px;
-    border: 1px solid var(--rule);
-    border-radius: 16px;
-    background: var(--surface);
-    box-shadow: 0 18px 44px rgba(0, 0, 0, .18);
-}
-
-.settings__title {
-    font-size: .78rem;
-    font-weight: 600;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-    color: var(--ink-soft);
-}
-
-.settings__list {
-    margin: 10px 0 0;
-    padding: 0;
-    list-style: none;
-}
-
-.settings__list li + li { margin-top: 2px; }
-
-.settings__list label {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 7px 0;
-    font-size: .97rem;
-    color: var(--ink);
-    cursor: pointer;
-}
-
-.settings__list input {
-    width: 17px;
-    height: 17px;
-    accent-color: var(--accent-2);
-    cursor: pointer;
-}
-
-.settings__note {
-    margin-top: 10px;
-    padding-top: 10px;
-    border-top: 1px solid var(--rule);
-    font-size: .8rem;
-    color: var(--ink-soft);
-}
-
-@media (max-width: 720px) {
-    .settings {
-        top: auto;
-        bottom: 68px;
-        left: 14px;
-        width: calc(100vw - 28px);
-    }
-}
-
-/* ---------- word-by-word ---------- */
-
-/* Pairs, so a table — it reads as two columns to a person and as a table to a
-   screen reader, where a fenced block reads as one long preformatted line. */
-.verse-page table {
-    width: 100%;
-    margin: 8px 0 4px;
-    border-collapse: collapse;
-    font-size: calc(1em * var(--read-scale));
-    line-height: 1.7;
-}
-
-.verse-page thead th {
-    padding: 6px 10px;
-    font-size: .78rem;
-    font-weight: 600;
-    letter-spacing: .06em;
-    text-transform: uppercase;
-    text-align: left;
-    color: var(--ink-soft);
-    border-bottom: 1px solid var(--rule);
-}
-
-.verse-page tbody td {
-    padding: 5px 10px;
-    vertical-align: top;
-    border-bottom: 1px solid var(--rule);
-}
-
-/* The Sanskrit word carries the weight; its gloss is the quieter half. */
-.verse-page tbody td:first-child {
-    width: 38%;
-    font-weight: 600;
-    color: var(--ink);
-}
-
-.verse-page tbody td:last-child { color: var(--ink-soft); }
-
-
-/* ---------- a way out of a panel ---------- */
-
-/* The rail button that opened a panel also closes it, but that is a thing you
-   have to know. A cross is a thing you can see. */
-.panel__close {
-    position: absolute;
-    top: 8px;
-    right: 10px;
-    width: 30px;
-    height: 30px;
-    padding: 0;
-    border: 0;
-    border-radius: 8px;
-    background: transparent;
-    color: var(--ink-soft);
-    font-size: 1.35rem;
-    line-height: 1;
-    cursor: pointer;
-}
-
-.panel__close:hover {
-    background: var(--cream);
-    color: var(--ink);
-}
-
-/* Room for it, so a title never runs under the cross. */
-.jump__label,
-.settings__title {
-    padding-right: 34px;
-}
-
-/* Whose translation it is, said where the switch for it is. */
-.settings__group {
-    margin-top: 12px;
-    font-size: .74rem;
-    font-weight: 600;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-    color: var(--ink-soft);
-}
-
-.settings__group:first-of-type { margin-top: 8px; }
-
-.settings__list label {
-    flex-wrap: wrap;
-}
-
-.settings__by {
-    flex: 1 0 100%;
-    padding-left: 27px;
-    font-size: .8rem;
-    color: var(--ink-soft);
 }

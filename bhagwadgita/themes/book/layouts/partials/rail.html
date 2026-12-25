@@ -1,75 +1,86 @@
 {{/*
-  The rail, as the app has it.
-
-  A gradient strip down the left edge carrying the same moves the iOS app puts
-  there: the contents, the reading language's size, the appearance, and the way
-  home. Deliberately *not* a copy of the app's icon column — every control does
-  something this website can actually do. A search glyph would be the obvious
-  fifth, and there is no search index behind these pages, so it is not drawn.
-
-  Rendered on every page. The contents button drives the existing `#sidenav`
-  through the same `data-nav-toggle` hook the burger used, so the drawer's
-  behaviour, focus trap and escape handling are unchanged.
+  Slim vertical left rail inspired by Mere Bible, styled in Vedapuran's sacred kumkum & gold.
+  On mobile (<= 720px), verse controls move seamlessly into the bottom Reader Dock.
 */}}
 <nav class="rail" aria-label="Reading controls">
-  <a class="rail__mark" href="{{ "" | relURL }}" aria-label="Home">ग</a>
+  <a class="rail__mark" href="{{ "" | relURL }}" aria-label="Bhagavad Gita home" title="Bhagavad Gita home">ग</a>
 
   <div class="rail__group">
     <button type="button" class="rail__btn" data-nav-toggle
-            aria-controls="sidenav" aria-expanded="false" aria-label="Contents">
+            aria-controls="sidenav" aria-expanded="false" aria-label="Chapters and verses" title="Chapters &amp; verses">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
     </button>
 
     <button type="button" class="rail__btn" data-jump-toggle
-            aria-controls="jump" aria-expanded="false" aria-label="Go to a verse">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            aria-controls="jump" aria-expanded="false" aria-label="Go to a verse" title="Go to verse (g)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
     </button>
 
-    <button type="button" class="rail__btn" data-size-cycle
-            aria-label="Text size">
+    <button type="button" class="rail__btn" data-appearance-toggle
+            aria-controls="appearance" aria-expanded="false" aria-label="Appearance and text size" title="Appearance &amp; text size">
       <span class="rail__aa" aria-hidden="true">Aa</span>
     </button>
 
-    <button type="button" class="rail__btn" data-theme-cycle
-            aria-label="Appearance">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <circle cx="12" cy="12" r="7"/><path d="M12 5v14" fill="currentColor"/>
-      </svg>
-    </button>
-
     <button type="button" class="rail__btn" data-settings-toggle
-            aria-controls="settings" aria-expanded="false" aria-label="Settings">
+            aria-controls="settings" aria-expanded="false" aria-label="Translations and commentary" title="Translations &amp; details">
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <circle cx="12" cy="12" r="3.2"/>
         <path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5v.2a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/>
       </svg>
     </button>
   </div>
+
+  <a class="rail__home" href="https://vedapuran.com/" aria-label="Vedapuran hub" title="Vedapuran">वेद</a>
 </nav>
 
-{{/* Which parts of a verse are on the page.
+{{/* Appearance & Typography popover (Mere Bible Aa control) */}}
+<div class="panel appearance" id="appearance" hidden>
+  <button type="button" class="panel__close" data-close-panel="appearance"
+          aria-label="Close">&times;</button>
+  <p class="panel__title">Appearance</p>
 
-     The same switches the app keeps under Settings → Verse details, and for
-     the same reason: a page carrying the shloka, a transliteration, two
-     translations, a commentary, two meanings and two word lists is complete
-     and, for most readers, too much at once. Nothing is deleted — it is turned
-     off, and turned back on here.
+  <div class="theme-grid" role="radiogroup" aria-label="Color theme">
+    <button type="button" class="theme-swatch theme-swatch--vedapuran" data-set-theme="vedapuran" aria-pressed="true">
+      <span class="theme-swatch__dot"></span><span>Vedapuran</span>
+    </button>
+    <button type="button" class="theme-swatch theme-swatch--sepia" data-set-theme="sepia" aria-pressed="false">
+      <span class="theme-swatch__dot"></span><span>Palm Leaf</span>
+    </button>
+    <button type="button" class="theme-swatch theme-swatch--light" data-set-theme="light" aria-pressed="false">
+      <span class="theme-swatch__dot"></span><span>Parchment</span>
+    </button>
+    <button type="button" class="theme-swatch theme-swatch--dark" data-set-theme="dark" aria-pressed="false">
+      <span class="theme-swatch__dot"></span><span>Night</span>
+    </button>
+  </div>
 
-     The shloka has no switch. It is the verse. */}}
-<div class="settings" id="settings" hidden>
+  <p class="panel__group">Text size</p>
+  <div class="size-stepper" role="group" aria-label="Text size">
+    <button type="button" class="size-btn" data-set-size="0.92">A<small>&minus;</small></button>
+    <button type="button" class="size-btn" data-set-size="1">Default</button>
+    <button type="button" class="size-btn" data-set-size="1.15">Large</button>
+    <button type="button" class="size-btn" data-set-size="1.3">XL</button>
+  </div>
+
+  <p class="settings__note">Saved locally in this browser.</p>
+</div>
+
+{{/* Language Presets & Verse Details popover */}}
+<div class="panel settings" id="settings" hidden>
   <button type="button" class="panel__close" data-close-panel="settings"
           aria-label="Close">&times;</button>
-  <p class="settings__title">Verse details</p>
+  <p class="panel__title">Translations &amp; details</p>
 
-  {{/* Grouped by language, because that is the cut a reader actually wants:
-       someone who does not read Devanagari wants the Hindi gone, not "the
-       commentary" gone. One switch for each block a verse page
-       carries, plus the two renderings — one switch each, so nothing is hidden by a
-       control that does not name
-       it. */}}
+  <div class="preset-row" role="group" aria-label="Quick reading presets">
+    <button type="button" class="preset-btn" data-preset="all">All</button>
+    <button type="button" class="preset-btn" data-preset="en">English</button>
+    <button type="button" class="preset-btn" data-preset="hi">हिन्दी</button>
+    <button type="button" class="preset-btn" data-preset="shloka">Shloka</button>
+  </div>
+
   <p class="settings__group">Sanskrit</p>
   <ul class="settings__list">
-    <li><label><input type="checkbox" data-part="translit" checked> Transliteration</label></li>
+    <li><label><input type="checkbox" data-part="translit" checked> Transliteration (IAST)</label></li>
   </ul>
 
   <p class="settings__group">हिन्दी</p>
@@ -95,8 +106,8 @@
   <p class="settings__note">Remembered in this browser.</p>
 </div>
 
-{{/* Jump to a verse by its number — the one thing people arrive knowing. */}}
-<div class="jump" id="jump" hidden>
+{{/* Jump to any verse */}}
+<div class="panel jump" id="jump" hidden>
   <button type="button" class="panel__close" data-close-panel="jump"
           aria-label="Close">&times;</button>
   <form class="jump__form" data-jump-form>
@@ -105,5 +116,5 @@
            placeholder="2.47" autocomplete="off" spellcheck="false">
     <button class="btn btn--primary" type="submit">Open</button>
   </form>
-  <p class="jump__hint" data-jump-hint>Chapter and verse, like <b>2.47</b> or <b>18 66</b>.</p>
+  <p class="jump__hint" data-jump-hint>Enter chapter and verse, like <b>2.47</b> or <b>18 66</b>.</p>
 </div>

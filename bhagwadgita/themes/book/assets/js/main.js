@@ -1,32 +1,89 @@
 /*
- * Side navigation + reading-position memory.
- *
- * Design notes:
- *  - The drawer is animated purely in CSS by toggling `nav-open` on <html>.
- *    The old version animated `width` from JS, which relayouts the entire
- *    700-link nav on every frame; the current CSS animates `transform`, which
- *    the compositor handles off the main thread.
- *  - The nav markup is identical on all 700 pages (it is partialCached), so the
- *    "current verse" highlight has to be applied here from the URL.
+ * Bhagavad Gita Reader — Mere-Bible-inspired controls, Vedapuran themes,
+ * touch swipe navigation, keyboard shortcuts, and verse-detail presets.
  */
 (function () {
   "use strict";
 
   var STORAGE_KEY = "VERSE";
+  var THEME_KEY = "gita:theme";
+  var SIZE_KEY = "gita:size";
+  var PART_KEY = "gita:parts";
   var root = document.documentElement;
-
-  /* ---------- current location ------------------------------------- */
-
-  /* The site lives under a path (vedapuran.com/bhagwadgita/), not at the
-     domain root; baseof.html passes that path in on the script tag. */
   var BASE = (document.currentScript && document.currentScript.dataset.base) || "/";
+  var CHAPTER_LENGTHS = [47, 72, 43, 42, 29, 47, 30, 28, 34, 42, 55, 20, 34, 27, 20, 24, 28, 78];
+
+  function stored(key, fallback) {
+    try { return localStorage.getItem(key) || fallback; } catch (e) { return fallback; }
+  }
+
+  function remember(key, value) {
+    try { localStorage.setItem(key, value); } catch (e) {}
+  }
 
   function parseVerse(path) {
     var m = /\/chapter-(\d+)\/sutra-(\d+)/.exec(path || "");
     return m ? { chapter: m[1], sutra: m[2] } : null;
   }
 
-  /* ---------- drawer ------------------------------------------------ */
+  /* ---------- panel manager (only one popover open at a time) ------- */
+
+  var PANEL_IDS = ["appearance", "settings", "jump"];
+
+  function setPanel(id, open) {
+    for (var i = 0; i < PANEL_IDS.length; i++) {
+      var pid = PANEL_IDS[i];
+      var el = document.getElementById(pid);
+      var shouldOpen = pid === id && open;
+      if (el) el.hidden = !shouldOpen;
+      var btns = document.querySelectorAll("[data-" + pid + "-toggle]");
+      for (var b = 0; b < btns.length; b++) {
+        btns[b].setAttribute("aria-expanded", shouldOpen ? "true" : "false");
+      }
+      if (shouldOpen && pid === "jump" && el) {
+        var inp = el.querySelector("input");
+        if (inp) inp.focus();
+      }
+    }
+  }
+
+  function closeAllPanels() {
+    setPanel("", false);
+  }
+
+  for (var p = 0; p < PANEL_IDS.length; p++) {
+    (function (pid) {
+      var btns = document.querySelectorAll("[data-" + pid + "-toggle]");
+      for (var b = 0; b < btns.length; b++) {
+        btns[b].addEventListener("click", function (e) {
+          e.stopPropagation();
+          var el = document.getElementById(pid);
+          if (!el) return;
+          if (root.classList.contains("nav-open")) setNav(false);
+          setPanel(pid, el.hidden);
+        });
+      }
+    })(PANEL_IDS[p]);
+  }
+
+  var crosses = document.querySelectorAll("[data-close-panel]");
+  for (var x = 0; x < crosses.length; x++) {
+    crosses[x].addEventListener("click", function () {
+      closeAllPanels();
+    });
+  }
+
+  document.addEventListener("click", function (e) {
+    for (var i = 0; i < PANEL_IDS.length; i++) {
+      var el = document.getElementById(PANEL_IDS[i]);
+      if (el && !el.hidden && !el.contains(e.target)) {
+        closeAllPanels();
+        break;
+      }
+    }
+  });
+
+  /* ---------- chapter & verse drawer -------------------------------- */
 
   var toggles = document.querySelectorAll("[data-nav-toggle]");
   var closers = document.querySelectorAll("[data-nav-close]");
@@ -34,39 +91,35 @@
   var nav = document.getElementById("sidenav");
 
   function setNav(open) {
+    if (open) closeAllPanels();
     root.classList.toggle("nav-open", open);
     if (backdrop) backdrop.hidden = !open;
     for (var i = 0; i < toggles.length; i++) {
       toggles[i].setAttribute("aria-expanded", open ? "true" : "false");
-      toggles[i].setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
     }
     if (open && nav) {
       var current = nav.querySelector(".verse.is-current");
-      if (current) current.scrollIntoView({ block: "center" });
+      if (current) {
+        setTimeout(function () { current.scrollIntoView({ block: "center" }); }, 60);
+      }
     }
   }
 
   for (var t = 0; t < toggles.length; t++) {
-    toggles[t].addEventListener("click", function () {
+    toggles[t].addEventListener("click", function (e) {
+      e.stopPropagation();
       setNav(!root.classList.contains("nav-open"));
     });
   }
   for (var c = 0; c < closers.length; c++) {
-    closers[c].addEventListener("click", function () {
-      setNav(false);
-    });
+    closers[c].addEventListener("click", function () { setNav(false); });
   }
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && root.classList.contains("nav-open")) setNav(false);
-  });
 
-  /* ---------- highlight + open the current chapter ------------------ */
+  /* ---------- highlight + open current chapter in drawer ------------ */
 
   var here = parseVerse(location.pathname);
   if (nav && here) {
-    var link = nav.querySelector(
-      '.verse[data-chapter="' + here.chapter + '"][data-sutra="' + here.sutra + '"]'
-    );
+    var link = nav.querySelector('.verse[data-chapter="' + here.chapter + '"][data-sutra="' + here.sutra + '"]');
     if (link) {
       link.classList.add("is-current");
       link.setAttribute("aria-current", "page");
@@ -78,7 +131,6 @@
     }
   }
 
-  /* Only one chapter expanded at a time — keeps the drawer scannable. */
   var chapters = nav ? nav.querySelectorAll(".chapter") : [];
   for (var d = 0; d < chapters.length; d++) {
     chapters[d].addEventListener("toggle", function () {
@@ -89,184 +141,117 @@
     });
   }
 
-  /* ---------- remember where the reader stopped --------------------- */
+  /* ---------- remember reading position ----------------------------- */
 
   if (here) {
-    try {
-      localStorage.setItem(STORAGE_KEY, here.chapter + "," + here.sutra);
-    } catch (e) {
-      /* private mode / storage disabled */
-    }
+    remember(STORAGE_KEY, here.chapter + "," + here.sutra);
   }
 
-  /*
-   * On the homepage, offer the last-read verse as a link.
-   * The previous implementation redirected automatically, which meant the
-   * site's front page was unreachable for returning visitors.
-   */
   var resume = document.querySelector("[data-resume]");
   if (resume && !here) {
-    var saved = null;
-    try {
-      saved = localStorage.getItem(STORAGE_KEY);
-    } catch (e) {}
+    var saved = stored(STORAGE_KEY, "");
     if (saved && /^\d+,\d+$/.test(saved)) {
       var parts = saved.split(",");
-      /* The trigger may be the element itself (hero button) or nested. */
-      var a = resume.matches("[data-resume-link]")
-        ? resume
-        : resume.querySelector("[data-resume-link]");
+      var a = resume.matches("[data-resume-link]") ? resume : resume.querySelector("[data-resume-link]");
       a.href = BASE + "chapter-" + parts[0] + "/sutra-" + parts[1] + "/";
-      a.textContent = "Continue reading — Verse " + parts[0] + "." + parts[1];
+      a.textContent = "Continue reading \u2014 " + parts[0] + "." + parts[1];
       resume.hidden = false;
     }
   }
 
-  /* -----------------------------------------------------------------
-     The rail's own three controls.
+  /* ---------- theme & typography controls --------------------------- */
 
-     Each remembers its choice in this browser and nowhere else, which is the
-     same bargain the reading position already makes above: no account, no
-     server, nothing that leaves the machine.
+  var THEME_COLORS = {
+    vedapuran: "#5B1616",
+    sepia: "#F2E5C6",
+    light: "#F5F1E8",
+    dark: "#120E0D"
+  };
 
-     All three read and write `<html>` attributes rather than classes on the
-     body, so the choice is applied before first paint by the inline snippet in
-     head.html — without it a dark reader gets a white flash on every page.
-     ----------------------------------------------------------------- */
-
-  var THEMES = ["light", "sepia", "dark"];
-  var SIZES = ["1", "1.15", "1.3"];
-  var THEME_KEY = "gita:theme";
-  var SIZE_KEY = "gita:size";
-
-  function stored(key, fallback) {
-    try {
-      return localStorage.getItem(key) || fallback;
-    } catch (e) {
-      return fallback;
+  function applyTheme(name) {
+    var theme = name in THEME_COLORS ? name : "vedapuran";
+    if (theme === "vedapuran") {
+      root.removeAttribute("data-theme");
+    } else {
+      root.setAttribute("data-theme", theme);
+    }
+    remember(THEME_KEY, theme);
+    var metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute("content", THEME_COLORS[theme]);
+    var swatches = document.querySelectorAll("[data-set-theme]");
+    for (var i = 0; i < swatches.length; i++) {
+      swatches[i].setAttribute("aria-pressed", swatches[i].getAttribute("data-set-theme") === theme ? "true" : "false");
     }
   }
 
-  function remember(key, value) {
-    try {
-      localStorage.setItem(key, value);
-    } catch (e) {}
-  }
-
-  function applyTheme(name) {
-    document.documentElement.setAttribute("data-theme", name);
-    remember(THEME_KEY, name);
-  }
-
   function applySize(scale) {
-    document.documentElement.style.setProperty("--read-scale", scale);
-    remember(SIZE_KEY, scale);
+    var val = scale || "1";
+    root.style.setProperty("--read-scale", val);
+    remember(SIZE_KEY, val);
+    var btns = document.querySelectorAll("[data-set-size]");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute("aria-pressed", btns[i].getAttribute("data-set-size") === val ? "true" : "false");
+    }
   }
 
-  function cycle(list, current) {
-    var at = list.indexOf(current);
-    return list[(at + 1) % list.length];
-  }
+  applyTheme(stored(THEME_KEY, "vedapuran"));
+  applySize(stored(SIZE_KEY, "1"));
 
-  var themeButton = document.querySelector("[data-theme-cycle]");
-  if (themeButton) {
-    themeButton.addEventListener("click", function () {
-      applyTheme(cycle(THEMES, stored(THEME_KEY, "light")));
+  var themeBtns = document.querySelectorAll("[data-set-theme]");
+  for (var tb = 0; tb < themeBtns.length; tb++) {
+    themeBtns[tb].addEventListener("click", function () {
+      applyTheme(this.getAttribute("data-set-theme"));
     });
   }
 
-  var sizeButton = document.querySelector("[data-size-cycle]");
-  if (sizeButton) {
-    applySize(stored(SIZE_KEY, "1"));
-    sizeButton.addEventListener("click", function () {
-      applySize(cycle(SIZES, stored(SIZE_KEY, "1")));
+  var sizeBtns = document.querySelectorAll("[data-set-size]");
+  for (var sb = 0; sb < sizeBtns.length; sb++) {
+    sizeBtns[sb].addEventListener("click", function () {
+      applySize(this.getAttribute("data-set-size"));
     });
   }
 
-  /* ---------- go to a verse ----------
-     The one thing a reader arrives already knowing is the number, and the
-     directory is 700 links long. This takes "2.47", "2 47" or "2/47" and
-     opens it — and says so when the reference is not in the book, rather than
-     navigating to a 404. */
+  /* ---------- go to a verse ----------------------------------------- */
 
-  var jump = document.getElementById("jump");
-  var jumpToggle = document.querySelector("[data-jump-toggle]");
   var jumpForm = document.querySelector("[data-jump-form]");
   var jumpHint = document.querySelector("[data-jump-hint]");
-  var CHAPTER_LENGTHS = [47, 72, 43, 42, 29, 47, 30, 28, 34, 42, 55, 20, 34, 27, 20, 24, 28, 78];
-
-  function showJump(open) {
-    if (!jump || !jumpToggle) return;
-    jump.hidden = !open;
-    jumpToggle.setAttribute("aria-expanded", open ? "true" : "false");
-    if (open) jump.querySelector("input").focus();
-  }
-
-  if (jumpToggle) {
-    jumpToggle.addEventListener("click", function () {
-      showJump(jump.hidden);
-    });
-  }
-
   if (jumpForm) {
     jumpForm.addEventListener("submit", function (e) {
       e.preventDefault();
       var raw = jumpForm.querySelector("input").value.trim();
-      var parts = raw.split(/[^0-9]+/).filter(Boolean);
-      var chapter = parseInt(parts[0], 10);
-      var sutra = parseInt(parts[1], 10);
-
-      var known =
-        parts.length === 2 &&
-        chapter >= 1 && chapter <= 18 &&
-        sutra >= 1 && sutra <= CHAPTER_LENGTHS[chapter - 1];
-
-      if (!known) {
-        jumpHint.textContent = raw
-          ? "There is no verse " + raw + " in the Gita."
-          : "Chapter and verse, like 2.47.";
-        jumpHint.className = "jump__hint jump__hint--error";
+      var nums = raw.split(/[^0-9]+/).filter(Boolean);
+      var ch = parseInt(nums[0], 10);
+      var su = parseInt(nums[1], 10);
+      var ok = nums.length === 2 && ch >= 1 && ch <= 18 && su >= 1 && su <= CHAPTER_LENGTHS[ch - 1];
+      if (!ok) {
+        if (jumpHint) {
+          jumpHint.textContent = raw
+            ? "There is no verse " + raw + " in the Gita."
+            : "Enter chapter and verse, like 2.47.";
+          jumpHint.className = "jump__hint jump__hint--error";
+        }
         return;
       }
-
-      window.location.href = BASE + "chapter-" + chapter + "/sutra-" + sutra + "/";
+      window.location.href = BASE + "chapter-" + ch + "/sutra-" + su + "/";
     });
   }
 
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && jump && !jump.hidden) showJump(false);
-  });
-
-  /* -----------------------------------------------------------------
-     Verse details — which parts of a verse are on the page.
-
-     A verse page now carries the shloka, a transliteration, two translations,
-     a commentary, two meanings and two word lists: complete, and for most
-     readers too much at once. These are the same switches the app keeps under
-     Settings, doing the same job, remembered the same way.
-
-     The sections are found by their headings rather than marked up with
-     classes, because the markdown is generated by `main.py` from the corpus
-     and the headings are its only stable landmarks. Everything from one `h3`
-     up to the next belongs to it.
-     ----------------------------------------------------------------- */
+  /* ---------- verse sections, language tagging & presets ------------ */
 
   var PARTS = {
-    "Transliteration": "translit",
-    "अनुवाद": "hi-rendering",
-    "Translation": "en-rendering",
-    "Hindi Translation By Swami Ramsukhdas": "hi-translation",
-    "Hindi Commentary By Swami Chinmayananda": "hi-commentary",
-    "भावार्थ": "hi-meaning",
-    "शब्दार्थ": "hi-words",
-    "English Translation By Swami  Sivananda": "en-translation",
-    "English Translation By Swami Sivananda": "en-translation",
-    "Meaning": "en-meaning",
-    "Word by word": "en-words"
+    "Transliteration": { id: "translit", lang: "en" },
+    "अनुवाद": { id: "hi-rendering", lang: "hi" },
+    "Translation": { id: "en-rendering", lang: "en" },
+    "Hindi Translation By Swami Ramsukhdas": { id: "hi-translation", lang: "hi" },
+    "Hindi Commentary By Swami Chinmayananda": { id: "hi-commentary", lang: "hi" },
+    "भावार्थ": { id: "hi-meaning", lang: "hi" },
+    "शब्दार्थ": { id: "hi-words", lang: "hi" },
+    "English Translation By Swami  Sivananda": { id: "en-translation", lang: "en" },
+    "English Translation By Swami Sivananda": { id: "en-translation", lang: "en" },
+    "Meaning": { id: "en-meaning", lang: "en" },
+    "Word by word": { id: "en-words", lang: "en" }
   };
 
-  /* Both word lists start off, exactly as in the app: most readers want the
-     verse, not the grammar, and together they are the longest thing here. */
   var PART_DEFAULTS = {
     translit: true,
     "hi-rendering": true,
@@ -280,103 +265,211 @@
     "en-words": false
   };
 
-  var PART_KEY = "gita:parts";
+  var PRESETS = {
+    all: {
+      translit: true, "hi-rendering": true, "hi-translation": true, "hi-commentary": true,
+      "hi-meaning": true, "hi-words": false, "en-rendering": true, "en-translation": true,
+      "en-meaning": true, "en-words": false
+    },
+    en: {
+      translit: true, "hi-rendering": false, "hi-translation": false, "hi-commentary": false,
+      "hi-meaning": false, "hi-words": false, "en-rendering": true, "en-translation": true,
+      "en-meaning": true, "en-words": true
+    },
+    hi: {
+      translit: false, "hi-rendering": true, "hi-translation": true, "hi-commentary": true,
+      "hi-meaning": true, "hi-words": true, "en-rendering": false, "en-translation": false,
+      "en-meaning": false, "en-words": false
+    },
+    shloka: {
+      translit: true, "hi-rendering": false, "hi-translation": false, "hi-commentary": false,
+      "hi-meaning": false, "hi-words": false, "en-rendering": false, "en-translation": false,
+      "en-meaning": false, "en-words": false
+    }
+  };
 
   function readParts() {
     var chosen = {};
     for (var key in PART_DEFAULTS) chosen[key] = PART_DEFAULTS[key];
     try {
-      var saved = JSON.parse(localStorage.getItem(PART_KEY) || "{}");
-      for (var k in saved) {
-        if (k in chosen) chosen[k] = !!saved[k];
+      var savedParts = JSON.parse(localStorage.getItem(PART_KEY) || "{}");
+      for (var k in savedParts) {
+        if (k in chosen) chosen[k] = !!savedParts[k];
       }
     } catch (e) {}
     return chosen;
   }
 
-  /* Group the flat run of headings and content into sections, once. */
-  function collectSections(page) {
-    var sections = {};
-    var headings = page.querySelectorAll("h3");
+  function detectPresetLabel(chosen) {
+    var hasHi = chosen["hi-rendering"] || chosen["hi-translation"] || chosen["hi-commentary"] || chosen["hi-meaning"] || chosen["hi-words"];
+    var hasEn = chosen["en-rendering"] || chosen["en-translation"] || chosen["en-meaning"] || chosen["en-words"];
+    if (hasHi && hasEn) return "SA \u00b7 HI \u00b7 EN";
+    if (hasEn) return "SA \u00b7 EN";
+    if (hasHi) return "SA \u00b7 \u0939\u093f\u0928\u094d\u0926\u0940";
+    return "Shloka";
+  }
 
+  function collectSections(pageEl) {
+    var sections = {};
+    var headings = pageEl.querySelectorAll(".verse-body > h3");
     for (var i = 0; i < headings.length; i++) {
       var heading = headings[i];
-      var part = PARTS[heading.textContent.trim()];
-      if (!part) continue;                   /* the shloka has no switch */
-
-      if (!sections[part]) sections[part] = [];
-      sections[part].push(heading);
+      var meta = PARTS[heading.textContent.trim()];
+      if (!meta) continue;
+      heading.setAttribute("data-section-lang", meta.lang);
+      heading.setAttribute("data-section-id", meta.id);
+      if (!sections[meta.id]) sections[meta.id] = [];
+      sections[meta.id].push(heading);
 
       var node = heading.nextElementSibling;
       while (node && node.tagName !== "H3") {
-        sections[part].push(node);
+        node.setAttribute("data-section-lang", meta.lang);
+        node.setAttribute("data-section-id", meta.id);
+        sections[meta.id].push(node);
         node = node.nextElementSibling;
       }
     }
     return sections;
   }
 
-  var page = document.querySelector(".verse-page");
-  if (page) {
-    var sections = collectSections(page);
-    var chosen = readParts();
+  var pageEl = document.querySelector(".verse-page");
+  var chosen = readParts();
+  var sections = pageEl ? collectSections(pageEl) : {};
 
-    function applyParts() {
-      for (var part in sections) {
-        for (var i = 0; i < sections[part].length; i++) {
-          sections[part][i].hidden = !chosen[part];
-        }
-      }
-    }
-
-    applyParts();
-
+  function syncDockAndBoxes() {
     var boxes = document.querySelectorAll("[data-part]");
     for (var b = 0; b < boxes.length; b++) {
-      (function (box) {
-        box.checked = !!chosen[box.getAttribute("data-part")];
-        box.addEventListener("change", function () {
-          chosen[box.getAttribute("data-part")] = box.checked;
-          applyParts();
-          try {
-            localStorage.setItem(PART_KEY, JSON.stringify(chosen));
-          } catch (e) {}
-        });
-      })(boxes[b]);
+      boxes[b].checked = !!chosen[boxes[b].getAttribute("data-part")];
     }
+    var lbl = document.querySelector("[data-dock-preset-label]");
+    if (lbl) lbl.textContent = detectPresetLabel(chosen);
   }
 
-  /* Every panel's cross. One handler for both, closing whatever it names and
-     putting the rail button that opened it back to `aria-expanded=false`. */
-  var crosses = document.querySelectorAll("[data-close-panel]");
-  for (var c = 0; c < crosses.length; c++) {
-    (function (cross) {
-      cross.addEventListener("click", function () {
-        var name = cross.getAttribute("data-close-panel");
-        var panel = document.getElementById(name);
-        var opener = document.querySelector("[data-" + name + "-toggle]");
-        if (panel) panel.hidden = true;
-        if (opener) opener.setAttribute("aria-expanded", "false");
-      });
-    })(crosses[c]);
-  }
-
-  /* The panel itself. */
-  var settings = document.getElementById("settings");
-  var settingsToggle = document.querySelector("[data-settings-toggle]");
-
-  if (settingsToggle && settings) {
-    settingsToggle.addEventListener("click", function () {
-      var open = settings.hidden;
-      settings.hidden = !open;
-      settingsToggle.setAttribute("aria-expanded", open ? "true" : "false");
-    });
-
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && !settings.hidden) {
-        settings.hidden = true;
-        settingsToggle.setAttribute("aria-expanded", "false");
+  function applyParts() {
+    for (var part in sections) {
+      for (var i = 0; i < sections[part].length; i++) {
+        sections[part][i].hidden = !chosen[part];
       }
+    }
+    syncDockAndBoxes();
+  }
+
+  applyParts();
+
+  var boxes = document.querySelectorAll("[data-part]");
+  for (var b = 0; b < boxes.length; b++) {
+    boxes[b].addEventListener("change", function () {
+      chosen[this.getAttribute("data-part")] = this.checked;
+      applyParts();
+      remember(PART_KEY, JSON.stringify(chosen));
     });
   }
+
+  var presetBtns = document.querySelectorAll("[data-preset]");
+  for (var pr = 0; pr < presetBtns.length; pr++) {
+    presetBtns[pr].addEventListener("click", function () {
+      var pName = this.getAttribute("data-preset");
+      var map = PRESETS[pName];
+      if (!map) return;
+      for (var k in map) chosen[k] = map[k];
+      applyParts();
+      remember(PART_KEY, JSON.stringify(chosen));
+    });
+  }
+
+  /* ---------- horizontal touch swipe + keyboard navigation ---------- */
+
+  var swipeStage = document.querySelector("[data-swipe-stage]");
+  var prevUrl = swipeStage ? swipeStage.getAttribute("data-prev-url") : "";
+  var nextUrl = swipeStage ? swipeStage.getAttribute("data-next-url") : "";
+
+  if (swipeStage && pageEl && (prevUrl || nextUrl)) {
+    var startX = 0;
+    var startY = 0;
+    var dx = 0;
+    var locked = null; /* "h" | "v" | null */
+    var prevHint = swipeStage.querySelector(".swipe-hint--prev");
+    var nextHint = swipeStage.querySelector(".swipe-hint--next");
+
+    swipeStage.addEventListener("touchstart", function (e) {
+      if (e.touches.length !== 1) return;
+      if (root.classList.contains("nav-open")) return;
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+      dx = 0;
+      locked = null;
+      pageEl.classList.remove("is-sliding");
+    }, { passive: true });
+
+    swipeStage.addEventListener("touchmove", function (e) {
+      if (e.touches.length !== 1 || locked === "v") return;
+      var curX = e.touches[0].clientX - startX;
+      var curY = e.touches[0].clientY - startY;
+
+      if (locked === null) {
+        if (Math.abs(curX) < 14 && Math.abs(curY) < 14) return;
+        if (Math.abs(curX) > Math.abs(curY) * 1.35) {
+          locked = "h";
+        } else {
+          locked = "v";
+          return;
+        }
+      }
+
+      /* Resist when there is no page in that direction. */
+      if ((curX > 0 && !prevUrl) || (curX < 0 && !nextUrl)) {
+        dx = curX * 0.18;
+      } else {
+        dx = Math.max(-140, Math.min(140, curX * 0.55));
+      }
+
+      pageEl.style.transform = "translate3d(" + dx + "px, 0, 0)";
+      if (prevHint) prevHint.style.opacity = curX > 24 && prevUrl ? Math.min(1, curX / 90) : 0;
+      if (nextHint) nextHint.style.opacity = curX < -24 && nextUrl ? Math.min(1, -curX / 90) : 0;
+    }, { passive: true });
+
+    function finishSwipe() {
+      if (locked !== "h") return;
+      var threshold = 52;
+      pageEl.classList.add("is-sliding");
+      if (dx > threshold && prevUrl) {
+        pageEl.style.transform = "translate3d(42%, 0, 0)";
+        pageEl.style.opacity = "0";
+        setTimeout(function () { window.location.href = prevUrl; }, 160);
+      } else if (dx < -threshold && nextUrl) {
+        pageEl.style.transform = "translate3d(-42%, 0, 0)";
+        pageEl.style.opacity = "0";
+        setTimeout(function () { window.location.href = nextUrl; }, 160);
+      } else {
+        pageEl.style.transform = "";
+        if (prevHint) prevHint.style.opacity = 0;
+        if (nextHint) nextHint.style.opacity = 0;
+      }
+      locked = null;
+      dx = 0;
+    }
+
+    swipeStage.addEventListener("touchend", finishSwipe, { passive: true });
+    swipeStage.addEventListener("touchcancel", finishSwipe, { passive: true });
+  }
+
+  /* Keyboard shortcuts: Escape closes modals, Left/Right turn verses, 'g' jumps. */
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      if (root.classList.contains("nav-open")) setNav(false);
+      closeAllPanels();
+      return;
+    }
+    var tag = e.target && e.target.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || e.metaKey || e.ctrlKey || e.altKey) return;
+
+    if (e.key === "ArrowLeft" && prevUrl) {
+      window.location.href = prevUrl;
+    } else if (e.key === "ArrowRight" && nextUrl) {
+      window.location.href = nextUrl;
+    } else if (e.key === "g" || e.key === "G") {
+      e.preventDefault();
+      setPanel("jump", true);
+    }
+  });
 })();
