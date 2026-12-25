@@ -298,29 +298,75 @@ main.app {
 .alt-link a { color: var(--gold); text-underline-offset: 3px; }
 .alt-link a:hover { color: #F0C868; }
 
-.phone {
-  width: clamp(15rem, 26vw, 18.5rem);
+.phone,
+.tablet,
+.duo {
   margin: 0;
   padding: .6rem;
-  border-radius: 2.6rem;
   background: #1C0808;
   box-shadow:
     inset 0 0 0 1px rgba(224, 176, 74, .45),
     0 30px 50px -24px rgba(0, 0, 0, .7);
 }
-.phone img {
+.phone {
+  width: clamp(15rem, 26vw, 18.5rem);
+  border-radius: 2.6rem;
+}
+.tablet {
+  width: clamp(18rem, 34vw, 24.5rem);
+  padding: .65rem;
+  border-radius: 1.6rem;
+}
+.duo {
+  position: relative;
+  width: clamp(20rem, 44vw, 31.5rem);
+  padding: .6rem;
+  border-radius: 1.35rem;
+}
+/* Subtle center book-fold crease on the unfolded Duo device */
+.duo::after {
+  content: "";
+  position: absolute;
+  top: .6rem;
+  bottom: .6rem;
+  left: 50%;
+  width: 10px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, rgba(0, 0, 0, .14) 50%, transparent);
+  pointer-events: none;
+}
+.phone img,
+.tablet img,
+.duo img {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 2rem;
   background: #FAF6EC;
+}
+.phone img  { border-radius: 2rem; }
+.tablet img { border-radius: 1.1rem; }
+.duo img    { border-radius: .9rem; }
+
+.device-tag {
+  display: inline-block;
+  margin-bottom: .65rem;
+  padding: .18rem .7rem;
+  border-radius: 999px;
+  border: 1px solid rgba(224, 176, 74, .38);
+  background: rgba(224, 176, 74, .1);
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--gold);
 }
 
 /* ---- app page: the tour, one feature per row, sides alternating ---- */
 
 .tour {
   width: 100%;
-  max-width: 60rem;
+  max-width: 66rem;
   margin: 0 auto;
   padding: 0 1.25rem;
 }
@@ -328,13 +374,15 @@ main.app {
 .feature {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  column-gap: clamp(2rem, 7vw, 6rem);
+  column-gap: clamp(2rem, 6vw, 5rem);
   align-items: center;
   padding: clamp(3rem, 8vh, 5rem) 0;
   border-top: 1px solid rgba(224, 176, 74, .18);
 }
 .feature:nth-child(even) .feature-text { order: 2; }
-.feature .phone { width: clamp(14rem, 24vw, 17rem); }
+.feature .phone  { width: clamp(14rem, 24vw, 17rem); }
+.feature .tablet { width: clamp(17rem, 32vw, 23.5rem); }
+.feature .duo    { width: clamp(20rem, 42vw, 31rem); }
 
 .feature h2 {
   margin: 0;
@@ -434,7 +482,9 @@ footer a + a { margin-left: .8rem; }
   }
   .feature:nth-child(even) .feature-text { order: 0; }
   .feature p { margin-left: auto; margin-right: auto; }
-  .feature .phone { justify-self: center; width: min(16rem, 70vw); }
+  .feature .phone  { justify-self: center; width: min(16rem, 70vw); }
+  .feature .tablet { justify-self: center; width: min(22rem, 86vw); }
+  .feature .duo    { justify-self: center; width: min(28rem, 94vw); }
   .app .lede { margin-left: auto; margin-right: auto; }
   .phone {
     justify-self: center;
