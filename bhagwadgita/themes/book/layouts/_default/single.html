@@ -83,6 +83,15 @@
     </h2>
 
     <section class="shloka-sanctuary" aria-label="Shloka">
+      <div class="shloka-frame" aria-hidden="true">
+        <span class="shloka-frame__inner"></span>
+        <svg class="shloka-frame__corner shloka-frame__corner--tl" viewBox="0 0 28 28" width="24" height="24" fill="currentColor"><path d="M5 5c5.8 1.4 10.6 6.2 12 12-5.8-1.4-10.6-6.2-12-12Z" opacity=".78"/><path d="M5 5c4.8-.6 9.8 1.2 13.4 4.6-4.4 1-9.2-.6-13.4-4.6Z" opacity=".46"/><path d="M5 5c-.6 4.8 1.2 9.8 4.6 13.4 1-4.4-.6-9.2-4.6-13.4Z" opacity=".46"/><circle cx="5" cy="5" r="2.2"/></svg>
+        <svg class="shloka-frame__corner shloka-frame__corner--tr" viewBox="0 0 28 28" width="24" height="24" fill="currentColor"><path d="M5 5c5.8 1.4 10.6 6.2 12 12-5.8-1.4-10.6-6.2-12-12Z" opacity=".78"/><path d="M5 5c4.8-.6 9.8 1.2 13.4 4.6-4.4 1-9.2-.6-13.4-4.6Z" opacity=".46"/><path d="M5 5c-.6 4.8 1.2 9.8 4.6 13.4 1-4.4-.6-9.2-4.6-13.4Z" opacity=".46"/><circle cx="5" cy="5" r="2.2"/></svg>
+        <svg class="shloka-frame__corner shloka-frame__corner--bl" viewBox="0 0 28 28" width="24" height="24" fill="currentColor"><path d="M5 5c5.8 1.4 10.6 6.2 12 12-5.8-1.4-10.6-6.2-12-12Z" opacity=".78"/><path d="M5 5c4.8-.6 9.8 1.2 13.4 4.6-4.4 1-9.2-.6-13.4-4.6Z" opacity=".46"/><path d="M5 5c-.6 4.8 1.2 9.8 4.6 13.4 1-4.4-.6-9.2-4.6-13.4Z" opacity=".46"/><circle cx="5" cy="5" r="2.2"/></svg>
+        <svg class="shloka-frame__corner shloka-frame__corner--br" viewBox="0 0 28 28" width="24" height="24" fill="currentColor"><path d="M5 5c5.8 1.4 10.6 6.2 12 12-5.8-1.4-10.6-6.2-12-12Z" opacity=".78"/><path d="M5 5c4.8-.6 9.8 1.2 13.4 4.6-4.4 1-9.2-.6-13.4-4.6Z" opacity=".46"/><path d="M5 5c-.6 4.8 1.2 9.8 4.6 13.4 1-4.4-.6-9.2-4.6-13.4Z" opacity=".46"/><circle cx="5" cy="5" r="2.2"/></svg>
+        <svg class="shloka-frame__finial shloka-frame__finial--top" viewBox="0 0 44 18" width="40" height="16" fill="currentColor"><path d="M25 5c5.5-2.6 11-2.6 16 0-5 2.6-10.5 2.6-16 0Z" opacity=".55"/><path d="M19 5c-5.5-2.6-11-2.6-16 0 5 2.6 10.5 2.6 16 0Z" opacity=".55"/><path d="M22 5c2.8 4.2 2.8 8.2 0 11.5-2.8-3.3-2.8-7.3 0-11.5Z" opacity=".88"/><path d="M22 2l3 3-3 3-3-3Z"/></svg>
+        <svg class="shloka-frame__finial shloka-frame__finial--bot" viewBox="0 0 44 18" width="40" height="16" fill="currentColor"><path d="M25 5c5.5-2.6 11-2.6 16 0-5 2.6-10.5 2.6-16 0Z" opacity=".55"/><path d="M19 5c-5.5-2.6-11-2.6-16 0 5 2.6 10.5 2.6 16 0Z" opacity=".55"/><path d="M22 5c2.8 4.2 2.8 8.2 0 11.5-2.8-3.3-2.8-7.3 0-11.5Z" opacity=".88"/><path d="M22 2l3 3-3 3-3-3Z"/></svg>
+      </div>
       {{ partial "peacock-feather.html" . }}
       <button type="button" class="shloka-read" data-read-current data-read-ch="{{ $ch }}" data-read-su="{{ $su }}" aria-pressed="false" aria-label="Reading progress for verse {{ $ch }}.{{ $su }}" title="Marks read automatically in 5s">
         <svg class="shloka-read__svg" viewBox="0 0 36 36" aria-hidden="true">

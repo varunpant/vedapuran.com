@@ -621,6 +621,53 @@ html[data-lang="hi"] .chapter-page .title {
 .shloka-sanctuary::before { left: 16px; }
 .shloka-sanctuary::after  { right: 16px; }
 
+/* Illuminated Hindu lotus & bindu sanctuary frame (matches sharing cards & apps) */
+.shloka-frame {
+    position: absolute;
+    inset: 0;
+    color: var(--gold);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.shloka-frame__inner {
+    position: absolute;
+    inset: 8px;
+    border-radius: 15px;
+    border: 1px solid var(--rule-strong);
+    opacity: .62;
+}
+
+.shloka-frame__corner {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    opacity: .88;
+}
+
+.shloka-frame__corner--tl { top: 10px; left: 10px; }
+.shloka-frame__corner--tr { top: 10px; right: 10px; transform: scaleX(-1); }
+.shloka-frame__corner--bl { bottom: 10px; left: 10px; transform: scaleY(-1); }
+.shloka-frame__corner--br { bottom: 10px; right: 10px; transform: scale(-1); }
+
+.shloka-frame__finial {
+    position: absolute;
+    left: 50%;
+    width: 40px;
+    height: 16px;
+    opacity: .9;
+}
+
+.shloka-frame__finial--top {
+    top: 3px;
+    transform: translateX(-50%);
+}
+
+.shloka-frame__finial--bot {
+    bottom: 3px;
+    transform: translateX(-50%) scaleY(-1);
+}
+
 .shloka-feather {
     position: absolute;
     top: 50%;
@@ -649,8 +696,8 @@ html[data-theme="light"] .shloka-feather {
 /* 5-second circular reading ring button (top-left of shloka sanctuary) */
 .shloka-read {
     position: absolute;
-    top: 10px;
-    left: 22px;
+    top: 16px;
+    left: 28px;
     z-index: 2;
     width: 44px;
     height: 44px;
@@ -707,8 +754,8 @@ html[data-theme="light"] .shloka-feather {
 /* Bookmark button tucked gracefully in top-right of the shloka sanctuary (44px tap target) */
 .shloka-bm {
     position: absolute;
-    top: 10px;
-    right: 22px;
+    top: 16px;
+    right: 28px;
     z-index: 2;
     width: 44px;
     height: 44px;
@@ -1337,11 +1384,20 @@ html[data-lang="hi"] .shloka-sanctuary h3 {
     .dock-ref__ch, .dock-ref__dot { display: none; }
 
     .shloka-sanctuary {
-        padding: 2.6rem 1.15rem 1.85rem;
+        padding: 3.1rem 1.25rem 2.15rem;
         border-radius: 18px;
     }
-    .shloka-read { top: 6px; left: 8px; }
-    .shloka-bm { top: 6px; right: 8px; }
+    .shloka-frame__inner { inset: 6px; border-radius: 13px; }
+    .shloka-frame__corner { width: 18px; height: 18px; }
+    .shloka-frame__corner--tl { top: 8px; left: 8px; }
+    .shloka-frame__corner--tr { top: 8px; right: 8px; }
+    .shloka-frame__corner--bl { bottom: 8px; left: 8px; }
+    .shloka-frame__corner--br { bottom: 8px; right: 8px; }
+    .shloka-frame__finial { width: 34px; height: 14px; }
+    .shloka-frame__finial--top { top: 2px; }
+    .shloka-frame__finial--bot { bottom: 2px; }
+    .shloka-read { top: 20px; left: 24px; }
+    .shloka-bm { top: 20px; right: 24px; }
     .shloka-sanctuary::before,
     .shloka-sanctuary::after { display: none; }
 }
