@@ -1,63 +1,95 @@
 {{ define "main" }}
 <section class="hero">
+	<div class="hero__halo hero__halo--outer" aria-hidden="true"></div>
+	<div class="hero__halo hero__halo--inner" aria-hidden="true"></div>
+	<div class="hero__ratha" aria-hidden="true">
+		<img class="hero__ratha-img hero__ratha-img--shadow" src="{{ "chariot-shadow.webp" | relURL }}" alt="" width="1100" height="570" decoding="async">
+		<img class="hero__ratha-img hero__ratha-img--gold" src="{{ "chariot-gold.webp" | relURL }}" alt="" width="1100" height="570" decoding="async">
+	</div>
 	<div class="hero__inner">
+		<p class="hero__pill">Sanskrit &middot; Hindi &middot; English</p>
 		<p class="hero__kicker">श्रीमद् भगवद्गीता</p>
-		<h2 class="hero__title">Read the Gita,<br>one verse at a time.</h2>
+		<h2 class="hero__title">Every verse, explained.</h2>
 		<p class="hero__lede">
-			All <b>18 chapters</b> and <b>{{ len site.RegularPages }} verses</b> — the original Sanskrit
-			shloka, Hindi translation and commentary, and English translation, on one page each.
+			All <b>18 chapters</b> and <b>{{ len site.RegularPages }} verses</b> in the original Sanskrit &mdash;
+			with Hindi and English translations, traditional commentary, and word-by-word meanings
+			on every page. Free, unhurried, and nothing tracked.
 		</p>
 		<p class="hero__actions">
 			<a class="btn btn--primary" href="{{ "chapter-1/sutra-1/" | relURL }}">Begin at 1.1</a>
-			<a class="btn" data-resume-link data-resume hidden href="#">Continue reading</a>
+			<a class="btn btn--warm" data-resume-link data-resume hidden href="#">Continue reading</a>
+			<a class="btn btn--light" href="https://vedapuran.com/gita/">iPhone, iPad &amp; Mac App</a>
 		</p>
+		<dl class="hero__stats" aria-label="At a glance">
+			<div><dt>Complete text</dt><dd>{{ len site.RegularPages }} verses</dd></div>
+			<div><dt>Structure</dt><dd>18 chapters</dd></div>
+			<div><dt>Depth</dt><dd>Word by word</dd></div>
+			<div><dt>Privacy</dt><dd>Zero tracking</dd></div>
+		</dl>
 	</div>
 </section>
 
-{{/* What the site is, in four. Each tile is one claim this site can actually
-     keep — no feature here belongs to the app rather than the web pages. */}}
-<section class="features">
+<section class="famous" aria-label="Widely quoted verses">
+	<p class="famous__label">Start with a well-known verse</p>
+	<div class="famous__chips">
+		<a class="famous__chip" href="{{ "chapter-2/sutra-47/" | relURL }}"><span>2.47</span> Karma Yoga</a>
+		<a class="famous__chip" href="{{ "chapter-2/sutra-20/" | relURL }}"><span>2.20</span> The Eternal Self</a>
+		<a class="famous__chip" href="{{ "chapter-4/sutra-7/" | relURL }}"><span>4.7</span> Whenever Dharma Fades</a>
+		<a class="famous__chip" href="{{ "chapter-9/sutra-22/" | relURL }}"><span>9.22</span> Devotion &amp; Grace</a>
+		<a class="famous__chip" href="{{ "chapter-11/sutra-32/" | relURL }}"><span>11.32</span> The Cosmic Form</a>
+		<a class="famous__chip" href="{{ "chapter-18/sutra-66/" | relURL }}"><span>18.66</span> Surrender</a>
+	</div>
+</section>
+
+<section class="features" aria-label="Reading experience">
 	<div class="feature">
-		<span class="feature__mark" aria-hidden="true"></span>
+		<span class="feature__mark" aria-hidden="true">
+			<svg viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4H12v16H6.5A2.5 2.5 0 0 0 4 22V6.5z"/><path d="M20 6.5A2.5 2.5 0 0 0 17.5 4H12v16h5.5a2.5 2.5 0 0 1 2.5 2V6.5z"/></svg>
+		</span>
 		<div>
-			<h3>Every verse, in full</h3>
-			<p>The shloka as it was composed, its Hindi translation and commentary,
-			and its English translation — together, on the verse's own page.</p>
+			<h3>Every word, explained</h3>
+			<p>Not just what a verse says &mdash; the Sanskrit shloka, IAST transliteration,
+			Hindi &amp; English translations, commentary, and word-by-word <i>śabdārtha</i>
+			you can toggle on or off in Settings.</p>
 		</div>
 	</div>
 	<div class="feature">
-		<span class="feature__mark feature__mark--two" aria-hidden="true"></span>
+		<span class="feature__mark feature__mark--two" aria-hidden="true">
+			<svg viewBox="0 0 24 24"><path d="M4 7h10M9 4v3m0 0c0 4.2-2 7.5-5 9.5M6.5 11.5c1.3 2 3.1 3.7 5.5 5"/><path d="M14 19l3.2-9 3.2 9m-5.4-3h4.4"/></svg>
+		</span>
 		<div>
-			<h3>Three languages</h3>
-			<p>संस्कृत, हिन्दी and English side by side, set in the same two faces
-			the app uses, so the Devanagari is typeset rather than approximated.</p>
+			<h3>Sanskrit, Hindi &amp; English</h3>
+			<p>संस्कृत, हिन्दी and English side by side, set in the same self-hosted
+			Devanagari and Latin faces the iOS app uses, in Light, Sepia or Dark appearance.</p>
 		</div>
 	</div>
 	<div class="feature">
-		<span class="feature__mark feature__mark--three" aria-hidden="true"></span>
+		<span class="feature__mark feature__mark--three" aria-hidden="true">
+			<svg viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.4-3 8.1-7 9.5-4-1.4-7-5.1-7-9.5V6l7-3z"/><path d="M9.5 12.2l1.7 1.8 3.6-3.8"/></svg>
+		</span>
 		<div>
-			<h3>Pick up where you left off</h3>
-			<p>Your last verse is remembered in this browser, and nothing else is.
-			No account, no sign-in, nothing to install.</p>
+			<h3>Private by design</h3>
+			<p>Your last verse, text size and appearance stay in this browser and nowhere else.
+			No account, no sign-in, no ads and no trackers.</p>
 		</div>
 	</div>
 	<div class="feature">
-		<span class="feature__mark feature__mark--four" aria-hidden="true"></span>
+		<span class="feature__mark feature__mark--four" aria-hidden="true">
+			<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M16.2 7.8l-2.3 6.1-6.1 2.3 2.3-6.1 6.1-2.3z"/></svg>
+		</span>
 		<div>
-			<h3>Every chapter, a click away</h3>
-			<p>The whole book is listed below — eighteen chapters, every verse
-			numbered — and the menu carries it on every page.</p>
+			<h3>Every chapter, one tap away</h3>
+			<p>Browse all 18 chapters below, jump straight to any verse number like <b>2.47</b>
+			from the side rail, or step through verse by verse with keyboard arrows.</p>
 		</div>
 	</div>
 </section>
 
 <div class="info">
 	<p>
-	The Bhagavad Gita manuscript is found in the sixth book of the Mahabharata manuscripts &ndash; the Bhisma-parvan.
-	Therein, in the third section, the Gita forms chapters <b>23&ndash;40</b>, that is <b>6.3.23 to 6.3.40.</b>
-	</p>
-	<p>
-	The Bhagavad Gita is often preserved and studied on its own, as an independent text with its chapters renumbered from <b>1 to 18.</b>
+	The Bhagavad Gita is set within the sixth book of the Mahabharata &mdash; the <i>Bhishma-parvan</i>
+	(chapters <b>23&ndash;40</b>, verses <b>6.3.23 to 6.3.40</b>) &mdash; and studied across
+	the world as a self-contained scripture of <b>18 chapters</b> and <b>{{ len site.RegularPages }} verses</b>.
 	</p>
 </div>
 
@@ -85,11 +117,18 @@
 </div>
 
 <section class="closing">
-	<h2>Start reading today</h2>
-	<p>Free, and complete. No account, and nothing to install.</p>
-	<p class="closing__actions">
-		<a class="btn btn--primary" href="{{ "chapter-1/sutra-1/" | relURL }}">Open chapter 1</a>
-		<a class="btn btn--ghost" href="https://vedapuran.com/gita/">Gita for iPhone, iPad &amp; Mac</a>
-	</p>
+	<div class="closing__ratha" aria-hidden="true">
+		<img src="{{ "chariot-gold.webp" | relURL }}" alt="" width="1100" height="570" loading="lazy" decoding="async">
+	</div>
+	<div class="closing__inner">
+		<p class="closing__kicker">iPhone &middot; iPad &middot; Mac</p>
+		<h2>Take the whole Gita offline.</h2>
+		<p>Offline semantic search, daily reading streaks, 35 reading milestones, Home Screen widgets and shareable verse cards &mdash; free, with no subscription and zero tracking.</p>
+		<p class="closing__actions">
+			<a class="btn btn--primary" href="https://vedapuran.com/gita/">Explore the Gita App</a>
+			<a class="btn btn--light" href="https://apps.apple.com/app/gita-bhagavad-gita/id6808530056">Download on the App Store</a>
+			<a class="btn btn--warm" href="{{ "chapter-1/sutra-1/" | relURL }}">Read Chapter 1 Online</a>
+		</p>
+	</div>
 </section>
 {{ end }}
