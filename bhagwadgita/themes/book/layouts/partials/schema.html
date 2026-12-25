@@ -1,6 +1,6 @@
 {{/*
-  Rich JSON-LD for Google Rich Results & AI/LLM search engines (ChatGPT Search, Perplexity, Gemini).
-  Called with: (dict "page" . "meta" ... "title" ... "desc" ... "keywords" ... "shloka" ... "en" ...)
+  Rich JSON-LD for Google Rich Results, Social Platforms & AI/LLM Search Engines
+  (ChatGPT Search, Perplexity, Gemini, Claude).
 */}}
 {{ $p := .page }}
 {{ $meta := .meta }}
@@ -37,6 +37,7 @@
     "name" "Srimad Bhagavad Gita"
     "alternateName" (slice "Bhagavad Gita" "श्रीमद् भगवद्गीता")
     "url" site.BaseURL
+    "image" (dict "@type" "ImageObject" "url" .image "width" 1200 "height" 630)
     "description" .desc
     "author" (dict "@type" "Person" "name" "Vyasa")
     "publisher" $publisher
@@ -73,6 +74,9 @@
   | jsonify (dict "indent" "  ") | safeJS }}
 </script>
 {{ else if and $p.Params.chapter $p.Params.sutra }}
+{{ $translations := slice }}
+{{ with .en }}{{ $translations = $translations | append (dict "@type" "CreativeWork" "inLanguage" "en" "text" .) }}{{ end }}
+{{ with .hi }}{{ $translations = $translations | append (dict "@type" "CreativeWork" "inLanguage" "hi" "text" .) }}{{ end }}
 {{ $verseWork := dict
     "@context" "https://schema.org"
     "@type" "Chapter"
@@ -82,6 +86,7 @@
     "keywords" .keywords
     "url" $p.Permalink
     "mainEntityOfPage" $p.Permalink
+    "image" (dict "@type" "ImageObject" "url" .image "width" 1200 "height" 630)
     "position" $p.Params.position
     "isAccessibleForFree" true
     "author" (dict "@type" "Person" "name" "Vyasa")
@@ -92,9 +97,12 @@
       "alternateName" "श्रीमद् भगवद्गीता"
       "url" site.BaseURL)
     "inLanguage" (slice "sa" "hi" "en")
+    "potentialAction" (dict "@type" "ReadAction" "target" $p.Permalink)
 }}
 {{ with .shloka }}{{ $verseWork = merge $verseWork (dict "text" .) }}{{ end }}
+{{ with .iast }}{{ $verseWork = merge $verseWork (dict "alternateName" .) }}{{ end }}
 {{ with .en }}{{ $verseWork = merge $verseWork (dict "abstract" .) }}{{ end }}
+{{ if gt (len $translations) 0 }}{{ $verseWork = merge $verseWork (dict "workTranslation" $translations) }}{{ end }}
 <script type="application/ld+json">
 {{ $verseWork | jsonify (dict "indent" "  ") | safeJS }}
 </script>
@@ -122,6 +130,7 @@
     "name" .title
     "description" .desc
     "url" $p.Permalink
+    "image" (dict "@type" "ImageObject" "url" .image "width" 1200 "height" 630)
     "position" $n
     "isAccessibleForFree" true
     "publisher" $publisher

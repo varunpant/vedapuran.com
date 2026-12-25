@@ -1,63 +1,91 @@
 {{/*
-  Per-page SEO & LLM metadata + compact Google Fonts WOFF2
-  (Inter, Newsreader, Tiro Devanagari Sanskrit, Noto Serif Devanagari).
+  Best-in-class per-shloka SEO, Social (Threads, X/Twitter, Facebook, WhatsApp, iMessage),
+  Scholarly Citation, Dublin Core, and LLM/AI Search metadata.
 */}}
 {{ $meta := "" }}
 {{ $seoTitle := .Title }}
+{{ $socialTitle := .Title }}
 {{ $seoDesc := site.Params.description }}
+{{ $socialDesc := site.Params.description }}
 {{ $seoKeywords := "Bhagavad Gita, Srimad Bhagavad Gita, Sanskrit shloka, Hindi translation, English translation, word by word meaning, Vedapuran" }}
 {{ $ogType := "website" }}
 {{ $ogImage := "og/default.jpg" }}
+{{ $ogAlt := "Srimad Bhagavad Gita — All 18 chapters and 701 verses on Vedapuran" }}
 {{ $shlokaPlain := "" }}
-{{ $enPlain := "" }}
+{{ $iastPlain := "" }}
+{{ $modernEn := "" }}
+{{ $modernHi := "" }}
+{{ $chapterLabel := "" }}
 
 {{ if and .Params.chapter .Params.sutra }}
-  {{ $meta = index hugo.Data.chapters (string .Params.chapter) }}
-  {{ $seoTitle = printf "Bhagavad Gita %v.%v (Chapter %v, Verse %v)" .Params.chapter .Params.sutra .Params.chapter .Params.sutra }}
+  {{ $ch := .Params.chapter }}
+  {{ $su := .Params.sutra }}
+  {{ $meta = index hugo.Data.chapters (string $ch) }}
+  {{ $chEn := "" }}{{ $chSa := "" }}
+  {{ with $meta }}{{ $chEn = .en }}{{ $chSa = .sa }}{{ end }}
+  {{ $chapterLabel = printf "Chapter %v — %s" $ch $chEn }}
+
+  {{ $seoTitle = printf "Bhagavad Gita %v.%v (Chapter %v, Verse %v)" $ch $su $ch $su }}
   {{ with $meta }}{{ $seoTitle = printf "%s — %s (%s)" $seoTitle .en .sa }}{{ end }}
+  {{ $socialTitle = printf "Bhagavad Gita %v.%v · %s" $ch $su $chEn }}
   {{ $ogType = "article" }}
-  {{ $ogImage = printf "og/%v-%v.jpg" .Params.chapter .Params.sutra }}
+  {{ $ogImage = printf "og/%v-%v.jpg" $ch $su }}
 
-  {{/* Extract clean English rendering for meta description & JSON-LD abstract */}}
-  {{ $parts := split .Plain "English Translation By Swami" }}
-  {{ if gt (len $parts) 1 }}
-    {{ $enPlain = index $parts 1
-        | replaceRE "^\\s*\\w+\\s*" ""
-        | replaceRE "^[\\d.]+\\s*" ""
-        | replaceRE "\\s+" " " }}
-    {{ range (slice "Transliteration" "अनुवाद" "भावार्थ" "Translation") }}
-      {{ $enPlain = index (split $enPlain .) 0 }}
+  {{/* Extract clean shloka (with dandas), IAST (with dandas), modern English, and Hindi from rendered HTML */}}
+  {{ $html := .Content }}
+  {{ $shM := findRESubmatch `(?s)<h3[^>]*>मूल श्लोक\s*:?</h3>\s*<pre class="verse-lines"><code>(.*?)</code></pre>` $html 1 }}
+  {{ if gt (len $shM) 0 }}
+    {{ $shlokaPlain = index (index $shM 0) 1 | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace }}
+  {{ end }}
+
+  {{ $trM := findRESubmatch `(?s)<h3[^>]*>Transliteration</h3>\s*<pre class="verse-lines"><code>(.*?)</code></pre>` $html 1 }}
+  {{ if gt (len $trM) 0 }}
+    {{ $iastPlain = index (index $trM 0) 1 | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace }}
+  {{ end }}
+
+  {{ $enM := findRESubmatch `(?s)<h3[^>]*>Translation</h3>\s*<p>(.*?)</p>` $html 1 }}
+  {{ if gt (len $enM) 0 }}
+    {{ $modernEn = index (index $enM 0) 1 | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace }}
+  {{ end }}
+  {{ if not $modernEn }}
+    {{ $parts := split .Plain "English Translation By Swami" }}
+    {{ if gt (len $parts) 1 }}
+      {{ $modernEn = index $parts 1 | replaceRE "^\\s*\\w+\\s*" "" | replaceRE "^[\\d.]+\\s*" "" | replaceRE "\\s+" " " | strings.TrimSpace }}
     {{ end }}
-    {{ $enPlain = trim $enPlain " " }}
   {{ end }}
 
-  {{/* Extract Sanskrit shloka lines for JSON-LD text */}}
-  {{ $shParts := split .Plain "मूल श्लोक" }}
-  {{ if gt (len $shParts) 1 }}
-    {{ $shRaw := index $shParts 1 | replaceRE "^\\s*:?\\s*" "" }}
-    {{ $shRaw = index (split $shRaw "Hindi Translation By") 0 }}
-    {{ $shlokaPlain = trim ($shRaw | replaceRE "\\s+" " ") " " }}
+  {{ $hiM := findRESubmatch `(?s)<h3[^>]*>अनुवाद</h3>\s*<p>(.*?)</p>` $html 1 }}
+  {{ if gt (len $hiM) 0 }}
+    {{ $modernHi = index (index $hiM 0) 1 | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace }}
   {{ end }}
 
-  {{ $seoDesc = printf "Bhagavad Gita %v.%v: %s" .Params.chapter .Params.sutra $enPlain | truncate 185 }}
-  {{ $seoDesc = printf "%s Original Sanskrit shloka with dandas, IAST, pure Hindi & English commentaries, and word-by-word meaning." $seoDesc }}
-  {{ $chEn := "" }}{{ $chSa := "" }}{{ with $meta }}{{ $chEn = .en }}{{ $chSa = .sa }}{{ end }}
-  {{ $seoKeywords = printf "Bhagavad Gita %v.%v, Gita Chapter %v Verse %v, %s, %s, Sanskrit shloka, Swami Sivananda, Swami Ramsukhdas, Swami Chinmayananda, IAST transliteration, word by word meaning, Hindi translation, English translation" .Params.chapter .Params.sutra .Params.chapter .Params.sutra $chEn $chSa }}
+  {{ $quoteEn := $modernEn | truncate 145 }}
+  {{ $seoDesc = printf "Bhagavad Gita %v.%v: \"%s\" Read Sanskrit shloka, IAST, pure Hindi & English commentaries, and word-by-word meaning." $ch $su $quoteEn }}
+  {{ $socialDesc = printf "\"%s\" — %s" ($modernEn | truncate 165) ($iastPlain | truncate 85) }}
+  {{ $ogAlt = printf "Bhagavad Gita %v.%v (%s): %s — %s" $ch $su $chEn ($shlokaPlain | truncate 90) ($modernEn | truncate 110) }}
+  {{ $seoKeywords = printf "Bhagavad Gita %v.%v, Gita %v.%v, Bhagavad Gita Chapter %v Verse %v, %s, %s, %s, Sanskrit shloka, IAST transliteration, Swami Sivananda, Swami Ramsukhdas, Swami Chinmayananda, word by word meaning, Hindi translation, English translation, Vedapuran" $ch $su $ch $su $ch $su $chEn $chSa ($iastPlain | truncate 55) }}
 {{ else if .IsSection }}
   {{ $n := "" }}
   {{ with .Pages }}{{ $n = (index . 0).Params.chapter }}{{ end }}
   {{ $meta = index hugo.Data.chapters (string $n) }}
   {{ $seoTitle = printf "Bhagavad Gita Chapter %v" $n }}
   {{ with $meta }}{{ $seoTitle = printf "%s — %s (%s)" $seoTitle .en .sa }}{{ end }}
+  {{ $socialTitle = $seoTitle }}
   {{ $seoDesc = printf "Read all %d verses of Bhagavad Gita Chapter %v" (len .Pages) $n }}
   {{ with $meta }}{{ $seoDesc = printf "%s, %s (%s)" $seoDesc .en .sa }}{{ end }}
-  {{ $seoDesc = printf "%s — original Sanskrit shlokas, pure Hindi & English translations, commentary, and word-by-word meanings." $seoDesc }}
+  {{ $seoDesc = printf "%s — original Sanskrit shlokas with dandas, IAST, pure Hindi & English translations, commentary, and word-by-word meanings." $seoDesc }}
+  {{ $socialDesc = $seoDesc }}
+  {{ $ogAlt = printf "Bhagavad Gita Chapter %v — %s" $n (cond (ne $meta nil) $meta.en "") }}
   {{ with $meta }}{{ $seoKeywords = printf "Bhagavad Gita Chapter %v, %s, %s, all %d verses, Sanskrit, Hindi, English, Vedapuran" $n .en .sa (len $.Pages) }}{{ end }}
 {{ else if .IsHome }}
   {{ $seoTitle = "Bhagavad Gita Online — All 18 Chapters & 701 Verses in Sanskrit, Hindi & English" }}
+  {{ $socialTitle = "Srimad Bhagavad Gita — Every Verse, Explained" }}
   {{ $seoDesc = "Read the complete Srimad Bhagavad Gita online — all 701 verses across 18 chapters in original Sanskrit with traditional dandas, pure Hindi or pure English switch, traditional commentary, and word-by-word meanings. Free, no ads, zero tracking." }}
+  {{ $socialDesc = "All 18 chapters and 701 verses of the Bhagavad Gita in original Sanskrit, pure Hindi, and pure English — with Swami Sivananda, Swami Ramsukhdas, Swami Chinmayananda, and word-by-word meanings." }}
   {{ $seoKeywords = "Bhagavad Gita online, Srimad Bhagavad Gita, 701 verses, 18 chapters, Sanskrit shloka, Hindi translation, English translation, Swami Sivananda, Swami Ramsukhdas, Swami Chinmayananda, word by word shabdartha, Vedapuran" }}
 {{ end }}
+
+{{ $ogImageUrl := printf "%s?v=2" ($ogImage | absURL) }}
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -68,12 +96,20 @@
 <link rel="canonical" href="{{ .Permalink }}">
 <meta name="theme-color" content="#5B1616">
 <meta name="color-scheme" content="dark light">
+<meta name="apple-itunes-app" content="app-id=6808530056">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 
-{{/* LLM & Scholarly Citation Discovery */}}
+{{/* LLM, Dublin Core & Scholarly Citation Metadata */}}
 <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://vedapuran.com/llms.txt">
 <link rel="sitemap" type="application/xml" title="Sitemap" href="https://vedapuran.com/bhagwadgita/sitemap.xml">
+<meta name="DC.title" content="{{ $seoTitle }}">
+<meta name="DC.creator" content="Vyasa">
+<meta name="DC.publisher" content="Vedapuran">
+<meta name="DC.subject" content="Bhagavad Gita, Hindu Scripture, Sanskrit Philosophy">
+<meta name="DC.description" content="{{ $seoDesc }}">
+<meta name="DC.language" content="sa, hi, en">
+<meta name="DC.identifier" content="{{ .Permalink }}">
 <meta name="citation_title" content="{{ $seoTitle }}">
 <meta name="citation_book_title" content="Srimad Bhagavad Gita">
 <meta name="citation_author" content="Vyasa">
@@ -102,11 +138,7 @@
   })();
 </script>
 
-{{/* Best-in-class compact WOFF2 typography from Google Fonts (replaces 1.5 MB raw TTF files):
-     - Tiro Devanagari Sanskrit: classical Sanskrit shlokas & display
-     - Noto Serif Devanagari: refined Hindi commentary & prose
-     - Newsreader: optical-size literary English reading serif
-     - Inter: crisp UI chrome */}}
+{{/* Best-in-class compact WOFF2 typography from Google Fonts */}}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Tiro+Devanagari+Sanskrit:ital@0;1&display=swap">
@@ -123,30 +155,43 @@
 <link href="{{ .Permalink }}" rel="alternate" type="application/rss+xml" title="{{ site.Title }}" />
 {{- end }}
 
-<meta property="og:site_name" content="Vedapuran — Bhagavad Gita">
+{{/* OpenGraph — Threads, Facebook, WhatsApp, LinkedIn, iMessage */}}
+<meta property="og:site_name" content="Vedapuran">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="hi_IN">
+<meta property="og:locale:alternate" content="sa_IN">
 <meta property="og:url" content="{{ .Permalink }}">
 <meta property="og:type" content="{{ $ogType }}">
-<meta property="og:title" content="{{ $seoTitle }}">
-<meta property="og:description" content="{{ $seoDesc }}">
-<meta property="og:image" content="{{ $ogImage | absURL }}">
+<meta property="og:title" content="{{ $socialTitle }}">
+<meta property="og:description" content="{{ $socialDesc }}">
+<meta property="og:image" content="{{ $ogImageUrl }}">
+<meta property="og:image:secure_url" content="{{ $ogImageUrl }}">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{{ $seoTitle }} — vedapuran.com">
+<meta property="og:image:alt" content="{{ $ogAlt }}">
 {{ if and .Params.chapter .Params.sutra }}
-<meta property="article:section" content="Chapter {{ .Params.chapter }}{{ with $meta }} — {{ .en }}{{ end }}">
+<meta property="article:section" content="{{ $chapterLabel }}">
+<meta property="article:author" content="https://vedapuran.com/">
 <meta property="article:tag" content="Bhagavad Gita">
+<meta property="article:tag" content="Bhagavad Gita {{ .Params.chapter }}.{{ .Params.sutra }}">
 <meta property="article:tag" content="Chapter {{ .Params.chapter }}">
+{{ with $meta }}<meta property="article:tag" content="{{ .en }}">{{ end }}
 <meta property="article:tag" content="Sanskrit Scripture">
 {{ end }}
 
+{{/* X (Twitter), Threads, Slack & Discord Large Image Card */}}
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{{ $seoTitle }}">
+<meta name="twitter:title" content="{{ $socialTitle }}">
 <meta name="twitter:url" content="{{ .Permalink }}">
-<meta name="twitter:description" content="{{ $seoDesc }}">
-<meta name="twitter:image" content="{{ $ogImage | absURL }}">
-<meta name="twitter:image:alt" content="{{ $seoTitle }} — vedapuran.com">
+<meta name="twitter:description" content="{{ $socialDesc }}">
+<meta name="twitter:image" content="{{ $ogImageUrl }}">
+<meta name="twitter:image:alt" content="{{ $ogAlt }}">
+{{ if and .Params.chapter .Params.sutra }}
+<meta name="twitter:label1" content="Chapter">
+<meta name="twitter:data1" content="{{ $chapterLabel }}">
+<meta name="twitter:label2" content="Languages">
+<meta name="twitter:data2" content="Sanskrit · Hindi · English">
+{{ end }}
 
-{{ partial "schema.html" (dict "page" . "meta" $meta "title" $seoTitle "desc" $seoDesc "keywords" $seoKeywords "shloka" $shlokaPlain "en" $enPlain) }}
+{{ partial "schema.html" (dict "page" . "meta" $meta "title" $seoTitle "desc" $seoDesc "keywords" $seoKeywords "shloka" $shlokaPlain "iast" $iastPlain "en" $modernEn "hi" $modernHi "image" $ogImageUrl) }}
