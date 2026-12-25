@@ -1,12 +1,25 @@
-{{- /* A block whose line breaks are part of the text.
-
-     The shloka and its transliteration are composed in lines, and where a line
-     ends is not wrapping — it is how the verse is written. Everything else in
-     a fenced block on these pages is prose that merely arrived pre-wrapped
-     from the scrape, and must be free to re-wrap to the reader's screen.
-
-     That distinction used to be made by position (`pre:first-of-type`), which
-     was true only while the shloka was the sole block of its kind. The moment
-     the transliteration was added below it, its line break collapsed and the
-     IAST ran together as one paragraph. Marked rather than counted now.  */ -}}
-<pre class="verse-lines"><code>{{ trim .Inner "\n" }}</code></pre>
+{{- /* Render verse lines with exact traditional dandas, matching the Gita SwiftUI app:
+     - Speaker attribution lines ("… उवाच" / "…ुवाच" / "… uvāca") take no danda.
+     - Each intermediate verse line closes with a single danda (।).
+     - The final verse line closes with a double danda (॥). */ -}}
+{{- $raw := split (trim .Inner "\r\n") "\n" -}}
+{{- $lines := slice -}}
+{{- range $raw -}}
+  {{- $t := strings.TrimSpace . -}}
+  {{- if $t -}}{{- $lines = $lines | append $t -}}{{- end -}}
+{{- end -}}
+{{- $last := sub (len $lines) 1 -}}
+<pre class="verse-lines"><code>{{- range $i, $line := $lines -}}
+  {{- if gt $i 0 }}{{"\n"}}{{ end -}}
+  {{- $low := lower $line -}}
+  {{- $isSpeaker := or (hasSuffix $low "uvāca") (hasSuffix $low "ūcuḥ") (hasSuffix $line "उवाच") (hasSuffix $line "ुवाच") (hasSuffix $line "ऊचुः") -}}
+  {{- if $isSpeaker -}}
+    {{- $line -}}
+  {{- else if or (hasSuffix $line "।") (hasSuffix $line "॥") -}}
+    {{- $line -}}
+  {{- else if eq $i $last -}}
+    {{- $line -}}॥
+  {{- else -}}
+    {{- $line -}}।
+  {{- end -}}
+{{- end -}}</code></pre>

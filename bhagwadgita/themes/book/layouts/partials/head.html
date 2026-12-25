@@ -51,7 +51,7 @@
 {{ with .PrevInSection }}<link rel="prev" href="{{ .Permalink }}">{{ end }}
 {{ with .NextInSection }}<link rel="next" href="{{ .Permalink }}">{{ end }}
 
-{{/* Apply saved theme & reading scale before first paint to prevent flash. */}}
+{{/* Apply saved theme, language & reading scale before first paint to prevent flash. */}}
 <script>
   (function () {
     try {
@@ -59,7 +59,11 @@
       if (t) document.documentElement.setAttribute("data-theme", t);
       var s = localStorage.getItem("gita:size");
       if (s) document.documentElement.style.setProperty("--read-scale", s);
-    } catch (e) {}
+      var l = localStorage.getItem("gita:lang") || "en";
+      document.documentElement.setAttribute("data-lang", l === "hi" ? "hi" : "en");
+    } catch (e) {
+      document.documentElement.setAttribute("data-lang", "en");
+    }
   })();
 </script>
 

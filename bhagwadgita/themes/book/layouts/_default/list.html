@@ -2,13 +2,20 @@
 {{ $n := "" }}
 {{ with .Pages }}{{ $n = (index . 0).Params.chapter }}{{ end }}
 {{ $meta := index hugo.Data.chapters (string $n) }}
+{{ $nDeva := string $n }}
+{{ range $pair := slice (slice "0" "०") (slice "1" "१") (slice "2" "२") (slice "3" "३") (slice "4" "४") (slice "5" "५") (slice "6" "६") (slice "7" "७") (slice "8" "८") (slice "9" "९") }}
+  {{ $nDeva = replace $nDeva (index $pair 0) (index $pair 1) }}
+{{ end }}
 
 <div class="chapter-page">
-  <h1 class="title">Chapter {{ $n | default .Title }}</h1>
+  <h1 class="title">
+    <span class="lang-en">Chapter {{ $n | default .Title }}</span>
+    <span class="lang-hi" lang="hi">अध्याय {{ $nDeva | default .Title }}</span>
+  </h1>
   {{ with $meta }}
   <p class="chapter-page__names">
-    <span class="chapter-page__sa">{{ .sa }}</span>
-    <span class="chapter-page__en">{{ .en }}</span>
+    <span class="chapter-page__sa lang-hi" lang="sa">{{ .sa }}</span>
+    <span class="chapter-page__en lang-en">{{ .en }}</span>
   </p>
   {{ end }}
 

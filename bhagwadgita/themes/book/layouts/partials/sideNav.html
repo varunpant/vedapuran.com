@@ -13,7 +13,10 @@
 */}}
 <nav id="sidenav" class="sidenav" aria-label="All chapters and verses">
 	<div class="sidenav__head">
-		<span class="sidenav__brand">भगवद्गीता</span>
+		<span class="sidenav__brand">
+			<span class="lang-hi" lang="sa">भगवद्गीता</span>
+			<span class="lang-en">Bhagavad Gita</span>
+		</span>
 		<div class="sidenav__actions">
 			<button type="button" class="sidenav__bm" data-bookmarks-toggle aria-controls="bookmarks" aria-expanded="false" aria-label="Saved bookmarks" title="Saved bookmarks">
 				<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12a1 1 0 0 1 1 1v15l-7-4.5L5 20V5a1 1 0 0 1 1-1z"/></svg>
@@ -31,8 +34,8 @@
 				<summary class="chapter__summary">
 					<span class="chapter__num">{{ $n }}</span>
 					<span class="chapter__names">
-						<span class="chapter__sa">{{ with $meta }}{{ .sa }}{{ end }}</span>
-						<span class="chapter__en">{{ with $meta }}{{ .en }}{{ end }}</span>
+						<span class="chapter__sa lang-hi" lang="sa">{{ with $meta }}{{ .sa }}{{ end }}</span>
+						<span class="chapter__en lang-en">{{ with $meta }}{{ .en }}{{ end }}</span>
 					</span>
 					<span class="chapter__count">{{ len . }}</span>
 				</summary>

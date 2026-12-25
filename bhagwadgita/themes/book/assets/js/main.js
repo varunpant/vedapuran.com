@@ -10,9 +10,17 @@
   var SIZE_KEY = "gita:size";
   var PART_KEY = "gita:parts";
   var BOOKMARK_KEY = "gita:bookmarks";
+  var LANG_KEY = "gita:lang";
   var root = document.documentElement;
   var BASE = (document.currentScript && document.currentScript.dataset.base) || "/";
   var CHAPTER_LENGTHS = [47, 72, 43, 42, 29, 47, 30, 28, 34, 42, 55, 20, 34, 27, 20, 24, 28, 78];
+  var currentLang = stored(LANG_KEY, "en") === "hi" ? "hi" : "en";
+
+  function toDeva(val) {
+    return String(val).replace(/[0-9]/g, function (d) {
+      return "\u0966\u0967\u0968\u0969\u096a\u096b\u096c\u096d\u096e\u096f"[parseInt(d, 10)];
+    });
+  }
 
   function stored(key, fallback) {
     try { return localStorage.getItem(key) || fallback; } catch (e) { return fallback; }
@@ -158,16 +166,20 @@
   }
 
   var resume = document.querySelector("[data-resume]");
-  if (resume && !here) {
+  function updateResumeLink() {
+    if (!resume || here) return;
     var saved = stored(STORAGE_KEY, "");
     if (saved && /^\d+,\d+$/.test(saved)) {
       var parts = saved.split(",");
       var a = resume.matches("[data-resume-link]") ? resume : resume.querySelector("[data-resume-link]");
       a.href = BASE + "chapter-" + parts[0] + "/sutra-" + parts[1] + "/";
-      a.textContent = "Continue reading \u2014 " + parts[0] + "." + parts[1];
+      a.textContent = currentLang === "hi"
+        ? "\u092a\u0922\u093c\u0928\u093e \u091c\u093e\u0930\u0940 \u0930\u0916\u0947\u0902 \u2014 " + toDeva(parts[0]) + "." + toDeva(parts[1])
+        : "Continue reading \u2014 " + parts[0] + "." + parts[1];
       resume.hidden = false;
     }
   }
+  updateResumeLink();
 
   /* ---------- theme & typography controls --------------------------- */
 
@@ -246,20 +258,25 @@
     });
   }
 
-  /* ---------- verse sections, language tagging & presets ------------ */
+  /* ---------- verse sections & strict language separation ----------- */
 
   var PARTS = {
-    "Transliteration": { id: "translit", lang: "en" },
-    "अनुवाद": { id: "hi-rendering", lang: "hi" },
-    "Translation": { id: "en-rendering", lang: "en" },
-    "Hindi Translation By Swami Ramsukhdas": { id: "hi-translation", lang: "hi" },
-    "Hindi Commentary By Swami Chinmayananda": { id: "hi-commentary", lang: "hi" },
-    "भावार्थ": { id: "hi-meaning", lang: "hi" },
-    "शब्दार्थ": { id: "hi-words", lang: "hi" },
-    "English Translation By Swami  Sivananda": { id: "en-translation", lang: "en" },
-    "English Translation By Swami Sivananda": { id: "en-translation", lang: "en" },
-    "Meaning": { id: "en-meaning", lang: "en" },
-    "Word by word": { id: "en-words", lang: "en" }
+    "Transliteration": { id: "translit", lang: "en", label: "Transliteration" },
+    "अनुवाद": { id: "hi-rendering", lang: "hi", label: "सरल अनुवाद" },
+    "Translation": { id: "en-rendering", lang: "en", label: "Modern Translation" },
+    "Hindi Translation By Swami Ramsukhdas": { id: "hi-translation", lang: "hi", label: "स्वामी रामसुखदास — अनुवाद" },
+    "Hindi Commentary By Swami Chinmayananda": { id: "hi-commentary", lang: "hi", label: "स्वामी चिन्मयानन्द — भाष्य" },
+    "भावार्थ": { id: "hi-meaning", lang: "hi", label: "भावार्थ" },
+    "शब्दार्थ": { id: "hi-words", lang: "hi", label: "शब्दार्थ" },
+    "English Translation By Swami  Sivananda": { id: "en-translation", lang: "en", label: "Swami Sivananda" },
+    "English Translation By Swami Sivananda": { id: "en-translation", lang: "en", label: "Swami Sivananda" },
+    "Meaning": { id: "en-meaning", lang: "en", label: "Meaning" },
+    "Word by word": { id: "en-words", lang: "en", label: "Word by word" }
+  };
+
+  var LANG_PARTS = {
+    en: ["translit", "en-translation", "en-rendering", "en-meaning", "en-words"],
+    hi: ["hi-translation", "hi-commentary", "hi-rendering", "hi-meaning", "hi-words"]
   };
 
   var PART_DEFAULTS = {
@@ -275,29 +292,6 @@
     "en-words": false
   };
 
-  var PRESETS = {
-    all: {
-      translit: true, "hi-rendering": true, "hi-translation": true, "hi-commentary": true,
-      "hi-meaning": true, "hi-words": false, "en-rendering": true, "en-translation": true,
-      "en-meaning": true, "en-words": false
-    },
-    en: {
-      translit: true, "hi-rendering": false, "hi-translation": false, "hi-commentary": false,
-      "hi-meaning": false, "hi-words": false, "en-rendering": true, "en-translation": true,
-      "en-meaning": true, "en-words": true
-    },
-    hi: {
-      translit: false, "hi-rendering": true, "hi-translation": true, "hi-commentary": true,
-      "hi-meaning": true, "hi-words": true, "en-rendering": false, "en-translation": false,
-      "en-meaning": false, "en-words": false
-    },
-    shloka: {
-      translit: true, "hi-rendering": false, "hi-translation": false, "hi-commentary": false,
-      "hi-meaning": false, "hi-words": false, "en-rendering": false, "en-translation": false,
-      "en-meaning": false, "en-words": false
-    }
-  };
-
   function readParts() {
     var chosen = {};
     for (var key in PART_DEFAULTS) chosen[key] = PART_DEFAULTS[key];
@@ -310,32 +304,25 @@
     return chosen;
   }
 
-  function detectPresetLabel(chosen) {
-    var hasHi = chosen["hi-rendering"] || chosen["hi-translation"] || chosen["hi-commentary"] || chosen["hi-meaning"] || chosen["hi-words"];
-    var hasEn = chosen["en-rendering"] || chosen["en-translation"] || chosen["en-meaning"] || chosen["en-words"];
-    if (hasHi && hasEn) return "Sections";
-    if (hasEn) return "English";
-    if (hasHi) return "हिन्दी";
-    return "Shloka";
-  }
-
   function collectSections(pageEl) {
     var sections = {};
     var headings = pageEl.querySelectorAll(".verse-body > h3");
     for (var i = 0; i < headings.length; i++) {
       var heading = headings[i];
-      var meta = PARTS[heading.textContent.trim()];
+      var key = heading.textContent.trim().replace(/\s+/g, " ");
+      var meta = PARTS[heading.textContent.trim()] || PARTS[key];
       if (!meta) continue;
+      if (meta.label) heading.textContent = meta.label;
       heading.setAttribute("data-section-lang", meta.lang);
       heading.setAttribute("data-section-id", meta.id);
-      if (!sections[meta.id]) sections[meta.id] = [];
-      sections[meta.id].push(heading);
+      if (!sections[meta.id]) sections[meta.id] = { lang: meta.lang, nodes: [] };
+      sections[meta.id].nodes.push(heading);
 
       var node = heading.nextElementSibling;
       while (node && node.tagName !== "H3") {
         node.setAttribute("data-section-lang", meta.lang);
         node.setAttribute("data-section-id", meta.id);
-        sections[meta.id].push(node);
+        sections[meta.id].nodes.push(node);
         node = node.nextElementSibling;
       }
     }
@@ -343,53 +330,74 @@
   }
 
   var pageEl = document.querySelector(".verse-page");
+  var shlokaHeading = document.querySelector(".shloka-sanctuary h3");
   var chosen = readParts();
   var sections = pageEl ? collectSections(pageEl) : {};
 
   function syncDockAndBoxes() {
     var boxes = document.querySelectorAll("[data-part]");
-    var enabled = 0;
-    var total = 0;
-    for (var k in PART_DEFAULTS) {
-      total++;
-      if (chosen[k]) enabled++;
-    }
     for (var b = 0; b < boxes.length; b++) {
       boxes[b].checked = !!chosen[boxes[b].getAttribute("data-part")];
     }
-    var lbl = document.querySelector("[data-dock-preset-label]");
-    if (lbl) lbl.textContent = detectPresetLabel(chosen);
+    var activeKeys = LANG_PARTS[currentLang] || LANG_PARTS.en;
+    var enabled = 0;
+    for (var i = 0; i < activeKeys.length; i++) {
+      if (chosen[activeKeys[i]]) enabled++;
+    }
     var cnt = document.querySelector("[data-dock-count]");
-    if (cnt) cnt.textContent = enabled + "/" + total;
+    if (cnt) {
+      cnt.textContent = currentLang === "hi"
+        ? toDeva(enabled) + "/" + toDeva(activeKeys.length)
+        : enabled + "/" + activeKeys.length;
+    }
   }
 
   function applyParts() {
     for (var part in sections) {
-      for (var i = 0; i < sections[part].length; i++) {
-        sections[part][i].hidden = !chosen[part];
+      var group = sections[part];
+      var show = group.lang === currentLang && !!chosen[part];
+      for (var i = 0; i < group.nodes.length; i++) {
+        group.nodes[i].hidden = !show;
       }
     }
     syncDockAndBoxes();
   }
 
-  applyParts();
+  function applyLang(lang) {
+    currentLang = lang === "hi" ? "hi" : "en";
+    root.setAttribute("data-lang", currentLang);
+    remember(LANG_KEY, currentLang);
+
+    var langBtns = document.querySelectorAll("[data-set-lang]");
+    for (var i = 0; i < langBtns.length; i++) {
+      var isActive = langBtns[i].getAttribute("data-set-lang") === currentLang;
+      langBtns[i].setAttribute("aria-pressed", isActive ? "true" : "false");
+    }
+
+    if (shlokaHeading) {
+      shlokaHeading.textContent = currentLang === "hi" ? "मूल श्लोक" : "Sanskrit Shloka";
+      shlokaHeading.setAttribute("lang", currentLang === "hi" ? "sa" : "en");
+    }
+
+    applyParts();
+    updateResumeLink();
+    var bmPanel = document.getElementById("bookmarks");
+    if (bmPanel && !bmPanel.hidden) renderBookmarks();
+  }
+
+  var langSwitchBtns = document.querySelectorAll("[data-set-lang]");
+  for (var lb = 0; lb < langSwitchBtns.length; lb++) {
+    langSwitchBtns[lb].addEventListener("click", function () {
+      applyLang(this.getAttribute("data-set-lang"));
+    });
+  }
+
+  applyLang(currentLang);
 
   var boxes = document.querySelectorAll("[data-part]");
   for (var b = 0; b < boxes.length; b++) {
     boxes[b].addEventListener("change", function () {
       chosen[this.getAttribute("data-part")] = this.checked;
-      applyParts();
-      remember(PART_KEY, JSON.stringify(chosen));
-    });
-  }
-
-  var presetBtns = document.querySelectorAll("[data-preset]");
-  for (var pr = 0; pr < presetBtns.length; pr++) {
-    presetBtns[pr].addEventListener("click", function () {
-      var pName = this.getAttribute("data-preset");
-      var map = PRESETS[pName];
-      if (!map) return;
-      for (var k in map) chosen[k] = map[k];
       applyParts();
       remember(PART_KEY, JSON.stringify(chosen));
     });
@@ -465,7 +473,9 @@
         a.href = BASE + "chapter-" + item.ch + "/sutra-" + item.su + "/";
         var ref = document.createElement("span");
         ref.className = "bookmarks__ref";
-        ref.textContent = item.ch + "." + item.su + (item.chName ? " \u00b7 " + item.chName : "");
+        var chLabel = currentLang === "hi" ? (item.chSa || item.chName || "") : (item.chEn || "");
+        var refNum = currentLang === "hi" ? (toDeva(item.ch) + "." + toDeva(item.su)) : (item.ch + "." + item.su);
+        ref.textContent = refNum + (chLabel ? " \u00b7 " + chLabel : "");
         a.appendChild(ref);
         if (item.sa) {
           var snip = document.createElement("span");
@@ -498,18 +508,23 @@
       e.stopPropagation();
       var ch = parseInt(this.getAttribute("data-bm-ch"), 10);
       var su = parseInt(this.getAttribute("data-bm-su"), 10);
-      var chName = this.getAttribute("data-bm-chname") || "";
+      var chSa = this.getAttribute("data-bm-ch-sa") || "";
+      var chEn = this.getAttribute("data-bm-ch-en") || "";
       var list = readBookmarks();
       if (isBookmarked(list, ch, su)) {
         list = list.filter(function (x) { return !(x.ch === ch && x.su === su); });
         writeBookmarks(list);
-        showToast("Removed bookmark " + ch + "." + su);
+        showToast(currentLang === "hi"
+          ? "बुकमार्क " + toDeva(ch) + "." + toDeva(su) + " हटाया गया"
+          : "Removed bookmark " + ch + "." + su);
       } else {
         var code = document.querySelector(".shloka-sanctuary pre.verse-lines code");
         var firstLine = code ? code.textContent.trim().split("\n")[0].trim() : "";
-        list.push({ ch: ch, su: su, chName: chName, sa: firstLine });
+        list.push({ ch: ch, su: su, chSa: chSa, chEn: chEn, sa: firstLine });
         writeBookmarks(list);
-        showToast("Bookmarked verse " + ch + "." + su);
+        showToast(currentLang === "hi"
+          ? "श्लोक " + toDeva(ch) + "." + toDeva(su) + " सहेजा गया"
+          : "Bookmarked verse " + ch + "." + su);
       }
       syncBookmarkButtons();
       renderBookmarks();

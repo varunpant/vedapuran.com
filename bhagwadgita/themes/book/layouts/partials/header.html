@@ -1,15 +1,35 @@
 <header class="header">
-  <button type="button" class="header__burger" data-nav-toggle
-          aria-controls="sidenav" aria-expanded="false" aria-label="Chapters and verses">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-  </button>
+  <div class="header__left">
+    <button type="button" class="header__burger" data-nav-toggle
+            aria-controls="sidenav" aria-expanded="false" aria-label="Chapters and verses">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <div class="lang-switch" role="group" aria-label="Reading language">
+      <button type="button" class="lang-switch__btn" data-set-lang="hi" aria-pressed="false" lang="hi">हिन्दी</button>
+      <button type="button" class="lang-switch__btn" data-set-lang="en" aria-pressed="true">EN</button>
+    </div>
+  </div>
+
   {{ if .IsHome }}
-    <h1 class="site-title"><a href="{{ "" | relURL }}">{{ site.Title }}</a></h1>
+    <h1 class="site-title">
+      <a href="{{ "" | relURL }}">
+        <span class="lang-hi" lang="sa">श्रीमद् भगवद्गीता</span>
+        <span class="lang-en">Bhagavad Gita</span>
+      </a>
+    </h1>
   {{ else }}
-    <p class="site-title"><a href="{{ "" | relURL }}">{{ site.Title }}</a></p>
+    <p class="site-title">
+      <a href="{{ "" | relURL }}">
+        <span class="lang-hi" lang="sa">श्रीमद् भगवद्गीता</span>
+        <span class="lang-en">Bhagavad Gita</span>
+      </a>
+    </p>
   {{ end }}
-  <button type="button" class="header__jump" data-jump-toggle
-          aria-controls="jump" aria-expanded="false" aria-label="Go to a verse">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
-  </button>
+
+  <div class="header__right">
+    <button type="button" class="header__jump" data-jump-toggle
+            aria-controls="jump" aria-expanded="false" aria-label="Go to a verse">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+    </button>
+  </div>
 </header>

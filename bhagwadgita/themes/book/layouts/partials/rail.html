@@ -42,80 +42,97 @@
 <div class="panel appearance" id="appearance" hidden>
   <button type="button" class="panel__close" data-close-panel="appearance"
           aria-label="Close">&times;</button>
-  <p class="panel__title">Appearance</p>
+  <p class="panel__title">
+    <span class="lang-en">Appearance</span>
+    <span class="lang-hi" lang="hi">रूप एवं अक्षर</span>
+  </p>
 
   <div class="theme-grid" role="radiogroup" aria-label="Color theme">
     <button type="button" class="theme-swatch theme-swatch--vedapuran" data-set-theme="vedapuran" aria-pressed="true">
-      <span class="theme-swatch__dot"></span><span>Vedapuran</span>
+      <span class="theme-swatch__dot"></span><span class="lang-en">Vedapuran</span><span class="lang-hi" lang="hi">वेदपुराण</span>
     </button>
     <button type="button" class="theme-swatch theme-swatch--sepia" data-set-theme="sepia" aria-pressed="false">
-      <span class="theme-swatch__dot"></span><span>Palm Leaf</span>
+      <span class="theme-swatch__dot"></span><span class="lang-en">Palm Leaf</span><span class="lang-hi" lang="hi">ताड़पत्र</span>
     </button>
     <button type="button" class="theme-swatch theme-swatch--light" data-set-theme="light" aria-pressed="false">
-      <span class="theme-swatch__dot"></span><span>Parchment</span>
+      <span class="theme-swatch__dot"></span><span class="lang-en">Parchment</span><span class="lang-hi" lang="hi">श्वेत</span>
     </button>
     <button type="button" class="theme-swatch theme-swatch--dark" data-set-theme="dark" aria-pressed="false">
-      <span class="theme-swatch__dot"></span><span>Night</span>
+      <span class="theme-swatch__dot"></span><span class="lang-en">Night</span><span class="lang-hi" lang="hi">रात्रि</span>
     </button>
   </div>
 
-  <p class="panel__group">Text size</p>
+  <p class="panel__group">
+    <span class="lang-en">Text size</span>
+    <span class="lang-hi" lang="hi">अक्षर आकार</span>
+  </p>
   <div class="size-stepper" role="group" aria-label="Text size">
     <button type="button" class="size-btn" data-set-size="0.92">A<small>&minus;</small></button>
-    <button type="button" class="size-btn" data-set-size="1">Default</button>
-    <button type="button" class="size-btn" data-set-size="1.15">Large</button>
+    <button type="button" class="size-btn" data-set-size="1"><span class="lang-en">Default</span><span class="lang-hi" lang="hi">सामान्य</span></button>
+    <button type="button" class="size-btn" data-set-size="1.15"><span class="lang-en">Large</span><span class="lang-hi" lang="hi">बड़ा</span></button>
     <button type="button" class="size-btn" data-set-size="1.3">XL</button>
   </div>
 
-  <p class="settings__note">Saved locally in this browser.</p>
+  <p class="settings__note">
+    <span class="lang-en">Saved locally in this browser.</span>
+    <span class="lang-hi" lang="hi">यह इसी ब्राउज़र में सहेजा जाता है।</span>
+  </p>
 </div>
 
-{{/* Commentators & Verse Sections toggle popover */}}
+{{/* Commentators & Verse Sections toggle popover — strictly scoped to active language (no Hinglish) */}}
 <div class="panel settings" id="settings" hidden>
   <button type="button" class="panel__close" data-close-panel="settings"
           aria-label="Close">&times;</button>
-  <p class="panel__title">Commentators &amp; sections</p>
+  <p class="panel__title">
+    <span class="lang-en">Commentators &amp; sections</span>
+    <span class="lang-hi" lang="hi">व्याख्याकार एवं विभाग</span>
+  </p>
 
-  <div class="preset-row" role="group" aria-label="Quick reading presets">
-    <button type="button" class="preset-btn" data-preset="all">All</button>
-    <button type="button" class="preset-btn" data-preset="en">English</button>
-    <button type="button" class="preset-btn" data-preset="hi">हिन्दी</button>
-    <button type="button" class="preset-btn" data-preset="shloka">Shloka</button>
+  <div class="lang-en">
+    <p class="settings__group">English explanations</p>
+    <ul class="settings__list">
+      <li><label><span class="toggle-text"><span>Transliteration</span><span class="settings__by">IAST Roman script</span></span><input type="checkbox" class="toggle-switch" data-part="translit" checked></label></li>
+      <li><label><span class="toggle-text"><span>Swami Sivananda</span><span class="settings__by">Classic English translation</span></span><input type="checkbox" class="toggle-switch" data-part="en-translation" checked></label></li>
+      <li><label><span class="toggle-text"><span>Modern Translation</span><span class="settings__by">Concise English rendering</span></span><input type="checkbox" class="toggle-switch" data-part="en-rendering" checked></label></li>
+      <li><label><span class="toggle-text"><span>Meaning</span><span class="settings__by">Verse explanation &amp; context</span></span><input type="checkbox" class="toggle-switch" data-part="en-meaning" checked></label></li>
+      <li><label><span class="toggle-text"><span>Word by word</span><span class="settings__by">Sanskrit terms explained</span></span><input type="checkbox" class="toggle-switch" data-part="en-words"></label></li>
+    </ul>
   </div>
 
-  <p class="settings__group">Sanskrit</p>
-  <ul class="settings__list">
-    <li><label><span class="toggle-text"><span>Transliteration</span><span class="settings__by">IAST Roman script</span></span><input type="checkbox" class="toggle-switch" data-part="translit" checked></label></li>
-  </ul>
+  <div class="lang-hi" lang="hi">
+    <p class="settings__group">हिन्दी व्याख्या एवं अनुवाद</p>
+    <ul class="settings__list">
+      <li><label><span class="toggle-text"><span>स्वामी रामसुखदास</span><span class="settings__by">हिन्दी अनुवाद</span></span><input type="checkbox" class="toggle-switch" data-part="hi-translation" checked></label></li>
+      <li><label><span class="toggle-text"><span>स्वामी चिन्मयानन्द</span><span class="settings__by">हिन्दी भाष्य</span></span><input type="checkbox" class="toggle-switch" data-part="hi-commentary" checked></label></li>
+      <li><label><span class="toggle-text"><span>सरल अनुवाद</span><span class="settings__by">स्पष्ट हिन्दी अनुवाद</span></span><input type="checkbox" class="toggle-switch" data-part="hi-rendering" checked></label></li>
+      <li><label><span class="toggle-text"><span>भावार्थ</span><span class="settings__by">श्लोक का सार</span></span><input type="checkbox" class="toggle-switch" data-part="hi-meaning" checked></label></li>
+      <li><label><span class="toggle-text"><span>शब्दार्थ</span><span class="settings__by">प्रत्येक शब्द का अर्थ</span></span><input type="checkbox" class="toggle-switch" data-part="hi-words"></label></li>
+    </ul>
+  </div>
 
-  <p class="settings__group">English explanations</p>
-  <ul class="settings__list">
-    <li><label><span class="toggle-text"><span>Swami Sivananda</span><span class="settings__by">Classic English translation</span></span><input type="checkbox" class="toggle-switch" data-part="en-translation" checked></label></li>
-    <li><label><span class="toggle-text"><span>Modern Translation</span><span class="settings__by">Concise English rendering</span></span><input type="checkbox" class="toggle-switch" data-part="en-rendering" checked></label></li>
-    <li><label><span class="toggle-text"><span>Meaning</span><span class="settings__by">Verse explanation &amp; context</span></span><input type="checkbox" class="toggle-switch" data-part="en-meaning" checked></label></li>
-    <li><label><span class="toggle-text"><span>Word by word</span><span class="settings__by">Sanskrit terms explained</span></span><input type="checkbox" class="toggle-switch" data-part="en-words"></label></li>
-  </ul>
-
-  <p class="settings__group">हिन्दी व्याख्या एवं अनुवाद</p>
-  <ul class="settings__list">
-    <li><label><span class="toggle-text"><span>Swami Ramsukhdas</span><span class="settings__by">हिन्दी अनुवाद</span></span><input type="checkbox" class="toggle-switch" data-part="hi-translation" checked></label></li>
-    <li><label><span class="toggle-text"><span>Swami Chinmayananda</span><span class="settings__by">हिन्दी भाष्य (Commentary)</span></span><input type="checkbox" class="toggle-switch" data-part="hi-commentary" checked></label></li>
-    <li><label><span class="toggle-text"><span>अनुवाद</span><span class="settings__by">सरल हिन्दी अनुवाद</span></span><input type="checkbox" class="toggle-switch" data-part="hi-rendering" checked></label></li>
-    <li><label><span class="toggle-text"><span>भावार्थ</span><span class="settings__by">श्लोक का सार</span></span><input type="checkbox" class="toggle-switch" data-part="hi-meaning" checked></label></li>
-    <li><label><span class="toggle-text"><span>शब्दार्थ</span><span class="settings__by">प्रत्येक शब्द का अर्थ</span></span><input type="checkbox" class="toggle-switch" data-part="hi-words"></label></li>
-  </ul>
-
-  <p class="settings__note">Toggle any commentator or section on or off. Saved in this browser.</p>
+  <p class="settings__note">
+    <span class="lang-en">Toggle any commentator or section on or off. Saved in this browser.</span>
+    <span class="lang-hi" lang="hi">अपनी पसंद के विभाग चुनें। यह इसी ब्राउज़र में सहेजा जाता है।</span>
+  </p>
 </div>
 
 {{/* Saved Bookmarks popover */}}
 <div class="panel bookmarks" id="bookmarks" hidden>
   <button type="button" class="panel__close" data-close-panel="bookmarks"
           aria-label="Close">&times;</button>
-  <p class="panel__title">Bookmarks</p>
+  <p class="panel__title">
+    <span class="lang-en">Bookmarks</span>
+    <span class="lang-hi" lang="hi">बुकमार्क</span>
+  </p>
   <ul class="bookmarks__list" data-bookmarks-list></ul>
-  <p class="bookmarks__empty" data-bookmarks-empty>No saved verses yet. Tap the bookmark ribbon on any verse to keep it here.</p>
-  <p class="settings__note">Saved locally in this browser.</p>
+  <p class="bookmarks__empty" data-bookmarks-empty>
+    <span class="lang-en">No saved verses yet. Tap the bookmark ribbon on any verse to keep it here.</span>
+    <span class="lang-hi" lang="hi">अभी कोई श्लोक सहेजा नहीं गया है। किसी भी श्लोक पर बुकमार्क आइकन दबाएँ।</span>
+  </p>
+  <p class="settings__note">
+    <span class="lang-en">Saved locally in this browser.</span>
+    <span class="lang-hi" lang="hi">यह इसी ब्राउज़र में सहेजा जाता है।</span>
+  </p>
 </div>
 
 {{/* Jump to any verse */}}
@@ -123,10 +140,19 @@
   <button type="button" class="panel__close" data-close-panel="jump"
           aria-label="Close">&times;</button>
   <form class="jump__form" data-jump-form>
-    <label class="jump__label" for="jump-input">Go to verse</label>
+    <label class="jump__label" for="jump-input">
+      <span class="lang-en">Go to verse</span>
+      <span class="lang-hi" lang="hi">श्लोक पर जाएँ</span>
+    </label>
     <input class="jump__input" id="jump-input" type="text" inputmode="decimal"
            placeholder="2.47" autocomplete="off" spellcheck="false">
-    <button class="btn btn--primary" type="submit">Open</button>
+    <button class="btn btn--primary" type="submit">
+      <span class="lang-en">Open</span>
+      <span class="lang-hi" lang="hi">खोलें</span>
+    </button>
   </form>
-  <p class="jump__hint" data-jump-hint>Enter chapter and verse, like <b>2.47</b> or <b>18 66</b>.</p>
+  <p class="jump__hint" data-jump-hint>
+    <span class="lang-en">Enter chapter and verse, like <b>2.47</b> or <b>18 66</b>.</span>
+    <span class="lang-hi" lang="hi">अध्याय और श्लोक संख्या लिखें, जैसे <b>2.47</b> या <b>18 66</b>।</span>
+  </p>
 </div>
