@@ -9,7 +9,7 @@
   var STORAGE_KEY = "VERSE";
   var THEME_KEY = "gita:theme";
   var SIZE_KEY = "gita:size";
-  var PART_KEY = "gita:parts";
+  var PART_KEY = "gita:parts:v2";
   var BOOKMARK_KEY = "gita:bookmarks";
   var LANG_KEY = "gita:lang";
   var READ_KEY = "gita:read";
@@ -599,7 +599,6 @@
   /* ---------- verse sections & strict language separation ----------- */
 
   var PARTS = {
-    "Transliteration": { id: "translit", lang: "en", label: "Transliteration" },
     "अनुवाद": { id: "hi-rendering", lang: "hi", label: "सरल अनुवाद" },
     "Translation": { id: "en-rendering", lang: "en", label: "Modern Translation" },
     "Hindi Translation By Swami Ramsukhdas": { id: "hi-translation", lang: "hi", label: "स्वामी रामसुखदास — अनुवाद" },
@@ -613,21 +612,20 @@
   };
 
   var LANG_PARTS = {
-    en: ["translit", "en-translation", "en-rendering", "en-meaning", "en-words"],
+    en: ["en-translation", "en-rendering", "en-meaning", "en-words"],
     hi: ["hi-translation", "hi-commentary", "hi-rendering", "hi-meaning", "hi-words"]
   };
 
   var PART_DEFAULTS = {
-    translit: true,
     "hi-rendering": true,
     "en-rendering": true,
     "hi-translation": true,
     "hi-commentary": true,
     "hi-meaning": true,
-    "hi-words": false,
+    "hi-words": true,
     "en-translation": true,
     "en-meaning": true,
-    "en-words": false
+    "en-words": true
   };
 
   function readParts() {
@@ -668,7 +666,6 @@
   }
 
   var pageEl = document.querySelector(".verse-page");
-  var shlokaHeading = document.querySelector(".shloka-sanctuary h3");
   var chosen = readParts();
   var sections = pageEl ? collectSections(pageEl) : {};
 
@@ -710,11 +707,6 @@
     for (var i = 0; i < langBtns.length; i++) {
       var isActive = langBtns[i].getAttribute("data-set-lang") === currentLang;
       langBtns[i].setAttribute("aria-pressed", isActive ? "true" : "false");
-    }
-
-    if (shlokaHeading) {
-      shlokaHeading.textContent = currentLang === "hi" ? "मूल श्लोक" : "Sanskrit Shloka";
-      shlokaHeading.setAttribute("lang", currentLang === "hi" ? "sa" : "en");
     }
 
     applyParts();
@@ -773,6 +765,11 @@
       btns[i].setAttribute("aria-pressed", saved ? "true" : "false");
       btns[i].setAttribute("aria-label", saved ? "Remove bookmark for " + ch + "." + su : "Bookmark verse " + ch + "." + su);
     }
+    var countBadges = document.querySelectorAll("[data-bm-count]");
+    for (var c = 0; c < countBadges.length; c++) {
+      countBadges[c].hidden = list.length === 0;
+      countBadges[c].textContent = fmtNum(list.length);
+    }
   }
 
   function buildBookmarkNodes(list) {
@@ -790,10 +787,11 @@
         var refNum = fmtNum(item.ch) + "." + fmtNum(item.su);
         ref.textContent = refNum + (chLabel ? " \u00b7 " + chLabel : "");
         a.appendChild(ref);
-        if (item.sa) {
+        var snippetText = currentLang === "hi" ? (item.sa || item.iast || "") : (item.iast || item.sa || "");
+        if (snippetText) {
           var snip = document.createElement("span");
-          snip.className = "bookmarks__snip";
-          snip.textContent = item.sa;
+          snip.className = "bookmarks__snip" + (currentLang === "en" && item.iast ? " bookmarks__snip--en" : "");
+          snip.textContent = snippetText;
           a.appendChild(snip);
         }
         var rm = document.createElement("button");
@@ -847,9 +845,11 @@
           ? "बुकमार्क " + fmtNum(ch) + "." + fmtNum(su) + " हटाया गया"
           : "Removed bookmark " + ch + "." + su);
       } else {
-        var code = document.querySelector(".shloka-sanctuary pre.verse-lines code");
-        var firstLine = code ? code.textContent.trim().split("\n")[0].trim() : "";
-        list.push({ ch: ch, su: su, chSa: chSa, chEn: chEn, sa: firstLine });
+        var saCode = document.querySelector(".shloka-lines--sa code");
+        var iastCode = document.querySelector(".shloka-lines--iast code");
+        var firstSa = saCode ? saCode.textContent.trim().split("\n")[0].trim() : "";
+        var firstIast = iastCode ? iastCode.textContent.trim().split("\n")[0].trim() : "";
+        list.push({ ch: ch, su: su, chSa: chSa, chEn: chEn, sa: firstSa, iast: firstIast });
         writeBookmarks(list);
         showToast(currentLang === "hi"
           ? "श्लोक " + fmtNum(ch) + "." + fmtNum(su) + " सहेजा गया"

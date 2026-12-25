@@ -784,6 +784,11 @@ html[data-theme="light"] .shloka-feather {
     white-space: nowrap;
 }
 
+.bookmarks__snip--en {
+    font-family: var(--font-english);
+    font-style: italic;
+}
+
 .bookmarks__rm {
     flex: none;
     width: 28px;
@@ -879,6 +884,15 @@ html[data-lang="hi"] .shloka-sanctuary h3 {
     text-shadow: var(--shloka-shadow);
     white-space: pre-wrap;
     text-align: center;
+}
+
+.shloka-sanctuary pre.shloka-lines--iast code {
+    font-family: var(--font-english) !important;
+    font-size: calc(clamp(1.22rem, 3vw, 1.68rem) * var(--read-scale)) !important;
+    line-height: 1.85 !important;
+    font-weight: 500;
+    font-style: italic;
+    letter-spacing: .005em;
 }
 
 /* ---------- Verse Body Sections (Language-specific typography) ---- */
@@ -1738,6 +1752,10 @@ html[data-lang="hi"] .shloka-sanctuary h3 {
 
 .sidenav__tab {
     flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
     min-height: 36px;
     padding: 0 12px;
     border: 0;
@@ -1750,6 +1768,23 @@ html[data-lang="hi"] .shloka-sanctuary h3 {
     text-align: center;
     cursor: pointer;
     transition: background 150ms ease, color 150ms ease;
+}
+
+.sidenav__tab-badge {
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--surface-soft);
+    border: 1px solid var(--rule-strong);
+    font-size: .7rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--gold);
+}
+
+.sidenav__tab.is-active .sidenav__tab-badge {
+    background: rgba(58, 21, 4, .18);
+    border-color: rgba(58, 21, 4, .3);
+    color: #3A1504;
 }
 
 .sidenav__tab.is-active {
