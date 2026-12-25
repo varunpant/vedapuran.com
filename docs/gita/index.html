@@ -217,10 +217,11 @@
         var maxY = el.classList.contains('duo') ? 10 : 14;
         var maxX = el.classList.contains('duo') ? 8 : 11;
         area.addEventListener('pointermove', function (e) {
-          var ar = area.getBoundingClientRect();
           var r = el.getBoundingClientRect();
-          var nx = Math.max(-1, Math.min(1, ((e.clientX - (ar.left + ar.width / 2)) / (ar.width / 2))));
-          var ny = Math.max(-1, Math.min(1, ((e.clientY - (ar.top + ar.height / 2)) / (ar.height / 2))));
+          var cx = r.left + r.width / 2;
+          var cy = r.top + r.height / 2;
+          var nx = Math.max(-1, Math.min(1, (e.clientX - cx) / (el.offsetWidth * 0.65)));
+          var ny = Math.max(-1, Math.min(1, (e.clientY - cy) / (el.offsetHeight * 0.65)));
           var ry = nx * maxY;
           var rx = -ny * maxX;
           el.classList.add('is-tilting');
