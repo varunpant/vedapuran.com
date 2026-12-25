@@ -297,8 +297,12 @@ html[data-lang="hi"] [data-section-lang="en"] {
 .lang-switch__btn {
     appearance: none;
     -webkit-appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 34px;
     height: 30px;
-    padding: 0 11px;
+    padding: 0 10px;
     border: 0;
     border-radius: 999px;
     background: transparent;
@@ -314,8 +318,8 @@ html[data-lang="hi"] [data-section-lang="en"] {
 
 .lang-switch__btn[lang="hi"] {
     font-family: var(--font-hindi);
-    font-size: .84rem;
-    font-weight: 500;
+    font-size: .9rem;
+    font-weight: 600;
 }
 
 .lang-switch__btn:hover {
@@ -1292,8 +1296,8 @@ html[data-lang="hi"] .shloka-sanctuary h3 {
     }
     .header__left { gap: 4px; }
     .header__burger { display: grid; width: 44px; height: 44px; }
-    .lang-switch__btn { height: 30px; padding: 0 9px; font-size: .74rem; }
-    .lang-switch__btn[lang="hi"] { font-size: .78rem; }
+    .lang-switch__btn { min-width: 32px; height: 30px; padding: 0 8px; font-size: .74rem; }
+    .lang-switch__btn[lang="hi"] { font-size: .86rem; }
     .site-title { font-size: 1.06rem; overflow: hidden; text-overflow: ellipsis; }
     .site-title .lang-hi { font-size: 1.12rem; }
 
