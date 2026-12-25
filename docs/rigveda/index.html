@@ -225,14 +225,14 @@
       if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
       document.querySelectorAll('.phone, .tablet, .duo').forEach(function (el) {
         var area = el.closest('.feature, .app') || el;
-        var maxY = el.classList.contains('duo') ? 10 : 14;
-        var maxX = el.classList.contains('duo') ? 8 : 11;
+        var maxY = el.classList.contains('duo') ? 13 : 18;
+        var maxX = el.classList.contains('duo') ? 9 : 12;
         area.addEventListener('pointermove', function (e) {
           var r = el.getBoundingClientRect();
           var cx = r.left + r.width / 2;
           var cy = r.top + r.height / 2;
-          var nx = Math.max(-1, Math.min(1, (e.clientX - cx) / (el.offsetWidth * 0.65)));
-          var ny = Math.max(-1, Math.min(1, (e.clientY - cy) / (el.offsetHeight * 0.65)));
+          var nx = Math.max(-1, Math.min(1, (e.clientX - cx) / (el.offsetWidth * 0.5)));
+          var ny = Math.max(-1, Math.min(1, (e.clientY - cy) / (el.offsetHeight * 0.55)));
           var ry = nx * maxY;
           var rx = -ny * maxX;
           el.classList.add('is-tilting');
