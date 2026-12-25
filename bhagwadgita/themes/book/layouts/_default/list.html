@@ -21,7 +21,7 @@
 
   <div class="verse-grid verse-grid--page">
     {{ range sort .Pages "Params.sutra" }}
-      <a class="verse" href="{{ .RelPermalink }}">{{ .Params.sutra }}</a>
+      <a class="verse" href="{{ .RelPermalink }}" data-verse-key="{{ $n }}.{{ .Params.sutra }}">{{ .Params.sutra }}</a>
     {{ end }}
   </div>
 </div>

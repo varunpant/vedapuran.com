@@ -1,3 +1,19 @@
-{{define "main"}}
-<h2>Page Not Found!</h2>
-{{end}}
+{{ define "main" }}
+<section class="error-page" aria-labelledby="error-heading">
+  <p class="error-page__code" aria-hidden="true">404</p>
+  <h1 id="error-heading" class="error-page__title">
+    <span class="lang-en">Verse not found</span>
+    <span class="lang-hi" lang="hi">यह पृष्ठ उपलब्ध नहीं है</span>
+  </h1>
+  <p class="error-page__lede">
+    <span class="lang-en">The chapter or verse you are looking for does not exist in the Bhagavad Gita.</span>
+    <span class="lang-hi" lang="hi">आप जो अध्याय या श्लोक खोज रहे हैं, वह यहाँ उपलब्ध नहीं है।</span>
+  </p>
+  <p class="error-page__actions">
+    <a class="btn btn--primary" href="{{ "" | relURL }}">
+      <span class="lang-en">Return to Bhagavad Gita</span>
+      <span class="lang-hi" lang="hi">भगवद्गीता मुख्य पृष्ठ पर जाएँ</span>
+    </a>
+  </p>
+</section>
+{{ end }}

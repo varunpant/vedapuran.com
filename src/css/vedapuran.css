@@ -10,7 +10,10 @@
   font-display: swap;
 }
 
+@view-transition { navigation: auto; }
+
 :root {
+  color-scheme: dark;
   --kumkum: #5B1616;
   --kumkum-deep: #3F0D0D;
   --gold: #E0B04A;
@@ -219,6 +222,9 @@ a:focus-visible {
 .ways a { position: relative; z-index: 2; }
 .ways .stretch { position: static; }
 .read {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--sindoor);
   font-size: 1.0625rem;
   text-decoration: underline;
@@ -386,9 +392,16 @@ footer {
   font-size: .9375rem;
   color: var(--leaf-dim);
 }
-footer a { color: inherit; text-underline-offset: 3px; }
+footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 .35rem;
+  color: inherit;
+  text-underline-offset: 3px;
+}
 footer a:hover { color: var(--gold); }
-footer a + a { margin-left: 1.5rem; }
+footer a + a { margin-left: .8rem; }
 
 /* ---- one moment: the leaves settle onto the bundle --------------- */
 

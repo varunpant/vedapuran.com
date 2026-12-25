@@ -27,9 +27,13 @@
   {{ end }}
 
   <div class="header__right">
-    <button type="button" class="header__jump" data-jump-toggle
-            aria-controls="jump" aria-expanded="false" aria-label="Go to a verse">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+    <button type="button" class="header__progress" data-progress-toggle
+            aria-controls="progress" aria-expanded="false" aria-label="Reading progress" title="Reading progress">
+      <svg class="ring-svg ring-svg--hdr" viewBox="0 0 36 36" aria-hidden="true">
+        <circle class="ring-svg__track" cx="18" cy="18" r="14.5"/>
+        <circle class="ring-svg__arc" data-header-ring-arc cx="18" cy="18" r="14.5" stroke-dasharray="91.11" stroke-dashoffset="91.11"/>
+      </svg>
+      <span class="header__progress-pct" data-header-ring-text>0%</span>
     </button>
   </div>
 </header>

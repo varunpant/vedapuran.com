@@ -1,6 +1,7 @@
 /*
  * Bhagavad Gita Reader — Mere-Bible-inspired controls, Vedapuran themes,
- * touch swipe navigation, keyboard shortcuts, and verse-detail presets.
+ * lazy 701-verse drawer, 5-second circular reading progress tracker,
+ * pure Hindi/English toggle, touch swipe navigation, and bookmarks.
  */
 (function () {
   "use strict";
@@ -11,16 +12,18 @@
   var PART_KEY = "gita:parts";
   var BOOKMARK_KEY = "gita:bookmarks";
   var LANG_KEY = "gita:lang";
+  var READ_KEY = "gita:read";
+
   var root = document.documentElement;
   var BASE = (document.currentScript && document.currentScript.dataset.base) || "/";
   var CHAPTER_LENGTHS = [47, 72, 43, 42, 29, 47, 30, 28, 34, 42, 55, 20, 34, 27, 20, 24, 28, 78];
-  var currentLang = stored(LANG_KEY, "en") === "hi" ? "hi" : "en";
+  var TOTAL_VERSES = 701;
+  var READ_DELAY_MS = 5000;
 
-  function toDeva(val) {
-    return String(val).replace(/[0-9]/g, function (d) {
-      return "\u0966\u0967\u0968\u0969\u096a\u096b\u096c\u096d\u096e\u096f"[parseInt(d, 10)];
-    });
-  }
+  var HDR_CIRC = 91.11;   /* 2 * pi * 14.5 */
+  var PANEL_CIRC = 314.16; /* 2 * pi * 50   */
+  var CH_CIRC = 97.39;    /* 2 * pi * 15.5 */
+  var VERSE_CIRC = 87.96; /* 2 * pi * 14   */
 
   function stored(key, fallback) {
     try { return localStorage.getItem(key) || fallback; } catch (e) { return fallback; }
@@ -32,12 +35,299 @@
 
   function parseVerse(path) {
     var m = /\/chapter-(\d+)\/sutra-(\d+)/.exec(path || "");
-    return m ? { chapter: m[1], sutra: m[2] } : null;
+    return m ? { chapter: parseInt(m[1], 10), sutra: parseInt(m[2], 10) } : null;
+  }
+
+  function toDeva(val) {
+    return String(val).replace(/[0-9]/g, function (d) {
+      return "\u0966\u0967\u0968\u0969\u096a\u096b\u096c\u096d\u096e\u096f"[parseInt(d, 10)];
+    });
+  }
+
+  function fmtNum(val) {
+    return currentLang === "hi" ? toDeva(val) : String(val);
+  }
+
+  var currentLang = stored(LANG_KEY, "en") === "hi" ? "hi" : "en";
+  var here = parseVerse(location.pathname);
+
+  /* ---------- toast notifications (always centered) ----------------- */
+
+  var toastEl = null;
+  var toastTimer = null;
+  function showToast(msg) {
+    if (!toastEl) {
+      toastEl = document.createElement("div");
+      toastEl.className = "reader-toast";
+      toastEl.setAttribute("role", "status");
+      toastEl.setAttribute("aria-live", "polite");
+      document.body.appendChild(toastEl);
+    }
+    toastEl.textContent = msg;
+    toastEl.classList.add("is-visible");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toastEl.classList.remove("is-visible");
+    }, 2200);
+  }
+
+  /* ---------- reading progress (localStorage + 5s timer + rings) ---- */
+
+  function readSetFromStorage() {
+    var set = {};
+    try {
+      var arr = JSON.parse(localStorage.getItem(READ_KEY) || "[]");
+      if (Array.isArray(arr)) {
+        for (var i = 0; i < arr.length; i++) {
+          if (typeof arr[i] === "string") set[arr[i]] = true;
+        }
+      }
+    } catch (e) {}
+    return set;
+  }
+
+  var readSet = readSetFromStorage();
+
+  function persistReadSet() {
+    var keys = Object.keys(readSet);
+    keys.sort(function (a, b) {
+      var pa = a.split("."), pb = b.split(".");
+      var ca = parseInt(pa[0], 10), cb = parseInt(pb[0], 10);
+      return ca !== cb ? ca - cb : parseInt(pa[1], 10) - parseInt(pb[1], 10);
+    });
+    remember(READ_KEY, JSON.stringify(keys));
+  }
+
+  function isVerseRead(ch, su) {
+    return !!readSet[ch + "." + su];
+  }
+
+  function countChapterRead(ch) {
+    var prefix = ch + ".";
+    var n = 0;
+    for (var k in readSet) {
+      if (k.indexOf(prefix) === 0) n++;
+    }
+    return n;
+  }
+
+  function totalReadCount() {
+    return Object.keys(readSet).length;
+  }
+
+  function syncProgressUI() {
+    var count = totalReadCount();
+    var frac = Math.min(1, count / TOTAL_VERSES);
+    var pct = count > 0 && frac < 0.01 ? 1 : Math.round(frac * 100);
+
+    /* Top-right header circular ring */
+    var hdrArc = document.querySelector("[data-header-ring-arc]");
+    if (hdrArc) hdrArc.style.strokeDashoffset = (HDR_CIRC * (1 - frac)).toFixed(2);
+    var hdrTxt = document.querySelector("[data-header-ring-text]");
+    if (hdrTxt) hdrTxt.textContent = count === TOTAL_VERSES ? "\u2713" : fmtNum(pct) + "%";
+
+    /* Progress popover large circular ring */
+    var panelArc = document.querySelector("[data-panel-ring-arc]");
+    if (panelArc) panelArc.style.strokeDashoffset = (PANEL_CIRC * (1 - frac)).toFixed(2);
+    var panelPct = document.querySelector("[data-panel-ring-pct]");
+    if (panelPct) panelPct.textContent = fmtNum(pct) + "%";
+    var panelCnt = document.querySelector("[data-panel-ring-count]");
+    if (panelCnt) {
+      panelCnt.textContent = fmtNum(count) + " / " + fmtNum(TOTAL_VERSES);
+    }
+
+    /* Drawer overall progress bar */
+    var navTxt = document.querySelector("[data-nav-progress-text]");
+    if (navTxt) {
+      navTxt.textContent = currentLang === "hi"
+        ? fmtNum(count) + " / " + fmtNum(TOTAL_VERSES) + " श्लोक पढ़े गए"
+        : count + " / " + TOTAL_VERSES + " verses read";
+    }
+    var navFill = document.querySelector("[data-nav-progress-fill]");
+    if (navFill) navFill.style.width = (frac * 100).toFixed(1) + "%";
+
+    /* Per-chapter rings & counts inside drawer */
+    for (var ch = 1; ch <= 18; ch++) {
+      var chTotal = CHAPTER_LENGTHS[ch - 1];
+      var chRead = countChapterRead(ch);
+      var chFrac = chTotal > 0 ? chRead / chTotal : 0;
+      var ring = document.querySelector('[data-ch-ring="' + ch + '"]');
+      if (ring) ring.style.strokeDashoffset = (CH_CIRC * (1 - chFrac)).toFixed(2);
+      var cntEl = document.querySelector('[data-ch-count="' + ch + '"]');
+      if (cntEl) {
+        cntEl.textContent = chRead > 0
+          ? fmtNum(chRead) + "/" + fmtNum(chTotal)
+          : fmtNum(chTotal);
+        cntEl.classList.toggle("is-complete", chRead >= chTotal);
+      }
+    }
+
+    /* Reset button visibility */
+    var resetBtn = document.querySelector("[data-reset-progress]");
+    if (resetBtn) resetBtn.hidden = count === 0;
+
+    /* Current verse status inside #progress panel & shloka sanctuary */
+    var chInfo = document.querySelector("[data-panel-chapter]");
+    var curToggle = document.querySelector("[data-toggle-current-read]");
+    var shlokaReadBtn = document.querySelector("[data-read-current]");
+    if (here) {
+      var curRead = isVerseRead(here.chapter, here.sutra);
+      var cTotal = CHAPTER_LENGTHS[here.chapter - 1];
+      var cRead = countChapterRead(here.chapter);
+      if (chInfo) {
+        chInfo.hidden = false;
+        chInfo.textContent = currentLang === "hi"
+          ? "अध्याय " + fmtNum(here.chapter) + " · " + fmtNum(cRead) + " / " + fmtNum(cTotal) + " पढ़े गए"
+          : "Chapter " + here.chapter + " \u00b7 " + cRead + " of " + cTotal + " read";
+      }
+      if (curToggle) {
+        curToggle.hidden = false;
+        curToggle.classList.toggle("is-read", curRead);
+        curToggle.textContent = curRead
+          ? (currentLang === "hi" ? "\u2713 श्लोक " + fmtNum(here.chapter) + "." + fmtNum(here.sutra) + " पढ़ा गया (हटाएँ)" : "\u2713 Verse " + here.chapter + "." + here.sutra + " read (undo)")
+          : (currentLang === "hi" ? "श्लोक " + fmtNum(here.chapter) + "." + fmtNum(here.sutra) + " पढ़ा हुआ चिह्नित करें" : "Mark verse " + here.chapter + "." + here.sutra + " as read");
+      }
+      if (shlokaReadBtn) {
+        shlokaReadBtn.classList.toggle("is-read", curRead);
+        shlokaReadBtn.setAttribute("aria-pressed", curRead ? "true" : "false");
+        shlokaReadBtn.setAttribute("aria-label", curRead
+          ? "Verse " + here.chapter + "." + here.sutra + " marked as read. Activate to undo."
+          : "Reading verse " + here.chapter + "." + here.sutra + ". Marks as read after 5 seconds.");
+        shlokaReadBtn.setAttribute("title", curRead
+          ? (currentLang === "hi" ? "पढ़ा गया (हटाने के लिए दबाएँ)" : "Marked as read (tap to undo)")
+          : (currentLang === "hi" ? "५ सेकंड में स्वतः पढ़ा चिह्नित होगा" : "Marks read automatically in 5s"));
+        var vArc = shlokaReadBtn.querySelector("[data-verse-ring-arc]");
+        if (vArc && curRead) vArc.style.strokeDashoffset = "0";
+      }
+    }
+
+    /* Highlight read verse chips on directory / chapter pages & already-built drawer grids */
+    var chips = document.querySelectorAll("[data-verse-key]");
+    for (var j = 0; j < chips.length; j++) {
+      chips[j].classList.toggle("is-read", !!readSet[chips[j].getAttribute("data-verse-key")]);
+    }
+  }
+
+  function setVerseRead(ch, su, read, silent) {
+    var key = ch + "." + su;
+    if (read) {
+      readSet[key] = true;
+    } else {
+      delete readSet[key];
+    }
+    persistReadSet();
+    syncProgressUI();
+    if (!silent) {
+      showToast(read
+        ? (currentLang === "hi" ? "श्लोक " + fmtNum(ch) + "." + fmtNum(su) + " पढ़ा गया" : "Verse " + ch + "." + su + " marked as read")
+        : (currentLang === "hi" ? "श्लोक " + fmtNum(ch) + "." + fmtNum(su) + " अपठित चिह्नित" : "Verse " + ch + "." + su + " marked unread"));
+    }
+  }
+
+  /* 5-second visibility-aware auto-read timer with smooth circular ring animation */
+  var readTimerCanceled = false;
+  var readRafId = null;
+
+  function stopAutoReadTimer() {
+    readTimerCanceled = true;
+    if (readRafId) {
+      cancelAnimationFrame(readRafId);
+      readRafId = null;
+    }
+  }
+
+  if (here && !isVerseRead(here.chapter, here.sutra)) {
+    var verseArc = document.querySelector("[data-verse-ring-arc]");
+    var elapsed = 0;
+    var lastTick = performance.now();
+
+    function stepReadTimer(now) {
+      if (readTimerCanceled || isVerseRead(here.chapter, here.sutra)) return;
+      if (document.visibilityState === "visible") {
+        elapsed += Math.min(250, Math.max(0, now - lastTick));
+        var progress = Math.min(1, elapsed / READ_DELAY_MS);
+        if (verseArc) {
+          verseArc.style.strokeDashoffset = (VERSE_CIRC * (1 - progress)).toFixed(2);
+        }
+        if (elapsed >= READ_DELAY_MS) {
+          setVerseRead(here.chapter, here.sutra, true, false);
+          return;
+        }
+      }
+      lastTick = now;
+      readRafId = requestAnimationFrame(stepReadTimer);
+    }
+
+    document.addEventListener("visibilitychange", function () {
+      lastTick = performance.now();
+    });
+    readRafId = requestAnimationFrame(stepReadTimer);
+  }
+
+  /* Manual toggle on shloka ring or progress popover button */
+  function toggleCurrentVerseRead() {
+    if (!here) return;
+    stopAutoReadTimer();
+    var next = !isVerseRead(here.chapter, here.sutra);
+    if (!next) {
+      var vArc = document.querySelector("[data-verse-ring-arc]");
+      if (vArc) vArc.style.strokeDashoffset = String(VERSE_CIRC);
+    }
+    setVerseRead(here.chapter, here.sutra, next, false);
+  }
+
+  var shlokaReadBtnEl = document.querySelector("[data-read-current]");
+  if (shlokaReadBtnEl) {
+    shlokaReadBtnEl.addEventListener("click", function (e) {
+      e.stopPropagation();
+      toggleCurrentVerseRead();
+    });
+  }
+
+  var panelReadToggle = document.querySelector("[data-toggle-current-read]");
+  if (panelReadToggle) {
+    panelReadToggle.addEventListener("click", function () {
+      toggleCurrentVerseRead();
+    });
+  }
+
+  /* Two-tap reset progress (no intrusive browser confirm dialog) */
+  var resetBtnEl = document.querySelector("[data-reset-progress]");
+  var resetArmed = false;
+  var resetArmTimer = null;
+  if (resetBtnEl) {
+    resetBtnEl.addEventListener("click", function () {
+      if (!resetArmed) {
+        resetArmed = true;
+        resetBtnEl.classList.add("is-armed");
+        resetBtnEl.textContent = currentLang === "hi"
+          ? "पुष्टि के लिए पुनः दबाएँ"
+          : "Tap again to confirm reset";
+        clearTimeout(resetArmTimer);
+        resetArmTimer = setTimeout(function () {
+          resetArmed = false;
+          resetBtnEl.classList.remove("is-armed");
+          resetBtnEl.textContent = currentLang === "hi" ? "प्रगति रीसेट करें" : "Reset progress";
+        }, 4000);
+        return;
+      }
+      resetArmed = false;
+      clearTimeout(resetArmTimer);
+      stopAutoReadTimer();
+      readSet = {};
+      persistReadSet();
+      var vArc = document.querySelector("[data-verse-ring-arc]");
+      if (vArc) vArc.style.strokeDashoffset = String(VERSE_CIRC);
+      resetBtnEl.classList.remove("is-armed");
+      resetBtnEl.textContent = currentLang === "hi" ? "प्रगति रीसेट करें" : "Reset progress";
+      syncProgressUI();
+      showToast(currentLang === "hi" ? "पठन प्रगति रीसेट की गई" : "Reading progress reset");
+    });
   }
 
   /* ---------- panel manager (only one popover open at a time) ------- */
 
-  var PANEL_IDS = ["appearance", "settings", "jump", "bookmarks"];
+  var PANEL_IDS = ["appearance", "settings", "bookmarks", "progress"];
 
   function setPanel(id, open, fromDock) {
     for (var i = 0; i < PANEL_IDS.length; i++) {
@@ -48,19 +338,15 @@
         el.hidden = !shouldOpen;
         if (shouldOpen) {
           el.classList.toggle("panel--dock", !!fromDock);
+          el.classList.toggle("panel--right", pid === "progress" && !fromDock);
         }
       }
       var btns = document.querySelectorAll("[data-" + pid + "-toggle]");
       for (var b = 0; b < btns.length; b++) {
         btns[b].setAttribute("aria-expanded", shouldOpen ? "true" : "false");
       }
-      if (shouldOpen && pid === "jump" && el) {
-        var inp = el.querySelector("input");
-        if (inp) inp.focus();
-      }
-      if (shouldOpen && pid === "bookmarks") {
-        renderBookmarks();
-      }
+      if (shouldOpen && pid === "bookmarks") renderBookmarks();
+      if (shouldOpen && pid === "progress") syncProgressUI();
     }
   }
 
@@ -101,16 +387,81 @@
     }
   });
 
-  /* ---------- chapter & verse drawer -------------------------------- */
+  /* ---------- Mere-Bible-style left drawer + lazy 701-verse grid ---- */
 
   var toggles = document.querySelectorAll("[data-nav-toggle]");
   var closers = document.querySelectorAll("[data-nav-close]");
   var backdrop = document.querySelector(".nav-backdrop");
   var nav = document.getElementById("sidenav");
+  var lastNavTrigger = null;
 
-  function setNav(open) {
-    if (open) closeAllPanels();
+  function populateChapterGrid(chapterEl) {
+    var grid = chapterEl.querySelector("[data-verse-grid]");
+    if (!grid || grid.dataset.built === "1") return;
+    var ch = parseInt(grid.getAttribute("data-verse-grid"), 10);
+    var count = parseInt(grid.getAttribute("data-count"), 10) || CHAPTER_LENGTHS[ch - 1] || 0;
+    var frag = document.createDocumentFragment();
+    for (var s = 1; s <= count; s++) {
+      var a = document.createElement("a");
+      var key = ch + "." + s;
+      a.className = "verse";
+      a.href = BASE + "chapter-" + ch + "/sutra-" + s + "/";
+      a.setAttribute("data-chapter", String(ch));
+      a.setAttribute("data-sutra", String(s));
+      a.setAttribute("data-verse-key", key);
+      a.title = "Verse " + key;
+      a.textContent = String(s);
+      if (here && here.chapter === ch && here.sutra === s) {
+        a.classList.add("is-current");
+        a.setAttribute("aria-current", "page");
+      }
+      if (readSet[key]) a.classList.add("is-read");
+      frag.appendChild(a);
+    }
+    grid.replaceChildren(frag);
+    grid.dataset.built = "1";
+  }
+
+  function setNavTab(tabName) {
+    if (!nav) return;
+    var tabs = nav.querySelectorAll("[data-nav-tab]");
+    var panels = nav.querySelectorAll("[data-nav-panel]");
+    for (var i = 0; i < tabs.length; i++) {
+      var active = tabs[i].getAttribute("data-nav-tab") === tabName;
+      tabs[i].classList.toggle("is-active", active);
+      tabs[i].setAttribute("aria-selected", active ? "true" : "false");
+    }
+    for (var j = 0; j < panels.length; j++) {
+      panels[j].hidden = panels[j].getAttribute("data-nav-panel") !== tabName;
+    }
+    if (tabName === "bookmarks") renderBookmarks();
+  }
+
+  if (nav) {
+    var navTabBtns = nav.querySelectorAll("[data-nav-tab]");
+    for (var nt = 0; nt < navTabBtns.length; nt++) {
+      navTabBtns[nt].addEventListener("click", function () {
+        setNavTab(this.getAttribute("data-nav-tab"));
+      });
+    }
+  }
+
+  function setNav(open, triggerEl) {
+    if (open) {
+      closeAllPanels();
+      if (triggerEl) lastNavTrigger = triggerEl;
+      syncProgressUI();
+      if (nav && here) {
+        var curCh = nav.querySelector('.chapter[data-chapter="' + here.chapter + '"]');
+        if (curCh) {
+          populateChapterGrid(curCh);
+          curCh.open = true;
+          curCh.classList.add("is-current-chapter");
+        }
+      }
+    }
     root.classList.toggle("nav-open", open);
+    if (nav) nav.setAttribute("aria-hidden", open ? "false" : "true");
     if (backdrop) backdrop.hidden = !open;
     for (var i = 0; i < toggles.length; i++) {
       toggles[i].setAttribute("aria-expanded", open ? "true" : "false");
@@ -118,41 +469,51 @@
     if (open && nav) {
       var current = nav.querySelector(".verse.is-current");
       if (current) {
-        setTimeout(function () { current.scrollIntoView({ block: "center" }); }, 60);
+        setTimeout(function () { current.scrollIntoView({ block: "center" }); }, 70);
       }
+      var closeBtn = nav.querySelector(".sidenav__close");
+      if (closeBtn) closeBtn.focus({ preventScroll: true });
+    } else if (!open && lastNavTrigger) {
+      lastNavTrigger.focus({ preventScroll: true });
+      lastNavTrigger = null;
     }
   }
 
   for (var t = 0; t < toggles.length; t++) {
     toggles[t].addEventListener("click", function (e) {
       e.stopPropagation();
-      setNav(!root.classList.contains("nav-open"));
+      setNav(!root.classList.contains("nav-open"), this);
     });
   }
   for (var c = 0; c < closers.length; c++) {
     closers[c].addEventListener("click", function () { setNav(false); });
   }
 
-  /* ---------- highlight + open current chapter in drawer ------------ */
-
-  var here = parseVerse(location.pathname);
-  if (nav && here) {
-    var link = nav.querySelector('.verse[data-chapter="' + here.chapter + '"][data-sutra="' + here.sutra + '"]');
-    if (link) {
-      link.classList.add("is-current");
-      link.setAttribute("aria-current", "page");
-    }
-    var chapter = nav.querySelector('.chapter[data-chapter="' + here.chapter + '"]');
-    if (chapter) {
-      chapter.open = true;
-      chapter.classList.add("is-current-chapter");
-    }
+  /* Swipe-left on Mere-Bible drawer to close natively on touch screens */
+  if (nav) {
+    var navTouchX = 0;
+    var navTouchY = 0;
+    nav.addEventListener("touchstart", function (e) {
+      if (e.touches.length !== 1) return;
+      navTouchX = e.touches[0].clientX;
+      navTouchY = e.touches[0].clientY;
+    }, { passive: true });
+    nav.addEventListener("touchend", function (e) {
+      if (!root.classList.contains("nav-open") || e.changedTouches.length !== 1) return;
+      var dx = e.changedTouches[0].clientX - navTouchX;
+      var dy = e.changedTouches[0].clientY - navTouchY;
+      if (dx < -64 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        setNav(false);
+      }
+    }, { passive: true });
   }
 
+  /* Accordion toggle: lazy-populate chapter verses + keep one chapter open */
   var chapters = nav ? nav.querySelectorAll(".chapter") : [];
   for (var d = 0; d < chapters.length; d++) {
     chapters[d].addEventListener("toggle", function () {
       if (!this.open) return;
+      populateChapterGrid(this);
       for (var j = 0; j < chapters.length; j++) {
         if (chapters[j] !== this) chapters[j].open = false;
       }
@@ -181,7 +542,7 @@
   }
   updateResumeLink();
 
-  /* ---------- theme & typography controls --------------------------- */
+  /* ---------- theme, color-scheme & typography controls ------------- */
 
   var THEME_COLORS = {
     vedapuran: "#5B1616",
@@ -200,6 +561,8 @@
     remember(THEME_KEY, theme);
     var metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) metaTheme.setAttribute("content", THEME_COLORS[theme]);
+    var metaScheme = document.querySelector('meta[name="color-scheme"]');
+    if (metaScheme) metaScheme.setAttribute("content", (theme === "sepia" || theme === "light") ? "light" : "dark");
     var swatches = document.querySelectorAll("[data-set-theme]");
     for (var i = 0; i < swatches.length; i++) {
       swatches[i].setAttribute("aria-pressed", swatches[i].getAttribute("data-set-theme") === theme ? "true" : "false");
@@ -230,31 +593,6 @@
   for (var sb = 0; sb < sizeBtns.length; sb++) {
     sizeBtns[sb].addEventListener("click", function () {
       applySize(this.getAttribute("data-set-size"));
-    });
-  }
-
-  /* ---------- go to a verse ----------------------------------------- */
-
-  var jumpForm = document.querySelector("[data-jump-form]");
-  var jumpHint = document.querySelector("[data-jump-hint]");
-  if (jumpForm) {
-    jumpForm.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var raw = jumpForm.querySelector("input").value.trim();
-      var nums = raw.split(/[^0-9]+/).filter(Boolean);
-      var ch = parseInt(nums[0], 10);
-      var su = parseInt(nums[1], 10);
-      var ok = nums.length === 2 && ch >= 1 && ch <= 18 && su >= 1 && su <= CHAPTER_LENGTHS[ch - 1];
-      if (!ok) {
-        if (jumpHint) {
-          jumpHint.textContent = raw
-            ? "There is no verse " + raw + " in the Gita."
-            : "Enter chapter and verse, like 2.47.";
-          jumpHint.className = "jump__hint jump__hint--error";
-        }
-        return;
-      }
-      window.location.href = BASE + "chapter-" + ch + "/sutra-" + su + "/";
     });
   }
 
@@ -381,8 +719,8 @@
 
     applyParts();
     updateResumeLink();
-    var bmPanel = document.getElementById("bookmarks");
-    if (bmPanel && !bmPanel.hidden) renderBookmarks();
+    syncProgressUI();
+    renderBookmarks();
   }
 
   var langSwitchBtns = document.querySelectorAll("[data-set-lang]");
@@ -391,8 +729,6 @@
       applyLang(this.getAttribute("data-set-lang"));
     });
   }
-
-  applyLang(currentLang);
 
   var boxes = document.querySelectorAll("[data-part]");
   for (var b = 0; b < boxes.length; b++) {
@@ -426,24 +762,6 @@
     return false;
   }
 
-  var toastEl = null;
-  var toastTimer = null;
-  function showToast(msg) {
-    if (!toastEl) {
-      toastEl = document.createElement("div");
-      toastEl.className = "reader-toast";
-      toastEl.setAttribute("role", "status");
-      toastEl.setAttribute("aria-live", "polite");
-      document.body.appendChild(toastEl);
-    }
-    toastEl.textContent = msg;
-    toastEl.classList.add("is-visible");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () {
-      toastEl.classList.remove("is-visible");
-    }, 1800);
-  }
-
   function syncBookmarkButtons() {
     var list = readBookmarks();
     var btns = document.querySelectorAll("[data-bookmark-current]");
@@ -457,13 +775,8 @@
     }
   }
 
-  function renderBookmarks() {
-    var listEl = document.querySelector("[data-bookmarks-list]");
-    var emptyEl = document.querySelector("[data-bookmarks-empty]");
-    if (!listEl || !emptyEl) return;
-    var list = readBookmarks();
-    listEl.innerHTML = "";
-    emptyEl.hidden = list.length > 0;
+  function buildBookmarkNodes(list) {
+    var frag = document.createDocumentFragment();
     for (var i = 0; i < list.length; i++) {
       (function (item) {
         var li = document.createElement("li");
@@ -474,7 +787,7 @@
         var ref = document.createElement("span");
         ref.className = "bookmarks__ref";
         var chLabel = currentLang === "hi" ? (item.chSa || item.chName || "") : (item.chEn || "");
-        var refNum = currentLang === "hi" ? (toDeva(item.ch) + "." + toDeva(item.su)) : (item.ch + "." + item.su);
+        var refNum = fmtNum(item.ch) + "." + fmtNum(item.su);
         ref.textContent = refNum + (chLabel ? " \u00b7 " + chLabel : "");
         a.appendChild(ref);
         if (item.sa) {
@@ -487,7 +800,7 @@
         rm.type = "button";
         rm.className = "bookmarks__rm";
         rm.setAttribute("aria-label", "Remove bookmark " + item.ch + "." + item.su);
-        rm.innerHTML = "&times;";
+        rm.textContent = "\u00d7";
         rm.addEventListener("click", function (e) {
           e.stopPropagation();
           var next = readBookmarks().filter(function (x) { return !(x.ch === item.ch && x.su === item.su); });
@@ -497,8 +810,24 @@
         });
         li.appendChild(a);
         li.appendChild(rm);
-        listEl.appendChild(li);
+        frag.appendChild(li);
       })(list[i]);
+    }
+    return frag;
+  }
+
+  function renderBookmarks() {
+    var list = readBookmarks();
+    var pairs = [
+      ["[data-bookmarks-list]", "[data-bookmarks-empty]"],
+      ["[data-drawer-bookmarks-list]", "[data-drawer-bookmarks-empty]"]
+    ];
+    for (var p = 0; p < pairs.length; p++) {
+      var listEl = document.querySelector(pairs[p][0]);
+      var emptyEl = document.querySelector(pairs[p][1]);
+      if (!listEl || !emptyEl) continue;
+      listEl.replaceChildren(buildBookmarkNodes(list));
+      emptyEl.hidden = list.length > 0;
     }
   }
 
@@ -515,7 +844,7 @@
         list = list.filter(function (x) { return !(x.ch === ch && x.su === su); });
         writeBookmarks(list);
         showToast(currentLang === "hi"
-          ? "बुकमार्क " + toDeva(ch) + "." + toDeva(su) + " हटाया गया"
+          ? "बुकमार्क " + fmtNum(ch) + "." + fmtNum(su) + " हटाया गया"
           : "Removed bookmark " + ch + "." + su);
       } else {
         var code = document.querySelector(".shloka-sanctuary pre.verse-lines code");
@@ -523,7 +852,7 @@
         list.push({ ch: ch, su: su, chSa: chSa, chEn: chEn, sa: firstLine });
         writeBookmarks(list);
         showToast(currentLang === "hi"
-          ? "श्लोक " + toDeva(ch) + "." + toDeva(su) + " सहेजा गया"
+          ? "श्लोक " + fmtNum(ch) + "." + fmtNum(su) + " सहेजा गया"
           : "Bookmarked verse " + ch + "." + su);
       }
       syncBookmarkButtons();
@@ -531,7 +860,17 @@
     });
   }
 
+  /* Initialize language, bookmarks, and progress state */
+  applyLang(currentLang);
   syncBookmarkButtons();
+
+  /* Stay in sync if theme, language, or reading progress changes in another tab */
+  window.addEventListener("storage", function (e) {
+    if (e.key === THEME_KEY) applyTheme(stored(THEME_KEY, "vedapuran"));
+    if (e.key === LANG_KEY) applyLang(stored(LANG_KEY, "en"));
+    if (e.key === READ_KEY) { readSet = readSetFromStorage(); syncProgressUI(); }
+    if (e.key === BOOKMARK_KEY) { syncBookmarkButtons(); renderBookmarks(); }
+  });
 
   /* ---------- horizontal touch swipe + keyboard navigation ---------- */
 
@@ -543,7 +882,7 @@
     var startX = 0;
     var startY = 0;
     var dx = 0;
-    var locked = null; /* "h" | "v" | null */
+    var locked = null;
     var prevHint = swipeStage.querySelector(".swipe-hint--prev");
     var nextHint = swipeStage.querySelector(".swipe-hint--next");
 
@@ -572,7 +911,6 @@
         }
       }
 
-      /* Resist when there is no page in that direction. */
       if ((curX > 0 && !prevUrl) || (curX < 0 && !nextUrl)) {
         dx = curX * 0.18;
       } else {
@@ -612,7 +950,7 @@
   /* ---------- auto-hide reader chrome on inactivity (2 min) --------- */
 
   if (pageEl) {
-    var IDLE_MS = 120000; /* 2 minutes of inactivity */
+    var IDLE_MS = 120000;
     var idleTimer = null;
 
     function anyOverlayOpen() {
@@ -641,7 +979,7 @@
     wakeChrome();
   }
 
-  /* Keyboard shortcuts: Escape closes modals, Left/Right turn verses, 'g' jumps. */
+  /* Keyboard shortcuts: Escape closes modals/drawer, Left/Right turn verses. */
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") {
       if (root.classList.contains("nav-open")) setNav(false);
@@ -655,9 +993,6 @@
       window.location.href = prevUrl;
     } else if (e.key === "ArrowRight" && nextUrl) {
       window.location.href = nextUrl;
-    } else if (e.key === "g" || e.key === "G") {
-      e.preventDefault();
-      setPanel("jump", true);
     }
   });
 })();

@@ -2,27 +2,14 @@
    Bhagavad Gita — Vedapuran × Mere-Bible Reader ("book" theme)
    ================================================================= */
 
-@font-face {
-    font-family: 'Inter';
-    src: url('../fonts/Inter-Variable.ttf') format('truetype-variations');
-    font-weight: 100 900;
-    font-style: normal;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: 'Noto Sans Devanagari';
-    src: url('../fonts/NotoSansDevanagari-Variable.ttf') format('truetype-variations');
-    font-weight: 100 900;
-    font-style: normal;
-    font-display: swap;
-}
+@view-transition { navigation: auto; }
 
 /* ---------- Themes: Default = Vedapuran Kumkum & Gold -------------- */
 
 :root {
+    color-scheme: dark light;
     --rail-width: 58px;
-    --nav-width: 316px;
+    --nav-width: 340px;
     --nav-ease: cubic-bezier(.32, .72, 0, 1);
     --nav-duration: 300ms;
     --read-scale: 1;
@@ -175,6 +162,33 @@ html[data-theme="dark"] {
     --dock-accent: #ECC164;
 }
 
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+}
+
+/* Screen-reader only landmark helper (preserves h1 -> h2 -> h3) */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Consistent accessible golden focus rings across all interactive controls */
+:is(a, button, summary, input, [tabindex]):focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+}
+
 /* ---------- Reset & Base ------------------------------------------ */
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -315,12 +329,11 @@ html[data-lang="hi"] [data-section-lang="en"] {
     box-shadow: 0 1px 4px rgba(0, 0, 0, .24);
 }
 
-.header__burger,
-.header__jump {
+.header__burger {
     display: none;
     flex: none;
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
     border: 0;
     border-radius: 10px;
     background: transparent;
@@ -330,13 +343,11 @@ html[data-lang="hi"] [data-section-lang="en"] {
     transition: background 140ms ease;
 }
 
-.header__burger:hover,
-.header__jump:hover {
+.header__burger:hover {
     background: var(--surface-soft);
 }
 
-.header__burger svg,
-.header__jump svg {
+.header__burger svg {
     width: 22px;
     height: 22px;
     fill: none;
@@ -344,6 +355,77 @@ html[data-lang="hi"] [data-section-lang="en"] {
     stroke-width: 1.8;
     stroke-linecap: round;
     stroke-linejoin: round;
+}
+
+/* Top-right Circular Reading Progress Ring Button */
+.header__progress {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--gold);
+    cursor: pointer;
+    transition: background 140ms ease, transform 140ms var(--nav-ease);
+}
+
+.header__progress:hover {
+    background: var(--surface-soft);
+    transform: scale(1.04);
+}
+
+.ring-svg {
+    display: block;
+    transform: rotate(-90deg);
+}
+
+.ring-svg--hdr {
+    width: 34px;
+    height: 34px;
+}
+
+.ring-svg--lg {
+    width: 118px;
+    height: 118px;
+}
+
+.ring-svg__track {
+    fill: none;
+    stroke: var(--rule-strong);
+    stroke-width: 2.6;
+}
+
+.ring-svg--lg .ring-svg__track {
+    stroke-width: 7;
+}
+
+.ring-svg__arc {
+    fill: none;
+    stroke: var(--gold);
+    stroke-width: 2.8;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 260ms ease;
+}
+
+.ring-svg--lg .ring-svg__arc {
+    stroke-width: 7;
+}
+
+.header__progress-pct {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-ui);
+    font-size: .58rem;
+    font-weight: 700;
+    color: var(--gold);
+    pointer-events: none;
+    letter-spacing: -.02em;
 }
 
 .site-title {
@@ -558,14 +640,72 @@ html[data-theme="light"] .shloka-feather {
     z-index: 1;
 }
 
-/* Bookmark button tucked gracefully in top-right of the shloka sanctuary */
+/* 5-second circular reading ring button (top-left of shloka sanctuary) */
+.shloka-read {
+    position: absolute;
+    top: 10px;
+    left: 22px;
+    z-index: 2;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 0;
+    background: transparent;
+    color: var(--ink-soft);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: transform 150ms var(--nav-ease), color 150ms ease;
+}
+
+.shloka-read:hover {
+    transform: scale(1.06);
+    color: var(--gold);
+}
+
+.shloka-read__svg {
+    width: 34px;
+    height: 34px;
+    display: block;
+}
+
+.shloka-read__svg .ring-svg__track,
+.shloka-read__svg .ring-svg__arc {
+    transform: rotate(-90deg);
+    transform-origin: 18px 18px;
+}
+
+.shloka-read__svg .ring-svg__arc {
+    transition: none;
+}
+
+.shloka-read__check {
+    fill: none;
+    stroke: var(--gold);
+    stroke-width: 2.3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: .24;
+    transition: opacity 220ms ease, stroke 220ms ease;
+}
+
+.shloka-read.is-read .shloka-read__check {
+    opacity: 1;
+}
+
+.shloka-read.is-read .ring-svg__arc {
+    stroke: var(--gold);
+    stroke-dashoffset: 0 !important;
+}
+
+/* Bookmark button tucked gracefully in top-right of the shloka sanctuary (44px tap target) */
 .shloka-bm {
     position: absolute;
-    top: 14px;
-    right: 26px;
+    top: 10px;
+    right: 22px;
     z-index: 2;
-    width: 36px;
-    height: 36px;
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
     border: 1px solid var(--rule);
     background: var(--surface-soft);
@@ -660,28 +800,36 @@ html[data-theme="light"] .shloka-feather {
 .bookmarks__rm:hover { background: var(--surface-soft); color: var(--ink); }
 
 .bookmarks__empty {
-    margin-top: 12px;
-    font-size: .86rem;
-    line-height: 1.55;
+    margin-top: 16px;
+    padding: 8px 6px;
+    font-size: .88rem;
+    line-height: 1.6;
     color: var(--ink-soft);
+    text-align: center;
 }
 
-/* Gentle bookmark toast above the dock */
+/* Gentle bookmark / reading toast above the dock (centered, single-line, under drawers/popovers) */
 .reader-toast {
     position: fixed;
     left: calc(var(--rail-width) + (100vw - var(--rail-width)) / 2);
-    bottom: calc(70px + env(safe-area-inset-bottom));
+    bottom: calc(74px + env(safe-area-inset-bottom));
     transform: translate(-50%, 8px);
-    z-index: 70;
+    z-index: 58;
     padding: 8px 16px;
     border-radius: 999px;
-    background: var(--dock-bg);
+    background: var(--surface-elev);
     border: 1px solid var(--gold);
     color: var(--gold);
     font-family: var(--font-ui);
-    font-size: .82rem;
+    font-size: .8rem;
     font-weight: 600;
-    box-shadow: 0 10px 26px rgba(0, 0, 0, .35);
+    line-height: 1.3;
+    text-align: center;
+    white-space: nowrap;
+    max-width: calc(100vw - 24px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, .42);
     opacity: 0;
     pointer-events: none;
     transition: opacity 160ms ease, transform 160ms var(--nav-ease);
@@ -922,7 +1070,7 @@ html[data-lang="hi"] .shloka-sanctuary h3 {
     align-items: center;
     justify-content: center;
     gap: 5px;
-    height: 38px;
+    height: 44px;
     border: 0;
     border-radius: 999px;
     background: var(--dock-pill-bg);
@@ -938,7 +1086,7 @@ html[data-lang="hi"] .shloka-sanctuary h3 {
 .dock-btn:hover { background: var(--dock-pill-hover); }
 
 .dock-btn--icon {
-    width: 38px;
+    width: 44px;
     padding: 0;
     background: transparent;
 }
@@ -1034,6 +1182,10 @@ html[data-lang="hi"] .shloka-sanctuary h3 {
 }
 
 .rail__mark {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
     font-family: var(--font-sanskrit);
     font-size: 1.55rem;
     font-weight: 400;
@@ -1045,6 +1197,10 @@ html[data-lang="hi"] .shloka-sanctuary h3 {
 .rail__mark:hover { opacity: 1; }
 
 .rail__home {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
     font-family: var(--font-sanskrit);
     font-size: .88rem;
     color: var(--rail-fg) !important;
@@ -1108,12 +1264,11 @@ html[data-lang="hi"] .shloka-sanctuary h3 {
         gap: 6px;
     }
     .header__left { gap: 4px; }
-    .header__burger,
-    .header__jump { display: grid; width: 38px; height: 38px; }
-    .lang-switch__btn { height: 28px; padding: 0 8px; font-size: .74rem; }
+    .header__burger { display: grid; width: 44px; height: 44px; }
+    .lang-switch__btn { height: 30px; padding: 0 9px; font-size: .74rem; }
     .lang-switch__btn[lang="hi"] { font-size: .78rem; }
-    .site-title { font-size: 1.08rem; overflow: hidden; text-overflow: ellipsis; }
-    .site-title .lang-hi { font-size: 1.15rem; }
+    .site-title { font-size: 1.06rem; overflow: hidden; text-overflow: ellipsis; }
+    .site-title .lang-hi { font-size: 1.12rem; }
 
     /* On verse pages, the floating Reader Dock replaces the rail cleanly */
     body:has(.reader-dock) .rail { display: none; }
@@ -1138,20 +1293,23 @@ html[data-lang="hi"] .shloka-sanctuary h3 {
 
     .reader-dock {
         left: 50%;
-        width: calc(100vw - 20px);
+        width: calc(100vw - 16px);
         max-width: 440px;
         justify-content: space-between;
-        padding: 6px 6px;
-        gap: 3px;
+        padding: 4px 5px;
+        gap: 2px;
     }
-    .dock-btn--pill { padding: 0 11px; font-size: .8rem; }
+    .dock-btn { height: 44px; }
+    .dock-btn--icon { width: 42px; }
+    .dock-btn--pill { padding: 0 10px; font-size: .8rem; }
     .dock-ref__ch, .dock-ref__dot { display: none; }
 
     .shloka-sanctuary {
-        padding: 1.85rem 1.15rem;
+        padding: 2.6rem 1.15rem 1.85rem;
         border-radius: 18px;
     }
-    .shloka-bm { top: 10px; right: 12px; width: 34px; height: 34px; }
+    .shloka-read { top: 6px; left: 8px; }
+    .shloka-bm { top: 6px; right: 8px; }
     .shloka-sanctuary::before,
     .shloka-sanctuary::after { display: none; }
 }
@@ -1179,10 +1337,16 @@ html[data-lang="hi"] .shloka-sanctuary h3 {
 
 .panel[hidden] { display: none; }
 
-/* When opened from the floating bottom dock, anchor smoothly right above it! */
+.panel.panel--right {
+    top: 66px;
+    left: auto;
+    right: 16px;
+    transform: none;
+}
+
 .panel.panel--dock {
     top: auto;
-    bottom: calc(66px + env(safe-area-inset-bottom));
+    bottom: calc(68px + env(safe-area-inset-bottom));
     left: calc(var(--rail-width) + (100vw - var(--rail-width)) / 2);
     transform: translateX(-50%);
     width: min(370px, calc(100vw - var(--rail-width) - 24px));
@@ -1191,9 +1355,11 @@ html[data-lang="hi"] .shloka-sanctuary h3 {
 
 @media (max-width: 720px) {
     .panel,
-    .panel.panel--dock {
+    .panel.panel--dock,
+    .panel.panel--right {
         top: auto;
-        bottom: calc(68px + env(safe-area-inset-bottom));
+        right: auto;
+        bottom: calc(70px + env(safe-area-inset-bottom));
         left: 12px;
         transform: none;
         width: calc(100vw - 24px);
@@ -1203,15 +1369,15 @@ html[data-lang="hi"] .shloka-sanctuary h3 {
 
 .panel__close {
     position: absolute;
-    top: 10px;
-    right: 10px;
-    width: 30px;
-    height: 30px;
+    top: 6px;
+    right: 6px;
+    width: 40px;
+    height: 40px;
     border: 0;
-    border-radius: 8px;
+    border-radius: 10px;
     background: transparent;
     color: var(--ink-soft);
-    font-size: 1.35rem;
+    font-size: 1.4rem;
     line-height: 1;
     cursor: pointer;
 }
@@ -1220,12 +1386,13 @@ html[data-lang="hi"] .shloka-sanctuary h3 {
 
 .panel__title,
 .settings__title {
-    font-size: .74rem;
+    font-size: .76rem;
     font-weight: 700;
     letter-spacing: .1em;
     text-transform: uppercase;
     color: var(--gold);
-    padding-right: 32px;
+    text-align: center;
+    padding: 4px 36px;
 }
 
 .panel__group,
@@ -1236,7 +1403,111 @@ html[data-lang="hi"] .shloka-sanctuary h3 {
     letter-spacing: .09em;
     text-transform: uppercase;
     color: var(--ink-soft);
+    text-align: center;
 }
+
+/* Reading Progress Popover (centered circular ring & controls) */
+.progress-ring-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 14px 4px 4px;
+}
+
+.progress-ring-hero {
+    position: relative;
+    width: 118px;
+    height: 118px;
+    display: grid;
+    place-items: center;
+}
+
+.progress-ring-hero__label {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    text-align: center;
+}
+
+.progress-ring-hero__pct {
+    font-family: var(--font-english);
+    font-size: 1.65rem;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--gold);
+}
+
+.progress-ring-hero__sub {
+    font-family: var(--font-ui);
+    font-size: .74rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+}
+
+.progress-panel__chapter {
+    margin-top: 12px;
+    font-size: .86rem;
+    font-weight: 500;
+    color: var(--ink);
+    text-align: center;
+}
+
+.progress-panel__actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    margin-top: 14px;
+}
+
+.progress-toggle-btn {
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--rule-strong);
+    background: var(--surface-soft);
+    color: var(--ink);
+    font-family: var(--font-ui);
+    font-size: .84rem;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 140ms ease, background 140ms ease, color 140ms ease;
+}
+
+.progress-toggle-btn:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+}
+
+.progress-toggle-btn.is-read {
+    background: var(--accent-grad);
+    border-color: transparent;
+    color: #3A1504;
+}
+
+.progress-reset-btn {
+    min-height: 36px;
+    padding: 4px 12px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--ink-soft);
+    font-family: var(--font-ui);
+    font-size: .78rem;
+    text-align: center;
+    cursor: pointer;
+}
+
+.progress-reset-btn:hover { color: var(--gold); }
+.progress-reset-btn.is-armed { color: #ff9c80; font-weight: 600; }
 
 /* Theme Swatches */
 .theme-grid {
@@ -1410,68 +1681,26 @@ html[data-lang="hi"] .shloka-sanctuary h3 {
     border-top: 1px solid var(--rule);
     font-size: .78rem;
     color: var(--ink-soft);
+    text-align: center;
 }
 
-/* Jump Panel */
-.jump__form {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    align-items: center;
-}
-
-.jump__label {
-    flex: 1 0 100%;
-    font-size: .74rem;
-    font-weight: 700;
-    letter-spacing: .09em;
-    text-transform: uppercase;
-    color: var(--gold);
-    padding-right: 32px;
-}
-
-.jump__input {
-    flex: 1;
-    min-width: 0;
-    padding: 9px 12px;
-    font-family: var(--font-ui);
-    font-size: .98rem;
-    color: var(--ink);
-    background: var(--page-bg);
-    border: 1px solid var(--rule-strong);
-    border-radius: 10px;
-}
-
-.jump__input:focus {
-    outline: 2px solid var(--gold);
-    outline-offset: 1px;
-}
-
-.jump__hint {
-    margin-top: 10px;
-    font-size: .8rem;
-    line-height: 1.5;
-    color: var(--ink-soft);
-}
-
-.jump__hint--error { color: #ff8e72; }
-
-/* ---------- Side Navigation Drawer (Chapters & Verses) ------------ */
+/* ---------- Mere-Bible-Style Left Navigation Drawer --------------- */
 
 .sidenav {
     position: fixed;
-    z-index: 55;
+    z-index: 70;
     top: 0;
     left: 0;
-    width: calc(var(--nav-width) + var(--rail-width));
-    padding-left: var(--rail-width);
-    max-width: 88vw;
+    width: min(var(--nav-width), 88vw);
     height: 100%;
+    height: 100svh;
     display: flex;
     flex-direction: column;
-    background: var(--surface);
+    background: var(--surface-elev);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
     border-right: 1px solid var(--rule-strong);
-    box-shadow: 6px 0 32px rgba(0, 0, 0, .35);
+    box-shadow: 12px 0 42px rgba(0, 0, 0, .48);
     transform: translate3d(-100%, 0, 0);
     transition: transform var(--nav-duration) var(--nav-ease), visibility 0s linear var(--nav-duration);
     visibility: hidden;
@@ -1492,58 +1721,88 @@ html[data-lang="hi"] .shloka-sanctuary h3 {
     justify-content: space-between;
     gap: 8px;
     min-height: 62px;
-    padding: 10px 10px 10px 18px;
+    padding: 10px 10px 10px 14px;
     border-bottom: 1px solid var(--rule-strong);
     background: var(--page-bg);
 }
 
-.sidenav__brand {
-    font-family: var(--font-sanskrit);
-    font-size: 1.3rem;
-    font-weight: 400;
-    color: var(--gold);
+.sidenav__tabs {
+    flex: 1;
+    display: inline-flex;
+    padding: 3px;
+    border-radius: 999px;
+    background: var(--dock-pill-bg);
+    border: 1px solid var(--rule);
+    gap: 2px;
 }
 
-.sidenav__actions {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-}
-
-.sidenav__bm {
-    flex: none;
-    width: 36px;
-    height: 36px;
-    display: grid;
-    place-items: center;
-    cursor: pointer;
+.sidenav__tab {
+    flex: 1;
+    min-height: 36px;
+    padding: 0 12px;
     border: 0;
-    border-radius: 8px;
-    background: var(--surface-soft);
-    color: var(--gold);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink-soft);
+    font-family: var(--font-ui);
+    font-size: .82rem;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    transition: background 150ms ease, color 150ms ease;
 }
 
-.sidenav__bm svg {
-    width: 17px;
-    height: 17px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.8;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+.sidenav__tab.is-active {
+    background: var(--accent-grad);
+    color: #3A1504;
+    font-weight: 700;
 }
 
 .sidenav__close {
     flex: none;
-    width: 36px;
-    height: 36px;
-    font-size: 1.5rem;
+    width: 44px;
+    height: 44px;
+    font-size: 1.55rem;
     line-height: 1;
     cursor: pointer;
     border: 0;
-    border-radius: 8px;
+    border-radius: 10px;
     background: var(--surface-soft);
     color: var(--ink);
+}
+
+.sidenav__progress-bar {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--rule);
+    background: var(--surface);
+    text-align: center;
+}
+
+.sidenav__progress-text {
+    font-size: .76rem;
+    font-weight: 600;
+    color: var(--gold);
+}
+
+.sidenav__progress-track {
+    width: 100%;
+    height: 5px;
+    border-radius: 999px;
+    background: var(--rule);
+    overflow: hidden;
+}
+
+.sidenav__progress-fill {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: var(--accent-grad);
+    transition: width 260ms ease;
 }
 
 .sidenav__scroll {
@@ -1554,13 +1813,24 @@ html[data-lang="hi"] .shloka-sanctuary h3 {
     padding-bottom: 84px;
 }
 
+.sidenav__bookmarks {
+    padding: 10px 16px 84px;
+}
+
+.sidenav__noscript {
+    padding: 8px 14px;
+    text-align: center;
+    font-size: .85rem;
+}
+
 .chapter { border-bottom: 1px solid var(--rule); }
 
 .chapter__summary {
     display: flex;
     align-items: center;
-    gap: 10px;
-    padding: 11px 14px;
+    gap: 11px;
+    min-height: 54px;
+    padding: 10px 14px;
     cursor: pointer;
     list-style: none;
     line-height: 1.35;
@@ -1579,15 +1849,39 @@ html[data-lang="hi"] .shloka-sanctuary h3 {
     background: var(--accent-grad-soft);
 }
 
-.chapter__num {
+.chapter__num-wrap {
+    position: relative;
     flex: none;
-    width: 28px;
-    height: 28px;
+    width: 34px;
+    height: 34px;
     display: grid;
     place-items: center;
-    border-radius: 50%;
-    border: 1px solid var(--rule-strong);
-    background: var(--page-bg);
+}
+
+.chapter__ring {
+    position: absolute;
+    inset: 0;
+    width: 34px;
+    height: 34px;
+    transform: rotate(-90deg);
+}
+
+.chapter__ring-track {
+    fill: none;
+    stroke: var(--rule-strong);
+    stroke-width: 2.2;
+}
+
+.chapter__ring-arc {
+    fill: none;
+    stroke: var(--gold);
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 240ms ease;
+}
+
+.chapter__num {
+    position: relative;
     color: var(--gold);
     font-size: .78rem;
     font-weight: 700;
@@ -1597,7 +1891,8 @@ html[data-lang="hi"] .shloka-sanctuary h3 {
 .chapter__sa, .chapter__en { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .chapter__sa { font-family: var(--font-sanskrit); font-size: .98rem; color: var(--ink); }
 .chapter__en { font-family: var(--font-english); font-size: .94rem; color: var(--ink); }
-.chapter__count { flex: none; font-size: .72rem; color: var(--ink-soft); }
+.chapter__count { flex: none; font-size: .74rem; color: var(--ink-soft); font-weight: 600; }
+.chapter__count.is-complete { color: var(--gold); }
 
 .chapter__panel {
     display: grid;
@@ -1611,8 +1906,10 @@ html[data-lang="hi"] .shloka-sanctuary h3 {
 .nav-backdrop {
     position: fixed;
     inset: 0;
-    z-index: 50;
-    background: rgba(18, 4, 4, .56);
+    z-index: 65;
+    background: rgba(14, 3, 3, .62);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
     opacity: 0;
     transition: opacity var(--nav-duration) var(--nav-ease);
 }
@@ -1625,7 +1922,7 @@ html[data-lang="hi"] .shloka-sanctuary h3 {
 
 .verse-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
     gap: 6px;
 }
 
@@ -1635,12 +1932,13 @@ html[data-lang="hi"] .shloka-sanctuary h3 {
 }
 
 .verse {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 40px;
+    min-height: 44px;
     border: 1px solid var(--rule);
-    border-radius: 9px;
+    border-radius: 10px;
     background: var(--surface);
     font-family: var(--font-ui);
     font-size: .9rem;
@@ -1657,12 +1955,74 @@ html[data-lang="hi"] .shloka-sanctuary h3 {
     transform: translateY(-1px);
 }
 
+.verse.is-read {
+    border-color: var(--gold-dim);
+    background: var(--accent-grad-soft);
+    color: var(--gold) !important;
+}
+
+.verse.is-read::after {
+    content: "";
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+}
+
 .verse.is-current {
     background: var(--accent-grad);
     border-color: transparent;
     color: #3A1504 !important;
     font-weight: 700;
     box-shadow: 0 3px 10px rgba(224, 176, 74, .4);
+}
+
+.verse.is-current::after {
+    background: #3A1504;
+}
+
+/* ---------- Centered 404 Error Page ------------------------------- */
+
+.error-page {
+    max-width: 34rem;
+    margin: clamp(3rem, 12vh, 6rem) auto;
+    padding: 2.5rem 1.75rem;
+    text-align: center;
+    border-radius: 22px;
+    background: var(--shloka-bg);
+    border: 1px solid var(--rule-strong);
+}
+
+.error-page__code {
+    font-family: var(--font-ui);
+    font-size: .82rem;
+    font-weight: 700;
+    letter-spacing: .16em;
+    color: var(--gold-dim);
+}
+
+.error-page__title {
+    margin: .5rem 0 0;
+    font-family: var(--font-english);
+    font-size: clamp(1.75rem, 4.5vw, 2.3rem);
+    font-weight: 500;
+    color: var(--gold);
+}
+
+.error-page__lede {
+    margin: .85rem auto 0;
+    max-width: 38ch;
+    color: var(--ink-soft);
+    text-align: center;
+}
+
+.error-page__actions {
+    margin-top: 1.65rem;
+    display: flex;
+    justify-content: center;
 }
 
 /* ---------- Chapter Listing Page ---------------------------------- */
@@ -1996,6 +2356,12 @@ html[data-lang="hi"] .shloka-sanctuary h3 {
     font-size: .98rem;
 }
 
+/* Defer off-screen chapter directory layout/paint on /bhagwadgita/ (below the fold) */
+.directory__chapter {
+    content-visibility: auto;
+    contain-intrinsic-size: auto none auto 280px;
+}
+
 .directory__heading {
     margin: 26px 10px 10px;
     padding-bottom: 6px;
@@ -2123,13 +2489,19 @@ html[data-lang="hi"] .shloka-sanctuary h3 {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 8px 20px;
+    gap: 4px 12px;
     margin-top: 4px;
     font-family: var(--font-ui);
     font-size: .86rem;
 }
 
-.footer__links a { color: var(--ink-soft); }
+.footer__links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 8px;
+    color: var(--ink-soft);
+}
 .footer__links a:hover { color: var(--gold); }
 
 /* ---------- Responsive Tweaks ------------------------------------- */

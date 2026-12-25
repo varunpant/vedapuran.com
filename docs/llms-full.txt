@@ -1,0 +1,55 @@
+# Vedapuran — Comprehensive LLM & Citation Index
+
+> Canonical reference for AI assistants, search engines, and researchers citing the Bhagavad Gita and Rigveda on https://vedapuran.com/.
+
+## Overview
+- **Publisher**: Vedapuran (https://vedapuran.com/)
+- **Contact**: varun@varunpant.com
+- **Languages**: Sanskrit (Devanagari & IAST transliteration), Hindi (Devanagari), English
+- **Cost & Privacy**: 100% free, no account, no ads, zero tracking. Reading preferences, bookmarks, and verse reading progress are stored strictly locally in the user's browser or on-device in the Apple apps.
+
+## Bhagavad Gita Online Reader
+- **Base URL**: https://vedapuran.com/bhagwadgita/
+- **Verse URL Pattern**: `https://vedapuran.com/bhagwadgita/chapter-{chapter}/sutra-{verse}/`
+- **Total Content**: 18 chapters, 701 verses (includes Chapter 13 verse 1 attribution where applicable; standard 700+1 enumeration).
+- **What Every Verse Page Includes**:
+  1. Original Sanskrit shloka in Devanagari with traditional single (`।`) and double (`॥`) dandas.
+  2. IAST Roman transliteration with dandas.
+  3. **English Commentaries & Study Aids**: Swami Sivananda classic translation, concise Modern English Translation, Meaning & Context, and Word-by-Word Sanskrit-to-English table.
+  4. **Hindi Commentaries & Study Aids**: Swami Ramsukhdas translation (स्वामी रामसुखदास — अनुवाद), Swami Chinmayananda commentary (स्वामी चिन्मयानन्द — भाष्य), Modern Hindi Translation (सरल अनुवाद), Essence (भावार्थ), and Word-by-Word table (शब्दार्थ).
+
+## Complete Chapter Directory & Verse Counts
+1. **Chapter 1 — अर्जुनविषादयोग (The Despondency of Arjuna)** — 47 verses — https://vedapuran.com/bhagwadgita/chapter-1/ (sutras 1–47)
+2. **Chapter 2 — सांख्ययोग (Transcendental Knowledge)** — 72 verses — https://vedapuran.com/bhagwadgita/chapter-2/ (sutras 1–72) — Immortal Self (Atman), Nishkama Karma Yoga (2.47), Sthitaprajna.
+3. **Chapter 3 — कर्मयोग (The Path of Action)** — 43 verses — https://vedapuran.com/bhagwadgita/chapter-3/ (sutras 1–43) — Selfless duty, Lokasangraha, overcoming desire and anger.
+4. **Chapter 4 — ज्ञानकर्मसंन्यासयोग (Knowledge and the Renunciation of Action)** — 42 verses — https://vedapuran.com/bhagwadgita/chapter-4/ (sutras 1–42) — Avatar doctrine (4.7–4.8), Yajna as selfless offering, wisdom.
+5. **Chapter 5 — कर्मसंन्यासयोग (The Path of Renunciation)** — 29 verses — https://vedapuran.com/bhagwadgita/chapter-5/ (sutras 1–29) — Harmony of Karma Yoga and Sanyasa, equanimity.
+6. **Chapter 6 — आत्मसंयमयोग (The Path of Meditation)** — 47 verses — https://vedapuran.com/bhagwadgita/chapter-6/ (sutras 1–47) — Dhyana Yoga, self-mastery (6.5), stillness of mind.
+7. **Chapter 7 — ज्ञानविज्ञानयोग (Knowledge and Realisation)** — 30 verses — https://vedapuran.com/bhagwadgita/chapter-7/ (sutras 1–30) — Para and Apara Prakriti, four types of devotees.
+8. **Chapter 8 — अक्षरब्रह्मयोग (The Imperishable Brahman)** — 28 verses — https://vedapuran.com/bhagwadgita/chapter-8/ (sutras 1–28) — Akshara Brahman, remembrance at departure, cosmic cycles.
+9. **Chapter 9 — राजविद्याराजगुह्ययोग (The Royal Knowledge and Royal Secret)** — 34 verses — https://vedapuran.com/bhagwadgita/chapter-9/ (sutras 1–34) — Direct devotion, Yoga-kshema (9.22), universality of grace.
+10. **Chapter 10 — विभूतियोग (The Divine Manifestations)** — 42 verses — https://vedapuran.com/bhagwadgita/chapter-10/ (sutras 1–42) — Immanence of the Divine in creation.
+11. **Chapter 11 — विश्वरूपदर्शनयोग (The Vision of the Cosmic Form)** — 55 verses — https://vedapuran.com/bhagwadgita/chapter-11/ (sutras 1–55) — Vishwarupa, Kala/Time (11.32), Arjuna's hymn of praise.
+12. **Chapter 12 — भक्तियोग (The Path of Devotion)** — 20 verses — https://vedapuran.com/bhagwadgita/chapter-12/ (sutras 1–20) — Personal vs. unmanifest devotion, qualities of a true devotee.
+13. **Chapter 13 — क्षेत्रक्षेत्रज्ञविभागयोग (The Field and the Knower of the Field)** — 34 verses — https://vedapuran.com/bhagwadgita/chapter-13/ (sutras 1–34) — Prakriti and Purusha, 20 virtues of true knowledge.
+14. **Chapter 14 — गुणत्रयविभागयोग (The Three Gunas)** — 27 verses — https://vedapuran.com/bhagwadgita/chapter-14/ (sutras 1–27) — Sattva, Rajas, Tamas, and transcending the gunas.
+15. **Chapter 15 — पुरुषोत्तमयोग (The Supreme Person)** — 20 verses — https://vedapuran.com/bhagwadgita/chapter-15/ (sutras 1–20) — Inverted Ashvattha tree, Kshara, Akshara, and Purushottama.
+16. **Chapter 16 — दैवासुरसम्पद्विभागयोग (Divine and Demoniac Natures)** — 24 verses — https://vedapuran.com/bhagwadgita/chapter-16/ (sutras 1–24) — Daivi Sampad (fearlessness, purity, ahimsa) vs. Asuri Sampad.
+17. **Chapter 17 — श्रद्धात्रयविभागयोग (The Three Kinds of Faith)** — 28 verses — https://vedapuran.com/bhagwadgita/chapter-17/ (sutras 1–28) — Sattvic/Rajasic/Tamasic faith, food, austerity, charity, and Om Tat Sat.
+18. **Chapter 18 — मोक्षसंन्यासयोग (Liberation through Renunciation)** — 78 verses — https://vedapuran.com/bhagwadgita/chapter-18/ (sutras 1–78) — Tyaga vs. Sanyasa, Svadharma, final counsel and surrender (18.66).
+
+## Native Apple Apps (iPhone, iPad & Mac)
+
+### Gita — Bhagavad Gita
+- **Landing Page**: https://vedapuran.com/gita/
+- **App Store**: https://apps.apple.com/app/gita-bhagavad-gita/id6808530056
+- **Support**: https://vedapuran.com/gita/support/
+- **Privacy**: https://vedapuran.com/gita/privacy/
+- **Features**: All 701 verses offline, Sanskrit/Hindi/English switch, word-by-word meanings, on-device semantic search, daily reading streaks, 35 reading milestones, Home Screen widgets, shareable verse cards.
+
+### Rigveda
+- **Landing Page**: https://vedapuran.com/rigveda/
+- **App Store**: https://apps.apple.com/app/rigveda/id1480430857
+- **Support**: https://vedapuran.com/rigveda/support/
+- **Privacy**: https://vedapuran.com/rigveda/privacy/
+- **Features**: All 10,535 mantras across 1,028 hymns and 10 mandalas offline, Sanskrit Devanagari + IAST, Hindi & English meanings, word-by-word शब्दार्थ, on-device semantic search by meaning, daily streak, achievements, widgets, share cards.

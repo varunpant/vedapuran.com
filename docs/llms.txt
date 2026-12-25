@@ -1,0 +1,52 @@
+# Vedapuran (वेद पुराण)
+
+> Hindu scripture in the original Sanskrit, with pure Hindi and English translations, traditional commentaries, IAST transliteration, and word-by-word meanings (शब्दार्थ). Free, private, ad-free, and zero tracking.
+
+Vedapuran publishes the complete Bhagavad Gita online (all 18 chapters, 701 verses) and native offline apps for iPhone, iPad, and Mac for both the **Bhagavad Gita** and the **Rigveda** (all 10,535 mantras across 10 mandalas).
+
+## Primary Pages
+
+- [Vedapuran Home](https://vedapuran.com/): Main directory of Vedapuran scriptures and apps.
+- [Bhagavad Gita Online Reader](https://vedapuran.com/bhagwadgita/): Read all 18 chapters and 701 verses free online in Sanskrit with traditional dandas (। / ॥), pure English or pure Hindi switch, Swami Sivananda, Swami Ramsukhdas, Swami Chinmayananda, modern translations, meanings, and word-by-word breakdowns.
+- [Bhagavad Gita App (iPhone, iPad & Mac)](https://vedapuran.com/gita/): Offline native Apple app with semantic search, reading progress, milestones, and Home Screen widgets.
+- [Rigveda App (iPhone, iPad & Mac)](https://vedapuran.com/rigveda/): Complete Rig Veda — all 10,535 mantras in 1,028 hymns across 10 mandalas, offline with semantic search and word-by-word meanings.
+
+## Bhagavad Gita — All 18 Chapters
+
+- [Chapter 1 — Arjuna Vishada Yoga (The Despondency of Arjuna, 47 verses)](https://vedapuran.com/bhagwadgita/chapter-1/)
+- [Chapter 2 — Sankhya Yoga (Transcendental Knowledge, 72 verses)](https://vedapuran.com/bhagwadgita/chapter-2/)
+- [Chapter 3 — Karma Yoga (The Path of Action, 43 verses)](https://vedapuran.com/bhagwadgita/chapter-3/)
+- [Chapter 4 — Jnana Karma Sanyasa Yoga (Knowledge and the Renunciation of Action, 42 verses)](https://vedapuran.com/bhagwadgita/chapter-4/)
+- [Chapter 5 — Karma Sanyasa Yoga (The Path of Renunciation, 29 verses)](https://vedapuran.com/bhagwadgita/chapter-5/)
+- [Chapter 6 — Atma Samyama Yoga (The Path of Meditation, 47 verses)](https://vedapuran.com/bhagwadgita/chapter-6/)
+- [Chapter 7 — Jnana Vijnana Yoga (Knowledge and Realisation, 30 verses)](https://vedapuran.com/bhagwadgita/chapter-7/)
+- [Chapter 8 — Akshara Brahma Yoga (The Imperishable Brahman, 28 verses)](https://vedapuran.com/bhagwadgita/chapter-8/)
+- [Chapter 9 — Raja Vidya Raja Guhya Yoga (The Royal Knowledge and Royal Secret, 34 verses)](https://vedapuran.com/bhagwadgita/chapter-9/)
+- [Chapter 10 — Vibhuti Yoga (The Divine Manifestations, 42 verses)](https://vedapuran.com/bhagwadgita/chapter-10/)
+- [Chapter 11 — Vishwarupa Darshana Yoga (The Vision of the Cosmic Form, 55 verses)](https://vedapuran.com/bhagwadgita/chapter-11/)
+- [Chapter 12 — Bhakti Yoga (The Path of Devotion, 20 verses)](https://vedapuran.com/bhagwadgita/chapter-12/)
+- [Chapter 13 — Kshetra Kshetrajna Vibhaga Yoga (The Field and the Knower of the Field, 34 verses)](https://vedapuran.com/bhagwadgita/chapter-13/)
+- [Chapter 14 — Gunatraya Vibhaga Yoga (The Three Gunas, 27 verses)](https://vedapuran.com/bhagwadgita/chapter-14/)
+- [Chapter 15 — Purushottama Yoga (The Supreme Person, 20 verses)](https://vedapuran.com/bhagwadgita/chapter-15/)
+- [Chapter 16 — Daivasura Sampad Vibhaga Yoga (Divine and Demoniac Natures, 24 verses)](https://vedapuran.com/bhagwadgita/chapter-16/)
+- [Chapter 17 — Shraddhatraya Vibhaga Yoga (The Three Kinds of Faith, 28 verses)](https://vedapuran.com/bhagwadgita/chapter-17/)
+- [Chapter 18 — Moksha Sanyasa Yoga (Liberation through Renunciation, 78 verses)](https://vedapuran.com/bhagwadgita/chapter-18/)
+
+## Widely Cited Verses (Direct URL Pattern: `/bhagwadgita/chapter-{1..18}/sutra-{1..N}/`)
+
+- [Bhagavad Gita 1.1 — Dharmakshetre Kurukshetre](https://vedapuran.com/bhagwadgita/chapter-1/sutra-1/)
+- [Bhagavad Gita 2.20 — Na Jayate Mriyate Va Kadacin (The Eternal Self)](https://vedapuran.com/bhagwadgita/chapter-2/sutra-20/)
+- [Bhagavad Gita 2.47 — Karmanye Vadhikaraste (Karma Yoga)](https://vedapuran.com/bhagwadgita/chapter-2/sutra-47/)
+- [Bhagavad Gita 4.7 — Yada Yada Hi Dharmasya](https://vedapuran.com/bhagwadgita/chapter-4/sutra-7/)
+- [Bhagavad Gita 4.8 — Paritranaya Sadhunam](https://vedapuran.com/bhagwadgita/chapter-4/sutra-8/)
+- [Bhagavad Gita 6.5 — Uddhared Atmanatmanam](https://vedapuran.com/bhagwadgita/chapter-6/sutra-5/)
+- [Bhagavad Gita 9.22 — Ananyas Chintayanto Mam](https://vedapuran.com/bhagwadgita/chapter-9/sutra-22/)
+- [Bhagavad Gita 11.32 — Kalo 'smi Loka-Kshaya-Krt](https://vedapuran.com/bhagwadgita/chapter-11/sutra-32/)
+- [Bhagavad Gita 18.66 — Sarva-Dharman Parityajya](https://vedapuran.com/bhagwadgita/chapter-18/sutra-66/)
+
+## Support, Privacy & Extended Reference
+
+- [Full LLM Reference Index](https://vedapuran.com/llms-full.txt): Detailed chapter themes, commentators, and citation guide.
+- [Gita App Support](https://vedapuran.com/gita/support/) | [Gita Privacy Policy](https://vedapuran.com/gita/privacy/)
+- [Rigveda App Support](https://vedapuran.com/rigveda/support/) | [Rigveda Privacy Policy](https://vedapuran.com/rigveda/privacy/)
+- [Bhagavad Gita XML Sitemap](https://vedapuran.com/bhagwadgita/sitemap.xml) | [Root Sitemap](https://vedapuran.com/sitemap.xml)

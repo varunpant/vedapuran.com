@@ -1,7 +1,41 @@
-# www.robotstxt.org/
+# Vedapuran — Hindu Scripture in Original Sanskrit, Hindi, and English
+# Search engines and AI/LLM crawlers are welcome to index and cite all content.
+# LLM Discovery: https://vedapuran.com/llms.txt
+# Full LLM Index: https://vedapuran.com/llms-full.txt
 
-# Allow crawling of all content
 User-agent: *
-Disallow:
+Allow: /
 
+# Major AI / LLM Search & Citation Crawlers
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+Sitemap: https://vedapuran.com/sitemap.xml
 Sitemap: https://vedapuran.com/bhagwadgita/sitemap.xml

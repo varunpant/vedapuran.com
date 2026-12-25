@@ -1,56 +1,66 @@
 {{/*
-  Side navigation.
-
-  Rendered via partialCached with no variant, so this whole tree is built ONCE
-  per site build and reused across all 700 pages. That means it must not depend
-  on the current page — the "you are here" highlight is applied at runtime by
-  js/main.js from the URL, not baked in here.
-
-  Chapters are assembled with `where` over an explicit 1..18 range from
-  data/chapters.toml. Do NOT switch this back to GroupByParam: that function
-  only groups string params, and the front matter stores `chapter` as an int,
-  so it silently returns zero groups.
+  Mere-Bible-style slide-in left navigation drawer with Chapters & Bookmarks tabs.
+  Rendered via partialCached ONCE per build. Only the 18 chapter headers are baked
+  into HTML; verse chips (701 total) are generated on demand when a chapter opens,
+  saving ~98 KB HTML and ~1,080 DOM nodes on every single page.
 */}}
-<nav id="sidenav" class="sidenav" aria-label="All chapters and verses">
+<aside id="sidenav" class="sidenav" role="dialog" aria-modal="true" aria-label="Chapters, verses and bookmarks" aria-hidden="true">
 	<div class="sidenav__head">
-		<span class="sidenav__brand">
-			<span class="lang-hi" lang="sa">भगवद्गीता</span>
-			<span class="lang-en">Bhagavad Gita</span>
-		</span>
-		<div class="sidenav__actions">
-			<button type="button" class="sidenav__bm" data-bookmarks-toggle aria-controls="bookmarks" aria-expanded="false" aria-label="Saved bookmarks" title="Saved bookmarks">
-				<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12a1 1 0 0 1 1 1v15l-7-4.5L5 20V5a1 1 0 0 1 1-1z"/></svg>
+		<div class="sidenav__tabs" role="tablist" aria-label="Navigation sections">
+			<button type="button" class="sidenav__tab is-active" role="tab" aria-selected="true" data-nav-tab="chapters">
+				<span class="lang-en">Chapters</span>
+				<span class="lang-hi" lang="hi">अध्याय</span>
 			</button>
-			<button type="button" class="sidenav__close" data-nav-close aria-label="Close navigation">&times;</button>
+			<button type="button" class="sidenav__tab" role="tab" aria-selected="false" data-nav-tab="bookmarks">
+				<span class="lang-en">Bookmarks</span>
+				<span class="lang-hi" lang="hi">बुकमार्क</span>
+			</button>
 		</div>
+		<button type="button" class="sidenav__close" data-nav-close aria-label="Close navigation">&times;</button>
 	</div>
 
-	<div class="sidenav__scroll">
+	<div class="sidenav__progress-bar" data-nav-progress-summary>
+		<span class="sidenav__progress-text" data-nav-progress-text>0 / 701 read</span>
+		<span class="sidenav__progress-track" aria-hidden="true"><span class="sidenav__progress-fill" data-nav-progress-fill style="width:0%"></span></span>
+	</div>
+
+	<div class="sidenav__scroll" data-nav-panel="chapters" role="tabpanel">
 		{{ range $n := seq 18 }}
-			{{ $verses := sort (where site.RegularPages "Params.chapter" $n) "Params.sutra" }}
+			{{ $verses := where site.RegularPages "Params.chapter" $n }}
 			{{ $meta := index hugo.Data.chapters (string $n) }}
 			{{ with $verses }}
-			<details class="chapter" data-chapter="{{ $n }}">
+			<details class="chapter" data-chapter="{{ $n }}" data-total="{{ len . }}">
 				<summary class="chapter__summary">
-					<span class="chapter__num">{{ $n }}</span>
+					<span class="chapter__num-wrap">
+						<svg class="chapter__ring" viewBox="0 0 36 36" aria-hidden="true">
+							<circle class="chapter__ring-track" cx="18" cy="18" r="15.5"/>
+							<circle class="chapter__ring-arc" data-ch-ring="{{ $n }}" cx="18" cy="18" r="15.5" stroke-dasharray="97.39" stroke-dashoffset="97.39"/>
+						</svg>
+						<span class="chapter__num">{{ $n }}</span>
+					</span>
 					<span class="chapter__names">
 						<span class="chapter__sa lang-hi" lang="sa">{{ with $meta }}{{ .sa }}{{ end }}</span>
 						<span class="chapter__en lang-en">{{ with $meta }}{{ .en }}{{ end }}</span>
 					</span>
-					<span class="chapter__count">{{ len . }}</span>
+					<span class="chapter__count" data-ch-count="{{ $n }}">{{ len . }}</span>
 				</summary>
 				<div class="chapter__panel">
-					<div class="verse-grid">
-						{{ range . }}
-						<a class="verse" href="{{ .RelPermalink }}"
-						   data-chapter="{{ $n }}" data-sutra="{{ .Params.sutra }}"
-						   title="Verse {{ $n }}.{{ .Params.sutra }}">{{ .Params.sutra }}</a>
-						{{ end }}
-					</div>
+					<div class="verse-grid" data-verse-grid="{{ $n }}" data-count="{{ len . }}"></div>
+					<noscript>
+						<p class="sidenav__noscript"><a href="{{ printf "chapter-%d/" $n | relURL }}">Chapter {{ $n }} ({{ len . }} verses)</a></p>
+					</noscript>
 				</div>
 			</details>
 			{{ end }}
 		{{ end }}
 	</div>
-</nav>
+
+	<div class="sidenav__scroll sidenav__bookmarks" data-nav-panel="bookmarks" role="tabpanel" hidden>
+		<ul class="bookmarks__list" data-drawer-bookmarks-list></ul>
+		<p class="bookmarks__empty" data-drawer-bookmarks-empty>
+			<span class="lang-en">No saved verses yet. Tap the bookmark ribbon on any verse to keep it here.</span>
+			<span class="lang-hi" lang="hi">अभी कोई श्लोक सहेजा नहीं गया है। किसी भी श्लोक पर बुकमार्क आइकन दबाएँ।</span>
+		</p>
+	</div>
+</aside>
 <div class="nav-backdrop" data-nav-close hidden></div>

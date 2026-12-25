@@ -34,8 +34,9 @@
 {{ $feather := partial "peacock-feather.html" . }}
 {{ $content := .Content }}
 {{ $shlokaPattern := `(?s)(<h3[^>]*>मूल श्लोक\s*:?</h3>\s*<pre class="verse-lines"><code>.*?</code></pre>)` }}
+{{ $readBtn := printf `<button type="button" class="shloka-read" data-read-current data-read-ch="%d" data-read-su="%d" aria-pressed="false" aria-label="Reading progress for verse %d.%d" title="Marks read automatically in 5s"><svg class="shloka-read__svg" viewBox="0 0 36 36" aria-hidden="true"><circle class="ring-svg__track" cx="18" cy="18" r="14"/><circle class="ring-svg__arc" data-verse-ring-arc cx="18" cy="18" r="14" stroke-dasharray="87.96" stroke-dashoffset="87.96"/><path class="shloka-read__check" d="M12.5 18.5l3.7 3.7 7.3-7.6"/></svg></button>` $ch $su $ch $su }}
 {{ $bmBtn := printf `<button type="button" class="shloka-bm" data-bookmark-current data-bm-ch="%d" data-bm-su="%d" data-bm-ch-sa="%s" data-bm-ch-en="%s" aria-pressed="false" aria-label="Bookmark verse %d.%d" title="Bookmark verse %d.%d"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12a1 1 0 0 1 1 1v15l-7-4.5L5 20V5a1 1 0 0 1 1-1z"/></svg></button>` $ch $su (cond (ne $meta nil) $meta.sa "") (cond (ne $meta nil) $meta.en "") $ch $su $ch $su }}
-{{ $replacement := printf `<section class="shloka-sanctuary" aria-label="Sanskrit shloka">%s%s<div class="shloka-sanctuary__body">$1</div></section>` $feather $bmBtn }}
+{{ $replacement := printf `<section class="shloka-sanctuary" aria-label="Sanskrit shloka">%s%s%s<div class="shloka-sanctuary__body">$1</div></section>` $feather $readBtn $bmBtn }}
 {{ $rendered := replaceRE $shlokaPattern $replacement $content | safeHTML }}
 
 {{/* Convert Arabic numerals to Devanagari digits for pure Hindi display */}}
@@ -72,6 +73,10 @@
       </h1>
     </header>
 
+    <h2 class="sr-only">
+      <span class="lang-en">Sanskrit Shloka and Commentaries</span>
+      <span class="lang-hi" lang="hi">मूल श्लोक एवं व्याख्या</span>
+    </h2>
     <div class="verse-body">
       {{ $rendered }}
     </div>

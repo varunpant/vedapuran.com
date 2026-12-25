@@ -3,8 +3,8 @@
 	<div class="hero__halo hero__halo--outer" aria-hidden="true"></div>
 	<div class="hero__halo hero__halo--inner" aria-hidden="true"></div>
 	<div class="hero__ratha" aria-hidden="true">
-		<img class="hero__ratha-img hero__ratha-img--shadow" src="{{ "chariot-shadow.webp" | relURL }}" alt="" width="1100" height="570" decoding="async">
-		<img class="hero__ratha-img hero__ratha-img--gold" src="{{ "chariot-gold.webp" | relURL }}" alt="" width="1100" height="570" decoding="async">
+		<img class="hero__ratha-img hero__ratha-img--shadow" src="{{ "chariot-shadow.webp" | relURL }}" alt="" width="1100" height="570" fetchpriority="low" decoding="async">
+		<img class="hero__ratha-img hero__ratha-img--gold" src="{{ "chariot-gold.webp" | relURL }}" alt="" width="1100" height="570" fetchpriority="high" decoding="async">
 	</div>
 	<div class="hero__inner">
 		<p class="hero__pill">Sanskrit &middot; Hindi &middot; English</p>
@@ -78,9 +78,9 @@
 			<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M16.2 7.8l-2.3 6.1-6.1 2.3 2.3-6.1 6.1-2.3z"/></svg>
 		</span>
 		<div>
-			<h3>Every chapter, one tap away</h3>
-			<p>Browse all 18 chapters below, jump straight to any verse number like <b>2.47</b>
-			from the side rail, or step through verse by verse with keyboard arrows.</p>
+			<h3>Progress saved as you read</h3>
+			<p>Spend 5 seconds with any verse and it marks itself as read automatically &mdash;
+			with a live circular progress ring, chapter rings in the drawer, and keyboard or swipe navigation.</p>
 		</div>
 	</div>
 </section>
@@ -108,7 +108,7 @@
 			</h3>
 			<div class="verse-grid verse-grid--page">
 				{{ range . }}
-					<a class="verse" href="{{ .RelPermalink }}" title="Verse {{ $n }}.{{ .Params.sutra }}">{{ .Params.sutra }}</a>
+					<a class="verse" href="{{ .RelPermalink }}" data-verse-key="{{ $n }}.{{ .Params.sutra }}" title="Verse {{ $n }}.{{ .Params.sutra }}">{{ .Params.sutra }}</a>
 				{{ end }}
 			</div>
 		</section>

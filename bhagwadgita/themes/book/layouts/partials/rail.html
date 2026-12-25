@@ -16,9 +16,13 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12a1 1 0 0 1 1 1v15l-7-4.5L5 20V5a1 1 0 0 1 1-1z"/></svg>
     </button>
 
-    <button type="button" class="rail__btn" data-jump-toggle
-            aria-controls="jump" aria-expanded="false" aria-label="Go to a verse" title="Go to verse (g)">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+    <button type="button" class="rail__btn" data-progress-toggle
+            aria-controls="progress" aria-expanded="false" aria-label="Reading progress" title="Reading progress">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="8.5" opacity=".32"/>
+        <path d="M12 3.5A8.5 8.5 0 0 1 20.5 12" stroke-width="2.1"/>
+        <path d="M9.2 12.4l2 2 3.8-4.2" stroke-width="1.8"/>
+      </svg>
     </button>
 
     <button type="button" class="rail__btn" data-appearance-toggle
@@ -37,6 +41,44 @@
 
   <a class="rail__home" href="https://vedapuran.com/" aria-label="Vedapuran hub" title="Vedapuran">वेद</a>
 </nav>
+
+{{/* Reading Progress Popover (circular progress ring + chapter stats + manual read toggle) */}}
+<div class="panel progress-panel" id="progress" hidden>
+  <button type="button" class="panel__close" data-close-panel="progress"
+          aria-label="Close">&times;</button>
+  <p class="panel__title">
+    <span class="lang-en">Reading progress</span>
+    <span class="lang-hi" lang="hi">पठन प्रगति</span>
+  </p>
+
+  <div class="progress-ring-card">
+    <div class="progress-ring-hero">
+      <svg class="ring-svg ring-svg--lg" viewBox="0 0 120 120" aria-hidden="true">
+        <circle class="ring-svg__track" cx="60" cy="60" r="50"/>
+        <circle class="ring-svg__arc" data-panel-ring-arc cx="60" cy="60" r="50" stroke-dasharray="314.16" stroke-dashoffset="314.16"/>
+      </svg>
+      <div class="progress-ring-hero__label">
+        <span class="progress-ring-hero__pct" data-panel-ring-pct>0%</span>
+        <span class="progress-ring-hero__sub" data-panel-ring-count>0 / 701</span>
+      </div>
+    </div>
+
+    <p class="progress-panel__chapter" data-panel-chapter hidden></p>
+
+    <div class="progress-panel__actions">
+      <button type="button" class="progress-toggle-btn" data-toggle-current-read hidden></button>
+      <button type="button" class="progress-reset-btn" data-reset-progress hidden>
+        <span class="lang-en">Reset progress</span>
+        <span class="lang-hi" lang="hi">प्रगति रीसेट करें</span>
+      </button>
+    </div>
+  </div>
+
+  <p class="settings__note">
+    <span class="lang-en">Verses automatically mark as read after 5 seconds. Saved locally in this browser.</span>
+    <span class="lang-hi" lang="hi">५ सेकंड पढ़ने पर श्लोक स्वतः पढ़ा हुआ चिह्नित हो जाता है। यह इसी ब्राउज़र में सहेजा जाता है।</span>
+  </p>
+</div>
 
 {{/* Appearance & Typography popover (Mere Bible Aa control) */}}
 <div class="panel appearance" id="appearance" hidden>
@@ -132,27 +174,5 @@
   <p class="settings__note">
     <span class="lang-en">Saved locally in this browser.</span>
     <span class="lang-hi" lang="hi">यह इसी ब्राउज़र में सहेजा जाता है।</span>
-  </p>
-</div>
-
-{{/* Jump to any verse */}}
-<div class="panel jump" id="jump" hidden>
-  <button type="button" class="panel__close" data-close-panel="jump"
-          aria-label="Close">&times;</button>
-  <form class="jump__form" data-jump-form>
-    <label class="jump__label" for="jump-input">
-      <span class="lang-en">Go to verse</span>
-      <span class="lang-hi" lang="hi">श्लोक पर जाएँ</span>
-    </label>
-    <input class="jump__input" id="jump-input" type="text" inputmode="decimal"
-           placeholder="2.47" autocomplete="off" spellcheck="false">
-    <button class="btn btn--primary" type="submit">
-      <span class="lang-en">Open</span>
-      <span class="lang-hi" lang="hi">खोलें</span>
-    </button>
-  </form>
-  <p class="jump__hint" data-jump-hint>
-    <span class="lang-en">Enter chapter and verse, like <b>2.47</b> or <b>18 66</b>.</span>
-    <span class="lang-hi" lang="hi">अध्याय और श्लोक संख्या लिखें, जैसे <b>2.47</b> या <b>18 66</b>।</span>
   </p>
 </div>
