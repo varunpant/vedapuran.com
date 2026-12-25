@@ -284,7 +284,8 @@ html[data-lang="hi"] [data-section-lang="en"] {
 
 /* Top-left Hindi / English language toggle pill */
 .lang-switch {
-    display: inline-flex;
+    display: inline-grid;
+    grid-template-columns: 1fr 1fr;
     align-items: center;
     padding: 3px;
     border-radius: 999px;
@@ -300,15 +301,15 @@ html[data-lang="hi"] [data-section-lang="en"] {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: 34px;
+    min-width: 38px;
     height: 30px;
-    padding: 0 10px;
+    padding: 3px 9px 0;
     border: 0;
     border-radius: 999px;
     background: transparent;
     color: var(--ink-soft);
     font-family: var(--font-ui);
-    font-size: .78rem;
+    font-size: .8rem;
     font-weight: 600;
     line-height: 1;
     cursor: pointer;
@@ -318,8 +319,9 @@ html[data-lang="hi"] [data-section-lang="en"] {
 
 .lang-switch__btn[lang="hi"] {
     font-family: var(--font-hindi);
-    font-size: .9rem;
+    font-size: 1.06rem;
     font-weight: 600;
+    padding-top: 6px;
 }
 
 .lang-switch__btn:hover {
@@ -1296,8 +1298,7 @@ html[data-lang="hi"] .shloka-sanctuary h3 {
     }
     .header__left { gap: 4px; }
     .header__burger { display: grid; width: 44px; height: 44px; }
-    .lang-switch__btn { min-width: 32px; height: 30px; padding: 0 8px; font-size: .74rem; }
-    .lang-switch__btn[lang="hi"] { font-size: .86rem; }
+    .lang-switch__btn { min-width: 34px; height: 30px; padding-inline: 7px; }
     .site-title { font-size: 1.06rem; overflow: hidden; text-overflow: ellipsis; }
     .site-title .lang-hi { font-size: 1.12rem; }
 
