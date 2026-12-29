@@ -70,7 +70,7 @@
         "name" "Is the Bhagavad Gita reader on Vedapuran free and private?"
         "acceptedAnswer" (dict
           "@type" "Answer"
-          "text" "Yes. Both the web reader at vedapuran.com/bhagwadgita/ and the native iPhone, iPad, and Mac app are completely free with no ads, no sign-in, and zero tracking. Bookmarks and verse reading progress stay strictly on your own device.")))
+          "text" "Yes. Both the web reader at vedapuran.com/bhagwadgita/ and the native iPhone, iPad, and Mac app are completely free with no ads and no sign-in. The app has no tracking, and the website counts visits with Google Analytics only if you accept. Bookmarks and verse reading progress stay strictly on your own device.")))
   | jsonify (dict "indent" "  ") | safeJS }}
 </script>
 {{ else if and $p.Params.chapter $p.Params.sutra }}

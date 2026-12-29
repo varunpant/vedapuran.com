@@ -1,52 +1,54 @@
 # Vedapuran (वेद पुराण)
 
-> Hindu scripture in the original Sanskrit, with pure Hindi and English translations, traditional commentaries, IAST transliteration, and word-by-word meanings (शब्दार्थ). Free, private, ad-free, and zero tracking.
+> Vedapuran publishes Hindu scripture in original Sanskrit with Hindi and English translations, traditional commentaries, IAST transliteration, and word-by-word meanings (शब्दार्थ). It offers two native offline Apple apps—**Rigveda** and **Gita (Bhagavad Gita)** for iPhone, iPad, iPhone Duo, and Mac—plus a free, full-featured **Bhagavad Gita Web Reader** at vedapuran.com/bhagwadgita/. Every product is ad-free and requires no account. The apps use zero tracking. Visits to the website are counted with Google Analytics only if the visitor accepts.
 
-Vedapuran publishes the complete Bhagavad Gita online (all 18 chapters, 701 verses) and native offline apps for iPhone, iPad, and Mac for both the **Bhagavad Gita** and the **Rigveda** (all 10,535 mantras across 10 mandalas).
+**What Vedapuran offers:**
+
+- **Rigveda App (iPhone, iPad, iPhone Duo & Mac — iOS 17+ / macOS 14+)**:
+  - **Complete offline text**: All **10,535 mantras across 1,028 hymns (suktas) and 10 mandalas** bundled in an offline SQLite database (`enriched_rigveda.db`) with zero network calls, no sign-in, and no ads.
+  - **One-switch Sanskrit/Hindi & English/IAST reading**: A single toggle converts the entire reading surface—mantra, meanings, headings, UI labels, counts, and numerals (Devanagari digits `१, २, ३`)—between Devanagari with Vedic svara accents + Hindi meanings and IAST pronunciation + English meanings, plus word-by-word शब्दार्थ, deity (devta), sage (rishi), and significance metadata. Optional traditional danda endings (`।` / `॥१॥`).
+  - **Offline semantic search (Core ML + Accelerate)**: Search by theme, deity, sage, plain-language meaning, or reference (e.g. `1.1.1`, `3.62.10`) completely offline via an embedded **AllMiniLM-L6-v2** Core ML model (`384`-dim embeddings) and Accelerate vDSP cosine similarity over all 10,535 mantras, with an in-search Sanskrit/English toggle.
+  - **Reading experience & adaptive layouts**: One calm mantra per page with swipe, chevrons, or Mac arrow keys; **two-page open-book spread** on unfolded iPhone Duo (and optional landscape phones) pairing mantra & meaning on the left with word-by-word on the right; Themes (System, Light, warm Veda/Sepia paper, Vedapuran Kumkum & Gold, Dark); bundled Inter & Noto Sans Devanagari fonts; 4 Dynamic Type reading sizes (Settings or two-finger pinch); optional Immersive mode (double-tap to restore controls); native Mac menu bar and keyboard shortcuts.
+  - **Navigation, practice & sharing**: 10 Mandalas / 1,028 Suktas browser showing finished, started, and untouched hymns; Bookmarks; automatic mark-as-read dwell tracking; daily streaks, calendar heatmap, achievements, per-mandala progress rings, and customizable daily reminder notifications. Share any mantra with live preview and script toggle as formatted text, a locally rendered **mantra image card** (with pinch-to-zoom preview), or an app deep link (`rigveda://mantra?mandala=M&sukta=S&mantra=V`).
+  - **Widgets & Siri**: Small (daily mantra), Medium (weekly rotation), and Large (stats + mantra) Home Screen widgets with an independent Sanskrit/English widget language toggle, plus **Siri / AppIntents** voice search (`"Search RigVeda"`) and direct mantra opening.
+
+- **Gita — Bhagavad Gita App (iPhone, iPad, iPhone Duo & Mac — iOS 17+ / macOS 14+)**:
+  - **Complete offline text**: All **701 verses across 18 chapters** bundled read-only (`gita.sqlite`)—**free**, offline, ad-free, no subscription, no account, and zero tracking.
+  - **Pure bilingual reading surface**: One switch (in both the side rail and reader footer) updates every verse, translation, meaning (`भावार्थ`), word-by-word breakdown (`शब्दार्थ`), heading, popup, and numeral between Sanskrit Devanagari + Hindi and IAST + English, with individual toggles for Translation, Meaning, and Word-by-word.
+  - **Dual-layer offline search**: Instant **SQLite FTS5** full-text search across Sanskrit, IAST, Hindi/English translations, meanings, and verse references (e.g. `2.47`) with highlighted snippets, paired with on-device **Semantic Search ("Related")** powered by Apple's `NLContextualEmbedding`.
+  - **Typography, themes & foldable Duo book mode**: 4 reading sizes (`Normal`–`Largest`, 0–3 Dynamic Type steps above system size) via two-finger pinch (page-turn locked during pinch), `⌘=`/`⌘−` on Mac, or Settings; smart `VerseFit` line sizing and soft-hyphenation for long Sanskrit compounds; 5 theme options (`System`, `Light`, `Sepia`, `Vedapuran`, `Dark`); Immersive reading mode; **two-page open-book spread** across an unfolded iPhone Duo crease (or landscape phones) with independent page scrolling and book-posture chrome dimming; native iPad and Mac multi-column support.
+  - **Progress, 35 milestones & bookmarks**: 18-chapter browser with read indicators, chapter completion ticks, and gold rings marking widely quoted verses; automatic dwell-based read tracking (plus manual mark-as-read); daily streaks and optional daily verse reminder; **35 Gita-named milestones** (7 verse counts, 18 chapter completions, 4 streaks up to 365 days, 6 landmark verses); book-ordered Bookmarks.
+  - **Share cards, widgets & accessibility**: Share any verse as text, deep link (`gita://verse/<chapter>/<sutra>`), or a locally rendered bilingual **share card image**. Two WidgetKit widgets synced to your reading theme and language: **Daily Verse** (Small, Medium, Lock Screen rectangular) and **Progress** (Small, Medium, Large, Lock Screen circular). VoiceOver pronunciation tagging for Sanskrit/Hindi plus Reduce Motion and Reduce Transparency support.
+
+- **Bhagavad Gita Web Reader (`https://vedapuran.com/bhagwadgita/`)**:
+  - **Free static browser reader**: Read all **18 chapters and 701 verses** online with zero login or ads—accessible at clean URLs (`/bhagwadgita/chapter-{1..18}/sutra-{1..N}/`).
+  - **Multi-commentator study & pure language switch**: Original Sanskrit shloka with traditional dandas (`।` / `॥`), IAST transliteration, and a pure English / pure Hindi mode toggle with per-section visibility switches:
+    - *English*: Swami Sivananda translation, Modern Translation, Meaning & Context, and Word-by-Word table.
+    - *Hindi*: Swami Ramsukhdas translation (`स्वामी रामसुखदास — अनुवाद`), Swami Chinmayananda commentary (`स्वामी चिन्मयानन्द — भाष्य`), Modern Hindi (`सरल अनुवाद`), Essence (`भावार्थ`), and Word-by-Word (`शब्दार्थ`).
+  - **Browser-native reading tools**: 4 themes (Vedapuran, Sepia, Light, Dark), adjustable text scale, lazy 701-verse slide-out chapter drawer with per-chapter progress rings, local Bookmarks (sorted in book order), automatic "Continue reading" resume link, a **5-second visibility-aware circular auto-read timer** (with manual toggle and two-tap reset), cross-tab storage sync, horizontal touch swipe & `Left`/`Right` arrow-key navigation, and distraction-free chrome auto-hide after 2 minutes of inactivity.
 
 ## Primary Pages
 
-- [Vedapuran Home](https://vedapuran.com/): Main directory of Vedapuran scriptures and apps.
-- [Bhagavad Gita Online Reader](https://vedapuran.com/bhagwadgita/): Read all 18 chapters and 701 verses free online in Sanskrit with traditional dandas (। / ॥), pure English or pure Hindi switch, Swami Sivananda, Swami Ramsukhdas, Swami Chinmayananda, modern translations, meanings, and word-by-word breakdowns.
-- [Bhagavad Gita App (iPhone, iPad & Mac)](https://vedapuran.com/gita/): Offline native Apple app with semantic search, reading progress, milestones, and Home Screen widgets.
-- [Rigveda App (iPhone, iPad & Mac)](https://vedapuran.com/rigveda/): Complete Rig Veda — all 10,535 mantras in 1,028 hymns across 10 mandalas, offline with semantic search and word-by-word meanings.
+- [Vedapuran Home](https://vedapuran.com/): Hub introducing the Bhagavad Gita (web reader + Apple app) and the Rigveda Apple app.
+- [Full Reference Manual (Plain Text / Markdown)](https://vedapuran.com/llms-full.txt): Detailed feature, technical, platform, widget, search, and privacy breakdown for Rigveda app, Bhagavad Gita app, and Bhagavad Gita Web Reader.
+- [Bhagavad Gita Web Reader](https://vedapuran.com/bhagwadgita/): Free online reader for all 18 chapters and 701 verses in Sanskrit, Hindi, and English.
+- [Bhagavad Gita App Page](https://vedapuran.com/gita/): Feature showcase for the native iPhone, iPad, Duo, and Mac Bhagavad Gita app.
+- [Rigveda App Page](https://vedapuran.com/rigveda/): Feature showcase for the native iPhone, iPad, Duo, and Mac Rigveda app.
 
-## Bhagavad Gita — All 18 Chapters
+## App Store Downloads
 
-- [Chapter 1 — Arjuna Vishada Yoga (The Despondency of Arjuna, 47 verses)](https://vedapuran.com/bhagwadgita/chapter-1/)
-- [Chapter 2 — Sankhya Yoga (Transcendental Knowledge, 72 verses)](https://vedapuran.com/bhagwadgita/chapter-2/)
-- [Chapter 3 — Karma Yoga (The Path of Action, 43 verses)](https://vedapuran.com/bhagwadgita/chapter-3/)
-- [Chapter 4 — Jnana Karma Sanyasa Yoga (Knowledge and the Renunciation of Action, 42 verses)](https://vedapuran.com/bhagwadgita/chapter-4/)
-- [Chapter 5 — Karma Sanyasa Yoga (The Path of Renunciation, 29 verses)](https://vedapuran.com/bhagwadgita/chapter-5/)
-- [Chapter 6 — Atma Samyama Yoga (The Path of Meditation, 47 verses)](https://vedapuran.com/bhagwadgita/chapter-6/)
-- [Chapter 7 — Jnana Vijnana Yoga (Knowledge and Realisation, 30 verses)](https://vedapuran.com/bhagwadgita/chapter-7/)
-- [Chapter 8 — Akshara Brahma Yoga (The Imperishable Brahman, 28 verses)](https://vedapuran.com/bhagwadgita/chapter-8/)
-- [Chapter 9 — Raja Vidya Raja Guhya Yoga (The Royal Knowledge and Royal Secret, 34 verses)](https://vedapuran.com/bhagwadgita/chapter-9/)
-- [Chapter 10 — Vibhuti Yoga (The Divine Manifestations, 42 verses)](https://vedapuran.com/bhagwadgita/chapter-10/)
-- [Chapter 11 — Vishwarupa Darshana Yoga (The Vision of the Cosmic Form, 55 verses)](https://vedapuran.com/bhagwadgita/chapter-11/)
-- [Chapter 12 — Bhakti Yoga (The Path of Devotion, 20 verses)](https://vedapuran.com/bhagwadgita/chapter-12/)
-- [Chapter 13 — Kshetra Kshetrajna Vibhaga Yoga (The Field and the Knower of the Field, 34 verses)](https://vedapuran.com/bhagwadgita/chapter-13/)
-- [Chapter 14 — Gunatraya Vibhaga Yoga (The Three Gunas, 27 verses)](https://vedapuran.com/bhagwadgita/chapter-14/)
-- [Chapter 15 — Purushottama Yoga (The Supreme Person, 20 verses)](https://vedapuran.com/bhagwadgita/chapter-15/)
-- [Chapter 16 — Daivasura Sampad Vibhaga Yoga (Divine and Demoniac Natures, 24 verses)](https://vedapuran.com/bhagwadgita/chapter-16/)
-- [Chapter 17 — Shraddhatraya Vibhaga Yoga (The Three Kinds of Faith, 28 verses)](https://vedapuran.com/bhagwadgita/chapter-17/)
-- [Chapter 18 — Moksha Sanyasa Yoga (Liberation through Renunciation, 78 verses)](https://vedapuran.com/bhagwadgita/chapter-18/)
+- [Gita — Bhagavad Gita on the App Store](https://apps.apple.com/app/gita-bhagavad-gita/id6808530056): Free offline Bhagavad Gita app for iPhone, iPad, and Mac.
+- [Rigveda on the App Store](https://apps.apple.com/app/rigveda/id1480430857): Complete offline Rig Veda app (10,535 mantras) for iPhone, iPad, and Mac.
 
-## Widely Cited Verses (Direct URL Pattern: `/bhagwadgita/chapter-{1..18}/sutra-{1..N}/`)
+## Support & Policies
 
-- [Bhagavad Gita 1.1 — Dharmakshetre Kurukshetre](https://vedapuran.com/bhagwadgita/chapter-1/sutra-1/)
-- [Bhagavad Gita 2.20 — Na Jayate Mriyate Va Kadacin (The Eternal Self)](https://vedapuran.com/bhagwadgita/chapter-2/sutra-20/)
-- [Bhagavad Gita 2.47 — Karmanye Vadhikaraste (Karma Yoga)](https://vedapuran.com/bhagwadgita/chapter-2/sutra-47/)
-- [Bhagavad Gita 4.7 — Yada Yada Hi Dharmasya](https://vedapuran.com/bhagwadgita/chapter-4/sutra-7/)
-- [Bhagavad Gita 4.8 — Paritranaya Sadhunam](https://vedapuran.com/bhagwadgita/chapter-4/sutra-8/)
-- [Bhagavad Gita 6.5 — Uddhared Atmanatmanam](https://vedapuran.com/bhagwadgita/chapter-6/sutra-5/)
-- [Bhagavad Gita 9.22 — Ananyas Chintayanto Mam](https://vedapuran.com/bhagwadgita/chapter-9/sutra-22/)
-- [Bhagavad Gita 11.32 — Kalo 'smi Loka-Kshaya-Krt](https://vedapuran.com/bhagwadgita/chapter-11/sutra-32/)
-- [Bhagavad Gita 18.66 — Sarva-Dharman Parityajya](https://vedapuran.com/bhagwadgita/chapter-18/sutra-66/)
+- [Bhagavad Gita App Support](https://vedapuran.com/gita/support/): Help, FAQs, requirements, and contact (varun@varunpant.com).
+- [Bhagavad Gita Privacy Policy](https://vedapuran.com/gita/privacy/): Zero-tracking, offline privacy commitment.
+- [Rigveda App Support](https://vedapuran.com/rigveda/support/): Help, FAQs, requirements, and contact (varun@varunpant.com).
+- [Rigveda Privacy Policy](https://vedapuran.com/rigveda/privacy/): Zero-tracking, offline privacy commitment.
+- [Website Privacy](https://vedapuran.com/privacy/): How vedapuran.com counts visits.
 
-## Support, Privacy & Extended Reference
+## Optional
 
-- [Full LLM Reference Index](https://vedapuran.com/llms-full.txt): Detailed chapter themes, commentators, and citation guide.
-- [Gita App Support](https://vedapuran.com/gita/support/) | [Gita Privacy Policy](https://vedapuran.com/gita/privacy/)
-- [Rigveda App Support](https://vedapuran.com/rigveda/support/) | [Rigveda Privacy Policy](https://vedapuran.com/rigveda/privacy/)
-- [Bhagavad Gita XML Sitemap](https://vedapuran.com/bhagwadgita/sitemap.xml) | [Root Sitemap](https://vedapuran.com/sitemap.xml)
+- [Root XML Sitemap](https://vedapuran.com/sitemap.xml): Main Vedapuran site pages.
+- [Bhagavad Gita Web Reader Sitemap](https://vedapuran.com/bhagwadgita/sitemap.xml): Index of all 18 chapter and 701 verse URLs (`/bhagwadgita/chapter-{1..18}/sutra-{1..N}/`).

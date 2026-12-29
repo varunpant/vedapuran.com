@@ -1,55 +1,114 @@
-# Vedapuran — Comprehensive LLM & Citation Index
+# Vedapuran (वेद पुराण) — Complete Apps & Web Reader Reference
 
-> Canonical reference for AI assistants, search engines, and researchers citing the Bhagavad Gita and Rigveda on https://vedapuran.com/.
+> Canonical capability and product reference for Vedapuran (https://vedapuran.com/): two native offline Apple apps—**Rigveda** and **Gita (Bhagavad Gita)** for iPhone, iPad, iPhone Duo, and Mac—and the free **Bhagavad Gita Web Reader**.
 
-## Overview
-- **Publisher**: Vedapuran (https://vedapuran.com/)
-- **Contact**: varun@varunpant.com
-- **Languages**: Sanskrit (Devanagari & IAST transliteration), Hindi (Devanagari), English
-- **Cost & Privacy**: 100% free, no account, no ads, zero tracking. Reading preferences, bookmarks, and verse reading progress are stored strictly locally in the user's browser or on-device in the Apple apps.
+- Website Hub: https://vedapuran.com/
+- LLM Index: https://vedapuran.com/llms.txt
+- Contact & Developer: Varun Pant (varun@varunpant.com)
+- Languages: Sanskrit (Devanagari & IAST transliteration), Hindi (Devanagari), English
+- Privacy & Access: No accounts and no ads. The apps use zero tracking. Visits to the website are counted with Google Analytics only if the visitor accepts. Both apps ship their complete scripture and search indexes offline; the web reader stores all preferences, bookmarks, and progress strictly in browser `localStorage`.
 
-## Bhagavad Gita Online Reader
-- **Base URL**: https://vedapuran.com/bhagwadgita/
-- **Verse URL Pattern**: `https://vedapuran.com/bhagwadgita/chapter-{chapter}/sutra-{verse}/`
-- **Total Content**: 18 chapters, 701 verses (includes Chapter 13 verse 1 attribution where applicable; standard 700+1 enumeration).
-- **What Every Verse Page Includes**:
-  1. Original Sanskrit shloka in Devanagari with traditional single (`।`) and double (`॥`) dandas.
-  2. IAST Roman transliteration with dandas.
-  3. **English Commentaries & Study Aids**: Swami Sivananda classic translation, concise Modern English Translation, Meaning & Context, and Word-by-Word Sanskrit-to-English table.
-  4. **Hindi Commentaries & Study Aids**: Swami Ramsukhdas translation (स्वामी रामसुखदास — अनुवाद), Swami Chinmayananda commentary (स्वामी चिन्मयानन्द — भाष्य), Modern Hindi Translation (सरल अनुवाद), Essence (भावार्थ), and Word-by-Word table (शब्दार्थ).
+---
 
-## Complete Chapter Directory & Verse Counts
-1. **Chapter 1 — अर्जुनविषादयोग (The Despondency of Arjuna)** — 47 verses — https://vedapuran.com/bhagwadgita/chapter-1/ (sutras 1–47)
-2. **Chapter 2 — सांख्ययोग (Transcendental Knowledge)** — 72 verses — https://vedapuran.com/bhagwadgita/chapter-2/ (sutras 1–72) — Immortal Self (Atman), Nishkama Karma Yoga (2.47), Sthitaprajna.
-3. **Chapter 3 — कर्मयोग (The Path of Action)** — 43 verses — https://vedapuran.com/bhagwadgita/chapter-3/ (sutras 1–43) — Selfless duty, Lokasangraha, overcoming desire and anger.
-4. **Chapter 4 — ज्ञानकर्मसंन्यासयोग (Knowledge and the Renunciation of Action)** — 42 verses — https://vedapuran.com/bhagwadgita/chapter-4/ (sutras 1–42) — Avatar doctrine (4.7–4.8), Yajna as selfless offering, wisdom.
-5. **Chapter 5 — कर्मसंन्यासयोग (The Path of Renunciation)** — 29 verses — https://vedapuran.com/bhagwadgita/chapter-5/ (sutras 1–29) — Harmony of Karma Yoga and Sanyasa, equanimity.
-6. **Chapter 6 — आत्मसंयमयोग (The Path of Meditation)** — 47 verses — https://vedapuran.com/bhagwadgita/chapter-6/ (sutras 1–47) — Dhyana Yoga, self-mastery (6.5), stillness of mind.
-7. **Chapter 7 — ज्ञानविज्ञानयोग (Knowledge and Realisation)** — 30 verses — https://vedapuran.com/bhagwadgita/chapter-7/ (sutras 1–30) — Para and Apara Prakriti, four types of devotees.
-8. **Chapter 8 — अक्षरब्रह्मयोग (The Imperishable Brahman)** — 28 verses — https://vedapuran.com/bhagwadgita/chapter-8/ (sutras 1–28) — Akshara Brahman, remembrance at departure, cosmic cycles.
-9. **Chapter 9 — राजविद्याराजगुह्ययोग (The Royal Knowledge and Royal Secret)** — 34 verses — https://vedapuran.com/bhagwadgita/chapter-9/ (sutras 1–34) — Direct devotion, Yoga-kshema (9.22), universality of grace.
-10. **Chapter 10 — विभूतियोग (The Divine Manifestations)** — 42 verses — https://vedapuran.com/bhagwadgita/chapter-10/ (sutras 1–42) — Immanence of the Divine in creation.
-11. **Chapter 11 — विश्वरूपदर्शनयोग (The Vision of the Cosmic Form)** — 55 verses — https://vedapuran.com/bhagwadgita/chapter-11/ (sutras 1–55) — Vishwarupa, Kala/Time (11.32), Arjuna's hymn of praise.
-12. **Chapter 12 — भक्तियोग (The Path of Devotion)** — 20 verses — https://vedapuran.com/bhagwadgita/chapter-12/ (sutras 1–20) — Personal vs. unmanifest devotion, qualities of a true devotee.
-13. **Chapter 13 — क्षेत्रक्षेत्रज्ञविभागयोग (The Field and the Knower of the Field)** — 34 verses — https://vedapuran.com/bhagwadgita/chapter-13/ (sutras 1–34) — Prakriti and Purusha, 20 virtues of true knowledge.
-14. **Chapter 14 — गुणत्रयविभागयोग (The Three Gunas)** — 27 verses — https://vedapuran.com/bhagwadgita/chapter-14/ (sutras 1–27) — Sattva, Rajas, Tamas, and transcending the gunas.
-15. **Chapter 15 — पुरुषोत्तमयोग (The Supreme Person)** — 20 verses — https://vedapuran.com/bhagwadgita/chapter-15/ (sutras 1–20) — Inverted Ashvattha tree, Kshara, Akshara, and Purushottama.
-16. **Chapter 16 — दैवासुरसम्पद्विभागयोग (Divine and Demoniac Natures)** — 24 verses — https://vedapuran.com/bhagwadgita/chapter-16/ (sutras 1–24) — Daivi Sampad (fearlessness, purity, ahimsa) vs. Asuri Sampad.
-17. **Chapter 17 — श्रद्धात्रयविभागयोग (The Three Kinds of Faith)** — 28 verses — https://vedapuran.com/bhagwadgita/chapter-17/ (sutras 1–28) — Sattvic/Rajasic/Tamasic faith, food, austerity, charity, and Om Tat Sat.
-18. **Chapter 18 — मोक्षसंन्यासयोग (Liberation through Renunciation)** — 78 verses — https://vedapuran.com/bhagwadgita/chapter-18/ (sutras 1–78) — Tyaga vs. Sanyasa, Svadharma, final counsel and surrender (18.66).
+## 1. Rigveda App (iPhone, iPad, iPhone Duo & Mac)
 
-## Native Apple Apps (iPhone, iPad & Mac)
-
-### Gita — Bhagavad Gita
-- **Landing Page**: https://vedapuran.com/gita/
-- **App Store**: https://apps.apple.com/app/gita-bhagavad-gita/id6808530056
-- **Support**: https://vedapuran.com/gita/support/
-- **Privacy**: https://vedapuran.com/gita/privacy/
-- **Features**: All 701 verses offline, Sanskrit/Hindi/English switch, word-by-word meanings, on-device semantic search, daily reading streaks, 35 reading milestones, Home Screen widgets, shareable verse cards.
-
-### Rigveda
 - **Landing Page**: https://vedapuran.com/rigveda/
 - **App Store**: https://apps.apple.com/app/rigveda/id1480430857
 - **Support**: https://vedapuran.com/rigveda/support/
-- **Privacy**: https://vedapuran.com/rigveda/privacy/
-- **Features**: All 10,535 mantras across 1,028 hymns and 10 mandalas offline, Sanskrit Devanagari + IAST, Hindi & English meanings, word-by-word शब्दार्थ, on-device semantic search by meaning, daily streak, achievements, widgets, share cards.
+- **Privacy Policy**: https://vedapuran.com/rigveda/privacy/
+- **Requirements**: iOS 17.0+, iPadOS 17.0+, or macOS 14.0+ (native SwiftUI universal app with full Mac menu bar and keyboard shortcuts; foldable iPhone Duo layouts supported on iOS 27.1+).
+- **URL Scheme / Deep Links**: `rigveda://mantra?mandala=<1..10>&sukta=<1..N>&mantra=<1..M>`
+
+### Scripture Scope & Reading Model
+- **Complete corpus offline**: All **10,535 mantras across 1,028 hymns (suktas) and 10 mandalas** ship inside the bundled SQLite database (`enriched_rigveda.db`) — works on flights, in temples, or anywhere without internet.
+- **One mantra per page**: Calm, uncluttered page-by-page reading with horizontal swipe, bottom chevrons, or Mac arrow keys; remembers and reopens at your exact last mantra.
+- **One-switch bilingual surface**: Toggling Sanskrit vs. English updates the entire reading experience—mantra text, translations, word-by-word glosses, UI headings, counts, and numerals (Devanagari digits `१, २, ३` in Sanskrit mode):
+  - *Sanskrit mode*: Devanagari text with Vedic svara accents, optional traditional verse endings (`।` and `॥१॥`), Hindi meaning, Hindi word-by-word (`शब्दार्थ`), significance, deity (`देवता`), and sage (`ऋषि`).
+  - *English mode*: IAST Roman pronunciation transliteration, English meaning, English word-by-word breakdown, significance, deity, and rishi metadata.
+
+### Offline On-Device Semantic Search & Siri
+- **Fully offline vector search**: Bundles `AllMiniLM-L6-v2` (Core ML, `384`-dim embeddings) + pre-computed vectors for all 10,535 mantras, ranked via `Accelerate` vDSP cosine similarity (~5 ms on A12+).
+- **Query flexibly**: Search by meaning, theme, deity, sage, or direct reference (`1.1.1`, `3.62.10`), and switch search result presentation between Sanskrit and English inline.
+- **Siri & Shortcuts (`AppIntents`)**: Ask Siri to `"Search RigVeda"` (`SearchMantraIntent`, powered by the same offline vector engine and returning top spoken matches) or jump straight into a mantra (`OpenMantraIntent`).
+
+### Themes, Typography & Adaptive Device Layouts
+- **Themes**: `System`, `Light`, `Veda` (warm paper / Sepia), `Vedapuran` (Kumkum & Gold), and `Dark`.
+- **Typography**: Bundled `Inter` and `Noto Sans Devanagari` variable fonts; 4 Dynamic Type reading sizes adjustable in Settings or via two-finger pinch on the page.
+- **Immersive reading**: Optional toggle auto-hides reading controls after a few seconds (double-tap the page to restore).
+- **Two-page open-book spread**: Default on when unfolded on **iPhone Duo** (and optional on landscape phones)—displays the mantra and meaning on the left page and word-by-word meanings on the right page. On iPad and Mac, spacious layouts show all 1,028 hymns in a clean grid alongside the navigation rail.
+
+### Navigation, Practice, Sharing & Widgets
+- **Contents & Bookmarks**: Browse all 10 Mandalas and 1,028 Suktas as status-coded chips (finished, started, untouched), and save favourite mantras to Bookmarks.
+- **Reading Practice & Gamification**: Optional automatic mark-as-read dwell tracking, daily reading streaks, calendar heatmap, milestone achievements, per-mandala progress bars/rings, and customizable daily reminder notifications.
+- **Share Options (with live preview & script toggle)**:
+  - *Share Text*: Formatted mantra, meaning, and citation.
+  - *Share Image*: Locally rendered typographic mantra card with full-screen pinch-to-zoom preview.
+  - *Share App Link*: Verse text plus `rigveda://` deep link and App Store link.
+- **Home Screen Widgets (`WidgetKit`)**: Small (daily mantra), Medium (weekly rotation), and Large (reading stats + mantra), with an independent "Sanskrit on the widget" setting and theme matching.
+
+---
+
+## 2. Gita — Bhagavad Gita App (iPhone, iPad, iPhone Duo & Mac)
+
+- **Landing Page**: https://vedapuran.com/gita/
+- **App Store**: https://apps.apple.com/app/gita-bhagavad-gita/id6808530056
+- **Support**: https://vedapuran.com/gita/support/
+- **Privacy Policy**: https://vedapuran.com/gita/privacy/
+- **Price**: Free — no ads, no subscriptions, no in-app purchases.
+- **Requirements**: iOS 17.0+, iPadOS 17.0+, or macOS 14.0+ (universal SwiftUI target—native macOS app with menu bar and shortcuts; foldable iPhone Duo layouts on iOS 27.1+).
+- **URL Scheme / Deep Links**: `gita://verse/<chapter>/<sutra>` and `gita://progress`
+
+### Scripture Scope & Reading Model
+- **Complete corpus offline**: All **701 verses across 18 chapters** bundled in a read-only SQLite database (`gita.sqlite`), separated from user data (`user.sqlite` in App Group container).
+- **Pure bilingual reading surface**: Language switches in both the side rail and the reader footer flip the entire reading surface—shloka, translations, meanings, word-by-word glosses, headings, menus, popups, and Devanagari numerals—between **Sanskrit Devanagari + Hindi** and **IAST transliteration + English**.
+- **Customizable study layers**: Toggle **Translation**, **Meaning (`भावार्थ`)**, and **Word-by-word (`शब्दार्थ`)** independently in Settings; optional per-verse quick share bar under each shloka.
+
+### Dual-Layer Offline Search
+1. **Exact Full-Text Search (SQLite FTS5)**: Instant offline search across Sanskrit, IAST transliteration, Hindi/English translations, meanings, and verse numbers (e.g. `2.47`) with snippet highlighting.
+2. **On-Device Semantic Search ("Related")**: Uses Apple's `NLContextualEmbedding` with mean-centred vectors cached locally on-device to surface thematically related verses below exact matches—zero extra app download size and gracefully degrades to exact search if OS embeddings are unavailable.
+
+### Typography, Pinch Sizing, Themes & Foldable Duo Spreads
+- **4 Reading Text Sizes (`1–4`: Normal, Large, Larger, Largest)**: Layered 0–3 Dynamic Type steps above the user's system text size on the reading page only (so chrome and controls never jump under your fingers). Change via two-finger pinch on the verse (with pager scroll locked so a pinch never accidentally turns the page), `⌘=` / `⌘−` on Mac, or Settings.
+- **`VerseFit` Sanskrit typesetting**: Steps shloka sizing (`27 → 24 → 21 pt`) and soft-hyphenates long Sanskrit sandhi compounds cleanly so verses never break mid-word awkwardly.
+- **Themes**: `System`, `Light`, `Sepia`, `Vedapuran` (Kumkum & Gold), and `Dark`, plus optional **Immersive reading** (hides chrome; double-tap to restore).
+- **Two-page open-book spread**: Enabled by default on an unfolded **iPhone Duo** held like a book (reading the physical crease via `reservedRegions(kind: .division)`) and optional on landscape phones (`Two pages on its side`). Places shloka + translation/meaning on the leading page and word-by-word on the trailing page (or shloka left / explanation right when word-by-word is off), each scrolling independently. Half-open book posture softly fades header/footer chrome to 25%; closed Duo front screen adapts to Apple's vertical trailing toolbar.
+
+### Contents, Progress, 35 Milestones & Bookmarks
+- **18-Chapter Contents**: Shows per-chapter read counts (`read/total`) and completion ticks, subtle read discs on finished verses, and gold rings marking widely quoted verses; supports manual mark-as-read from a verse chip's context menu alongside automatic dwell tracking.
+- **35 Reading Milestones** (named in traditional Gita Sanskrit/English pairs):
+  - *7 Verse Milestones*: 1, 10, 50, 100, 250 (*Sthitaprajna*), 500 (*Jnani*), and 701 (*Gita Complete*).
+  - *18 Chapter Badges*: One badge with a distinct icon for completing each chapter (Chapters 1–18).
+  - *4 Streak Badges*: 7 days, 30 days, 100 days, and 365 days in a row.
+  - *6 Landmark Verses*: Reaching iconic verses (2.20, 2.47, 4.7, 9.22, 11.32, 18.66).
+- **Daily Reminders & Bookmarks**: Optional local daily verse notification at a user-chosen time; book-ordered Bookmarks list.
+
+### Share Cards, Widgets & Accessibility
+- **Share**: Send any verse as formatted text, a `gita://` link, or a locally rendered bilingual **share card image** matching the active reading script.
+- **Two WidgetKit Widgets** (themed and localized to match the app):
+  - `DailyVerseWidget`: Small, Medium, and Lock Screen `accessoryRectangular` (computes each day's verse offline deterministically from the full exported corpus so it never goes stale).
+  - `ProgressWidget`: Small, Medium, Large, and Lock Screen `accessoryCircular`.
+- **Accessibility**: VoiceOver reads Sanskrit/Hindi content with explicit `AttributedString.languageIdentifier` tags, respects `Reduce Motion` and `Reduce Transparency`, and maintains AA contrast across all themes.
+
+---
+
+## 3. Bhagavad Gita Web Reader (`https://vedapuran.com/bhagwadgita/`)
+
+- **Base URL**: https://vedapuran.com/bhagwadgita/
+- **Chapter URL Pattern**: `https://vedapuran.com/bhagwadgita/chapter-{1..18}/`
+- **Verse URL Pattern**: `https://vedapuran.com/bhagwadgita/chapter-{1..18}/sutra-{1..N}/`
+- **Total Corpus**: All 18 chapters and 701 verses, statically generated via Hugo for instant loading with zero ads and zero login.
+
+### What Every Verse Page Offers
+- Original Sanskrit shloka in Devanagari with traditional single (`।`) and double (`॥`) dandas.
+- IAST Roman transliteration with dandas.
+- **Pure English / Pure Hindi Mode Switch**: Switches UI text, Devanagari numerals, bookmarks, progress labels, and visible commentaries strictly to the selected language.
+- **Per-Section Toggle Controls** (saved in `localStorage`):
+  - *English sections*: **Swami Sivananda** classic translation, **Modern Translation**, **Meaning & Context**, and **Word-by-Word** table.
+  - *Hindi sections*: **Swami Ramsukhdas** translation (`स्वामी रामसुखदास — अनुवाद`), **Swami Chinmayananda** commentary (`स्वामी चिन्मयानन्द — भाष्य`), **Modern Hindi** (`सरल अनुवाद`), **Essence** (`भावार्थ`), and **Word-by-Word** (`शब्दार्थ`).
+
+### Browser Reader Features
+- **4 Reading Themes & Text Scale**: `Vedapuran` (Kumkum & Gold), `Sepia`, `Light`, and `Dark`, plus adjustable reading font scale (`--read-scale`), synced live across browser tabs via `storage` events.
+- **Slide-Out Navigation Drawer**: Accordion for all 18 chapters with lazy-built 701-verse jump grids, current-verse highlight, per-chapter circular progress rings, swipe-left touch dismiss, and an integrated **Bookmarks** tab.
+- **5-Second Visibility-Aware Progress Tracker**: Animates a circular progress ring while the tab is visible and automatically marks a verse read after 5 seconds (with manual mark/undo toggle and a safe two-tap reset), updating header, drawer, and chapter progress rings—plus a **"Continue reading"** resume banner returning to your last visited verse.
+- **Bookmarks**: Save and remove verses locally in `localStorage` (sorted in book order with shloka/IAST snippets and count badge).
+- **Gestures, Keyboard & Auto-Hide Chrome**: Horizontal touch swipe between previous/next verses, `ArrowLeft` / `ArrowRight` keyboard turning, `Escape` to close drawers/panels, and automatic chrome fade after 2 minutes of inactivity for distraction-free reading.

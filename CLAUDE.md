@@ -15,12 +15,17 @@ within a minute or two of a push. There is no CI.
 `index.html` (the hub), `rigveda/index.html` (the Rigveda app page) and
 `404.html` share one stylesheet, `css/vedapuran.css`: palette and rules are
 custom properties at its top. Each work is drawn as a palm-leaf manuscript leaf
-(a pothi) carrying its Devanagari name and real opening line. No third-party
-requests, and no JavaScript.
+(a pothi) carrying its Devanagari name and real opening line. The only
+JavaScript is `cookies.js`, and there are no third-party requests until a
+visitor accepts Google Analytics.
 
 - **Publish:** edit `src/`, then `rsync -a --exclude .DS_Store src/ docs/` and
   commit. Never use `--delete`: `docs/` also holds `CNAME`, `robots.txt` and
   the Gita build.
+- **Analytics:** `cookies.js` asks first, then loads Google Analytics
+  (`G-BSX18WJ8FC`). It serves the Gita site too, from `/cookies.js`. What it does
+  is described in `privacy/index.html`: change both together. The app policies
+  under `gita/privacy/` and `rigveda/privacy/` cover the apps only.
 - **Hub leaves:** the Gita leaf opens the website and the Rigveda leaf opens
   its page (`rigveda/`). Each also carries an App Store badge (Gita id
   6808530056, Rigveda id 1480430857). Each leaf's main link is `.stretch`, whose `::after` covers
@@ -139,7 +144,8 @@ run `python3 -m http.server` from `docs/`.
   rail and clears it with `padding-left`.
 - Hugo never deletes stale files from `docs/bhagwadgita/`. Remove leftovers by
   hand: stale output is still served.
-- Analytics is off unless `googleAnalytics` is set in `config.toml`.
+- Analytics comes from the hub's `/cookies.js` (`partials/analytics.html`), not
+  from Hugo's `googleAnalytics` setting.
 
 ### Share cards
 

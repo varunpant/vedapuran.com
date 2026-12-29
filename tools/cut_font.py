@@ -21,6 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = [
     "src/index.html",
+    "src/privacy/index.html",
     "src/rigveda/index.html",
     "src/rigveda/support/index.html",
     "src/rigveda/privacy/index.html",
