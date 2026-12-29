@@ -514,6 +514,8 @@ main.app {
   padding: clamp(3rem, 8vh, 5rem) 0;
   border-top: 1px solid rgba(224, 176, 74, .18);
 }
+/* Picture on the left: its column never gets narrower than the picture, and the text wraps */
+.feature:nth-child(even) { grid-template-columns: minmax(max-content, 1fr) minmax(0, auto); }
 .feature:nth-child(even) .feature-text { order: 2; }
 .feature .phone  { width: clamp(14rem, 24vw, 17rem); }
 .feature .tablet { width: clamp(17rem, 32vw, 23.5rem); }
@@ -611,7 +613,7 @@ footer a + a { margin-left: .8rem; }
       "phone";
     text-align: center;
   }
-  .feature {
+  .feature, .feature:nth-child(even) {
     grid-template-columns: minmax(0, 1fr);
     row-gap: 2rem;
     text-align: center;
