@@ -5,8 +5,8 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
     </button>
     <div class="lang-switch" role="group" aria-label="Reading language">
-      <button type="button" class="lang-switch__btn" data-set-lang="hi" aria-pressed="false" aria-label="हिन्दी (Hindi)" title="हिन्दी" lang="hi">ह</button>
-      <button type="button" class="lang-switch__btn" data-set-lang="en" aria-pressed="true" aria-label="English" title="English">EN</button>
+      <button type="button" class="lang-switch__btn" data-set-lang="hi" aria-pressed="false" aria-label="हिन्दी (Hindi)" lang="hi">ह</button>
+      <button type="button" class="lang-switch__btn" data-set-lang="en" aria-pressed="true" aria-label="English">EN</button>
     </div>
   </div>
 
@@ -27,8 +27,8 @@
   {{ end }}
 
   <div class="header__right">
-    <button type="button" class="header__progress" data-progress-toggle
-            aria-controls="progress" aria-expanded="false" aria-label="Reading progress" title="Reading progress">
+    <button type="button" class="header__progress" data-progress-toggle popovertarget="progress"
+            aria-controls="progress" aria-expanded="false" aria-label="Reading progress">
       <svg class="ring-svg ring-svg--hdr" viewBox="0 0 36 36" aria-hidden="true">
         <circle class="ring-svg__track" cx="18" cy="18" r="14.5"/>
         <circle class="ring-svg__arc" data-header-ring-arc cx="18" cy="18" r="14.5" stroke-dasharray="91.11" stroke-dashoffset="91.11"/>

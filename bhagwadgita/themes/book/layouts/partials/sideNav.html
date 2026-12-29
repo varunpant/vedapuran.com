@@ -4,14 +4,14 @@
   into HTML; verse chips (701 total) are generated on demand when a chapter opens,
   saving ~98 KB HTML and ~1,080 DOM nodes on every single page.
 */}}
-<aside id="sidenav" class="sidenav" role="dialog" aria-modal="true" aria-label="Chapters, verses and bookmarks" aria-hidden="true">
+<aside id="sidenav" class="sidenav" role="dialog" aria-modal="true" aria-label="Chapters, verses and bookmarks" aria-hidden="true" inert>
 	<div class="sidenav__head">
-		<div class="sidenav__tabs" role="tablist" aria-label="Navigation sections">
-			<button type="button" class="sidenav__tab is-active" role="tab" aria-selected="true" data-nav-tab="chapters">
+		<div class="sidenav__tabs" role="tablist" aria-label="Navigation sections" focusgroup="tablist nomemory">
+			<button type="button" id="nav-tab-chapters" class="sidenav__tab is-active" role="tab" aria-selected="true" aria-controls="nav-panel-chapters" data-nav-tab="chapters" focusgroupstart>
 				<span class="lang-en">Chapters</span>
 				<span class="lang-hi" lang="hi">अध्याय</span>
 			</button>
-			<button type="button" class="sidenav__tab" role="tab" aria-selected="false" data-nav-tab="bookmarks">
+			<button type="button" id="nav-tab-bookmarks" class="sidenav__tab" role="tab" aria-selected="false" aria-controls="nav-panel-bookmarks" data-nav-tab="bookmarks">
 				<span class="lang-en">Bookmarks</span>
 				<span class="lang-hi" lang="hi">बुकमार्क</span>
 				<span class="sidenav__tab-badge" data-bm-count hidden></span>
@@ -25,12 +25,12 @@
 		<span class="sidenav__progress-track" aria-hidden="true"><span class="sidenav__progress-fill" data-nav-progress-fill style="width:0%"></span></span>
 	</div>
 
-	<div class="sidenav__scroll" data-nav-panel="chapters" role="tabpanel">
+	<div class="sidenav__scroll" id="nav-panel-chapters" data-nav-panel="chapters" role="tabpanel" aria-labelledby="nav-tab-chapters">
 		{{ range $n := seq 18 }}
 			{{ $verses := where site.RegularPages "Params.chapter" $n }}
 			{{ $meta := index hugo.Data.chapters (string $n) }}
 			{{ with $verses }}
-			<details class="chapter" data-chapter="{{ $n }}" data-total="{{ len . }}">
+			<details class="chapter" name="gita-chapters" data-chapter="{{ $n }}" data-total="{{ len . }}">
 				<summary class="chapter__summary">
 					<span class="chapter__num-wrap">
 						<svg class="chapter__ring" viewBox="0 0 36 36" aria-hidden="true">
@@ -56,7 +56,7 @@
 		{{ end }}
 	</div>
 
-	<div class="sidenav__scroll sidenav__bookmarks" data-nav-panel="bookmarks" role="tabpanel" hidden>
+	<div class="sidenav__scroll sidenav__bookmarks" id="nav-panel-bookmarks" data-nav-panel="bookmarks" role="tabpanel" aria-labelledby="nav-tab-bookmarks" hidden>
 		<ul class="bookmarks__list" data-drawer-bookmarks-list></ul>
 		<p class="bookmarks__empty" data-drawer-bookmarks-empty>
 			<span class="lang-en">No saved verses yet. Tap the bookmark ribbon on any verse to keep it here.</span>

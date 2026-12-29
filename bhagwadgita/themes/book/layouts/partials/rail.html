@@ -3,21 +3,21 @@
   On mobile (<= 720px), verse controls move seamlessly into the bottom Reader Dock.
 */}}
 <nav class="rail" aria-label="Reading controls">
-  <a class="rail__mark" href="{{ "" | relURL }}" aria-label="Bhagavad Gita home" title="Bhagavad Gita home">ग</a>
+  <a class="rail__mark" href="{{ "" | relURL }}" aria-label="Bhagavad Gita home">ग</a>
 
   <div class="rail__group">
     <button type="button" class="rail__btn" data-nav-toggle
-            aria-controls="sidenav" aria-expanded="false" aria-label="Chapters and verses" title="Chapters &amp; verses">
+            aria-controls="sidenav" aria-expanded="false" aria-label="Chapters and verses">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
     </button>
 
-    <button type="button" class="rail__btn" data-bookmarks-toggle
-            aria-controls="bookmarks" aria-expanded="false" aria-label="Saved bookmarks" title="Bookmarks">
+    <button type="button" class="rail__btn" data-bookmarks-toggle popovertarget="bookmarks"
+            aria-controls="bookmarks" aria-expanded="false" aria-label="Saved bookmarks">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12a1 1 0 0 1 1 1v15l-7-4.5L5 20V5a1 1 0 0 1 1-1z"/></svg>
     </button>
 
-    <button type="button" class="rail__btn" data-progress-toggle
-            aria-controls="progress" aria-expanded="false" aria-label="Reading progress" title="Reading progress">
+    <button type="button" class="rail__btn" data-progress-toggle popovertarget="progress"
+            aria-controls="progress" aria-expanded="false" aria-label="Reading progress">
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <circle cx="12" cy="12" r="8.5" opacity=".32"/>
         <path d="M12 3.5A8.5 8.5 0 0 1 20.5 12" stroke-width="2.1"/>
@@ -25,13 +25,13 @@
       </svg>
     </button>
 
-    <button type="button" class="rail__btn" data-appearance-toggle
-            aria-controls="appearance" aria-expanded="false" aria-label="Appearance and text size" title="Appearance &amp; text size">
+    <button type="button" class="rail__btn" data-appearance-toggle popovertarget="appearance"
+            aria-controls="appearance" aria-expanded="false" aria-label="Appearance and text size">
       <span class="rail__aa" aria-hidden="true">Aa</span>
     </button>
 
-    <button type="button" class="rail__btn" data-settings-toggle
-            aria-controls="settings" aria-expanded="false" aria-label="Translations and commentary" title="Translations &amp; details">
+    <button type="button" class="rail__btn" data-settings-toggle popovertarget="settings"
+            aria-controls="settings" aria-expanded="false" aria-label="Translations and commentary">
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <circle cx="12" cy="12" r="3.2"/>
         <path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5v.2a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/>
@@ -39,7 +39,7 @@
     </button>
   </div>
 
-  <a class="rail__home" href="https://vedapuran.com/" aria-label="Vedapuran home" title="Vedapuran home">
+  <a class="rail__home" href="https://vedapuran.com/" aria-label="Vedapuran home">
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <path d="M3.5 10.5L12 3.5l8.5 7"/>
       <path d="M5.5 9.5V20h13V9.5"/>
@@ -49,8 +49,8 @@
 </nav>
 
 {{/* Reading Progress Popover (circular progress ring + chapter stats + manual read toggle) */}}
-<div class="panel progress-panel" id="progress" hidden>
-  <button type="button" class="panel__close" data-close-panel="progress"
+<div class="panel progress-panel" id="progress" popover="auto" role="region" aria-label="Reading progress">
+  <button type="button" class="panel__close" data-close-panel="progress" popovertarget="progress" popovertargetaction="hide"
           aria-label="Close">&times;</button>
   <p class="panel__title">
     <span class="lang-en">Reading progress</span>
@@ -87,15 +87,15 @@
 </div>
 
 {{/* Appearance & Typography popover (Mere Bible Aa control) */}}
-<div class="panel appearance" id="appearance" hidden>
-  <button type="button" class="panel__close" data-close-panel="appearance"
+<div class="panel appearance" id="appearance" popover="auto" role="region" aria-label="Appearance">
+  <button type="button" class="panel__close" data-close-panel="appearance" popovertarget="appearance" popovertargetaction="hide"
           aria-label="Close">&times;</button>
   <p class="panel__title">
     <span class="lang-en">Appearance</span>
     <span class="lang-hi" lang="hi">रूप एवं अक्षर</span>
   </p>
 
-  <div class="theme-grid" role="radiogroup" aria-label="Color theme">
+  <div class="theme-grid" role="group" aria-label="Color theme">
     <button type="button" class="theme-swatch theme-swatch--vedapuran" data-set-theme="vedapuran" aria-pressed="true">
       <span class="theme-swatch__dot"></span><span class="lang-en">Vedapuran</span><span class="lang-hi" lang="hi">वेदपुराण</span>
     </button>
@@ -115,10 +115,10 @@
     <span class="lang-hi" lang="hi">अक्षर आकार</span>
   </p>
   <div class="size-stepper" role="group" aria-label="Text size">
-    <button type="button" class="size-btn" data-set-size="0.92">A<small>&minus;</small></button>
-    <button type="button" class="size-btn" data-set-size="1"><span class="lang-en">Default</span><span class="lang-hi" lang="hi">सामान्य</span></button>
-    <button type="button" class="size-btn" data-set-size="1.15"><span class="lang-en">Large</span><span class="lang-hi" lang="hi">बड़ा</span></button>
-    <button type="button" class="size-btn" data-set-size="1.3">XL</button>
+    <button type="button" class="size-btn" data-set-size="0.92" aria-pressed="false" aria-label="Smaller text">A<small>&minus;</small></button>
+    <button type="button" class="size-btn" data-set-size="1" aria-pressed="true"><span class="lang-en">Default</span><span class="lang-hi" lang="hi">सामान्य</span></button>
+    <button type="button" class="size-btn" data-set-size="1.15" aria-pressed="false"><span class="lang-en">Large</span><span class="lang-hi" lang="hi">बड़ा</span></button>
+    <button type="button" class="size-btn" data-set-size="1.3" aria-pressed="false" aria-label="Extra large text">XL</button>
   </div>
 
   <p class="settings__note">
@@ -128,8 +128,8 @@
 </div>
 
 {{/* Commentators & Verse Sections toggle popover — strictly scoped to active language (no Hinglish) */}}
-<div class="panel settings" id="settings" hidden>
-  <button type="button" class="panel__close" data-close-panel="settings"
+<div class="panel settings" id="settings" popover="auto" role="region" aria-label="Commentators and sections">
+  <button type="button" class="panel__close" data-close-panel="settings" popovertarget="settings" popovertargetaction="hide"
           aria-label="Close">&times;</button>
   <p class="panel__title">
     <span class="lang-en">Commentators &amp; sections</span>
@@ -164,8 +164,8 @@
 </div>
 
 {{/* Saved Bookmarks popover */}}
-<div class="panel bookmarks" id="bookmarks" hidden>
-  <button type="button" class="panel__close" data-close-panel="bookmarks"
+<div class="panel bookmarks" id="bookmarks" popover="auto" role="region" aria-label="Bookmarks">
+  <button type="button" class="panel__close" data-close-panel="bookmarks" popovertarget="bookmarks" popovertargetaction="hide"
           aria-label="Close">&times;</button>
   <p class="panel__title">
     <span class="lang-en">Bookmarks</span>

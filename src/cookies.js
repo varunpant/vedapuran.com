@@ -38,7 +38,7 @@
   };
 
   document.head.append(make('style', {}, `
-    .cookies { position: fixed; z-index: 64; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom)); box-sizing: border-box; width: min(22rem, 100vw - 2rem); padding: 1.125rem; border: 1px solid #E0B04A; border-radius: 1rem; background: #3F0D0D; color: #F5E6C4; font: 1rem/1.45 system-ui, sans-serif; text-align: left; box-shadow: 0 1rem 3rem rgb(0 0 0 / .45); }
+    .cookies { position: fixed; z-index: 64; inset: auto 1rem calc(1rem + env(safe-area-inset-bottom)) auto; margin: 0; box-sizing: border-box; width: min(22rem, 100vw - 2rem); padding: 1.125rem; border: 1px solid #E0B04A; border-radius: 1rem; background: #3F0D0D; color: #F5E6C4; font: 1rem/1.45 system-ui, sans-serif; text-align: left; box-shadow: 0 1rem 3rem rgb(0 0 0 / .45); }
     .cookies[hidden] { display: none; }
     .cookies p { margin: 0; color: inherit; font: inherit; }
     .cookies a { color: #F2CB6E; text-decoration: underline; }
@@ -52,23 +52,42 @@
     .cookies-open:hover { color: var(--gold); }
     /* Above the Gita reader's bottom toolbar on phones. */
     @media (max-width: 60rem) { body:has(> .rail) .cookies { bottom: calc(5.25rem + env(safe-area-inset-bottom)); } }
+    @media (forced-colors: active) { .cookies, .cookies button { border-color: CanvasText; } }
     @media print { .cookies { display: none; } }
   `));
 
+  const supportsPopover = Object.hasOwn(HTMLElement.prototype, 'popover');
   const banner = make('section', { className: 'cookies' },
     make('p', {}, 'Can we use Google Analytics cookies to count visits? ', make('a', { href: '/privacy/' }, 'Privacy')),
     make('div', {}, make('button', { type: 'button', value: 'no' }, 'Decline'), make('button', { type: 'button', value: 'yes' }, 'Accept')),
   );
   banner.setAttribute('aria-label', 'Cookies');
-  banner.hidden = read() !== null;
+  if (supportsPopover) banner.setAttribute('popover', 'manual');
   document.body.append(banner);
+
+  const showBanner = () => {
+    if (supportsPopover) {
+      banner.hidden = false;
+      try { banner.showPopover(); } catch { /* already open */ }
+    } else {
+      banner.hidden = false;
+    }
+  };
+  const hideBanner = () => {
+    if (supportsPopover) {
+      try { banner.hidePopover(); } catch { /* already hidden */ }
+    }
+    banner.hidden = true;
+  };
+
+  if (read() === null) showBanner(); else hideBanner();
 
   let opener;
   banner.addEventListener('click', ({ target }) => {
     if (!target.value) return;
     const before = read();
     save(target.value);
-    banner.hidden = true;
+    hideBanner();
     // Opened from the footer, it hands the keyboard back there.
     opener?.focus();
     opener = null;
@@ -81,6 +100,6 @@
 
   // The way back to the question, in the footer.
   const link = make('button', { type: 'button', className: 'cookies-open' }, 'Cookies');
-  link.addEventListener('click', () => { opener = link; banner.hidden = false; banner.querySelector('button').focus(); });
+  link.addEventListener('click', () => { opener = link; showBanner(); banner.querySelector('button').focus(); });
   (document.querySelector('.footer__links') || document.querySelector('footer'))?.append(link);
 })();

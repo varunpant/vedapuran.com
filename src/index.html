@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="text-scale" content="scale">
   <meta name="msvalidate.01" content="B96ED99B0213B547253C91D27272A5E4">
   <title>Vedapuran: the Bhagavad Gita and the Rigveda</title>
   <meta name="description" content="Read Hindu scripture in the original Sanskrit: all 701 verses of the Bhagavad Gita with Hindi and English translation, online or in the app for iPhone, iPad and Mac, and the complete Rigveda in an app for iPhone, iPad and Mac.">
@@ -61,6 +62,16 @@
   </script>
 
   <link rel="stylesheet" href="css/vedapuran.css">
+  <script type="speculationrules">
+  {
+    "prefetch": [
+      {
+        "where": { "href_matches": "/*" },
+        "eagerness": "moderate"
+      }
+    ]
+  }
+  </script>
 </head>
 
 <body>
@@ -90,16 +101,16 @@
       <p class="lede">Hindu scripture in the original Sanskrit, with Hindi and English beside it.</p>
     </header>
 
-    <ul class="pothi">
+    <ul class="pothi" role="list">
       <li class="leaf">
         <div class="card palm">
           <h2 class="title" lang="sa">भगवद्गीता</h2>
           <p class="opening" lang="sa">धर्मक्षेत्रे कुरुक्षेत्रे समवेता युयुत्सवः</p>
           <p class="about"><strong>Bhagavad Gita.</strong> All 701 verses, with translation, commentary and word-by-word meanings — in an app for iPhone, iPad and Mac, or read online.</p>
           <p class="ways">
-            <a class="read stretch" href="gita/">See the app</a>
+            <a class="read stretch" href="gita/">See the <span class="sr-only">Bhagavad Gita </span>app</a>
             <a class="read" href="bhagwadgita/">Read online</a>
-            <a class="badge" href="https://apps.apple.com/app/gita-bhagavad-gita/id6808530056"><img src="img/app-store-badge/badge.png" alt="Get the Bhagavad Gita app on the App Store" width="512" height="162"></a>
+            <a class="badge" href="https://apps.apple.com/app/gita-bhagavad-gita/id6808530056"><img src="img/app-store-badge/badge.svg" alt="Get the Bhagavad Gita app on the App Store" width="120" height="40" decoding="async"></a>
           </p>
         </div>
       </li>
@@ -109,8 +120,8 @@
           <p class="opening" lang="sa">अग्निमीळे पुरोहितं यज्ञस्य देवमृत्विजम्</p>
           <p class="about"><strong>Rigveda.</strong> All 10,535 mantras of the oldest Veda, in an app for iPhone, iPad and Mac.</p>
           <p class="ways">
-            <a class="read stretch" href="rigveda/">See the app</a>
-            <a class="badge" href="https://apps.apple.com/app/rigveda/id1480430857"><img src="img/app-store-badge/badge.png" alt="Get the Rigveda app on the App Store" width="512" height="162"></a>
+            <a class="read stretch" href="rigveda/">See the <span class="sr-only">Rigveda </span>app</a>
+            <a class="badge" href="https://apps.apple.com/app/rigveda/id1480430857"><img src="img/app-store-badge/badge.svg" alt="Get the Rigveda app on the App Store" width="120" height="40" decoding="async"></a>
           </p>
         </div>
       </li>

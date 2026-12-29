@@ -33,12 +33,12 @@
 
   {{/* Extract clean shloka (with dandas), IAST (with dandas), modern English, and Hindi from rendered HTML */}}
   {{ $html := .Content }}
-  {{ $shM := findRESubmatch `(?s)<h3[^>]*>मूल श्लोक\s*:?</h3>\s*<pre class="verse-lines"><code>(.*?)</code></pre>` $html 1 }}
+  {{ $shM := findRESubmatch `(?s)<h3[^>]*>मूल श्लोक\s*:?</h3>\s*<p class="verse-lines">(.*?)</p>` $html 1 }}
   {{ if gt (len $shM) 0 }}
     {{ $shlokaPlain = index (index $shM 0) 1 | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace }}
   {{ end }}
 
-  {{ $trM := findRESubmatch `(?s)<h3[^>]*>Transliteration</h3>\s*<pre class="verse-lines"><code>(.*?)</code></pre>` $html 1 }}
+  {{ $trM := findRESubmatch `(?s)<h3[^>]*>Transliteration</h3>\s*<p class="verse-lines">(.*?)</p>` $html 1 }}
   {{ if gt (len $trM) 0 }}
     {{ $iastPlain = index (index $trM 0) 1 | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace }}
   {{ end }}
@@ -89,6 +89,7 @@
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="text-scale" content="scale">
 <title>{{ $seoTitle }}{{ if not .IsHome }} &middot; Vedapuran{{ end }}</title>
 <meta name="description" content="{{ $seoDesc }}">
 <meta name="keywords" content="{{ $seoKeywords }}">
@@ -138,15 +139,31 @@
   })();
 </script>
 
-{{/* Best-in-class compact WOFF2 typography from Google Fonts */}}
+{{/* Best-in-class compact WOFF2 typography from Google Fonts (non-render-blocking) */}}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Tiro+Devanagari+Sanskrit:ital@0;1&display=swap">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Tiro+Devanagari+Sanskrit:ital@0;1&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Tiro+Devanagari+Sanskrit:ital@0;1&display=swap"></noscript>
 
 {{ with resources.Get "css/main.css" }}
   {{ $css := . | minify | fingerprint }}
   <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
 {{ end }}
+
+<script type="speculationrules">
+{
+  "prefetch": [
+    {
+      "where": { "href_matches": "/bhagwadgita/*" },
+      "eagerness": "moderate"
+    },
+    {
+      "where": { "selector_matches": ".side-nav" },
+      "eagerness": "eager"
+    }
+  ]
+}
+</script>
 
 <link rel="shortcut icon" href="{{ "favicon.ico" | relURL }}" type="image/x-icon">
 <link rel="icon" href="{{ "favicon.ico" | relURL }}" type="image/x-icon">

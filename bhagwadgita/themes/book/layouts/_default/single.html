@@ -34,8 +34,8 @@
      - English mode displays IAST transliteration with traditional dandas (। / ॥).
      Both are always shown in their respective language and never optional toggles. */}}
 {{ $content := .Content }}
-{{ $shlokaRe := `(?s)<h3[^>]*>मूल श्लोक\s*:?</h3>\s*<pre class="verse-lines"><code>(.*?)</code></pre>` }}
-{{ $translitRe := `(?s)<h3[^>]*>Transliteration</h3>\s*<pre class="verse-lines"><code>(.*?)</code></pre>` }}
+{{ $shlokaRe := `(?s)<h3[^>]*>मूल श्लोक\s*:?</h3>\s*<p class="verse-lines">(.*?)</p>` }}
+{{ $translitRe := `(?s)<h3[^>]*>Transliteration</h3>\s*<p class="verse-lines">(.*?)</p>` }}
 {{ $shMatch := findRESubmatch $shlokaRe $content 1 }}
 {{ $trMatch := findRESubmatch $translitRe $content 1 }}
 {{ $shCode := "" }}{{ if gt (len $shMatch) 0 }}{{ $shCode = index (index $shMatch 0) 1 }}{{ end }}
@@ -93,14 +93,14 @@
         <svg class="shloka-frame__finial shloka-frame__finial--bot" viewBox="0 0 44 18" width="40" height="16" fill="currentColor"><path d="M25 5c5.5-2.6 11-2.6 16 0-5 2.6-10.5 2.6-16 0Z" opacity=".55"/><path d="M19 5c-5.5-2.6-11-2.6-16 0 5 2.6 10.5 2.6 16 0Z" opacity=".55"/><path d="M22 5c2.8 4.2 2.8 8.2 0 11.5-2.8-3.3-2.8-7.3 0-11.5Z" opacity=".88"/><path d="M22 2l3 3-3 3-3-3Z"/></svg>
       </div>
       {{ partial "peacock-feather.html" . }}
-      <button type="button" class="shloka-read" data-read-current data-read-ch="{{ $ch }}" data-read-su="{{ $su }}" aria-pressed="false" aria-label="Reading progress for verse {{ $ch }}.{{ $su }}" title="Marks read automatically in 5s">
+      <button type="button" class="shloka-read" data-read-current data-read-ch="{{ $ch }}" data-read-su="{{ $su }}" aria-pressed="false" aria-label="Reading progress for verse {{ $ch }}.{{ $su }}. Marks as read after 5 seconds.">
         <svg class="shloka-read__svg" viewBox="0 0 36 36" aria-hidden="true">
           <circle class="ring-svg__track" cx="18" cy="18" r="14"/>
           <circle class="ring-svg__arc" data-verse-ring-arc cx="18" cy="18" r="14" stroke-dasharray="87.96" stroke-dashoffset="87.96"/>
           <path class="shloka-read__check" d="M12.5 18.5l3.7 3.7 7.3-7.6"/>
         </svg>
       </button>
-      <button type="button" class="shloka-bm" data-bookmark-current data-bm-ch="{{ $ch }}" data-bm-su="{{ $su }}" data-bm-ch-sa="{{ with $meta }}{{ .sa }}{{ end }}" data-bm-ch-en="{{ with $meta }}{{ .en }}{{ end }}" aria-pressed="false" aria-label="Bookmark verse {{ $ch }}.{{ $su }}" title="Bookmark verse {{ $ch }}.{{ $su }}">
+      <button type="button" class="shloka-bm" data-bookmark-current data-bm-ch="{{ $ch }}" data-bm-su="{{ $su }}" data-bm-ch-sa="{{ with $meta }}{{ .sa }}{{ end }}" data-bm-ch-en="{{ with $meta }}{{ .en }}{{ end }}" aria-pressed="false" aria-label="Bookmark verse {{ $ch }}.{{ $su }}">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12a1 1 0 0 1 1 1v15l-7-4.5L5 20V5a1 1 0 0 1 1-1z"/></svg>
       </button>
       <div class="shloka-sanctuary__body">
@@ -108,8 +108,8 @@
           <span class="lang-en">Shloka</span>
           <span class="lang-hi" lang="sa">मूल श्लोक</span>
         </h3>
-        <pre class="verse-lines shloka-lines shloka-lines--sa lang-hi" lang="sa"><code>{{ $shCode | safeHTML }}</code></pre>
-        <pre class="verse-lines shloka-lines shloka-lines--iast lang-en" lang="sa-Latn"><code>{{ $trCode | safeHTML }}</code></pre>
+        <p class="verse-lines shloka-lines shloka-lines--sa lang-hi" lang="sa">{{ $shCode | safeHTML }}</p>
+        <p class="verse-lines shloka-lines shloka-lines--iast lang-en" lang="sa-Latn">{{ $trCode | safeHTML }}</p>
       </div>
     </section>
 
@@ -121,22 +121,22 @@
 
 {{/* Desktop subtle side arrows */}}
 {{ with $prevHref }}
-<a class="side-nav side-nav--prev" href="{{ . }}" aria-label="Previous verse {{ $prevLabel }}" title="Previous verse ({{ $prevLabel }})">
+<a class="side-nav side-nav--prev" href="{{ . }}" aria-label="Previous verse {{ $prevLabel }}">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
 </a>
 {{ end }}
 {{ with $nextHref }}
-<a class="side-nav side-nav--next" href="{{ . }}" aria-label="Next verse {{ $nextLabel }}" title="Next verse ({{ $nextLabel }})">
+<a class="side-nav side-nav--next" href="{{ . }}" aria-label="Next verse {{ $nextLabel }}">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
 </a>
 {{ end }}
 
 {{/* Mere-Bible-inspired Floating Bottom Reader Control Dock */}}
 <nav class="reader-dock" aria-label="Verse navigation and reading controls">
-  <a class="dock-btn dock-btn--icon dock-btn--home" href="{{ "" | relURL }}" aria-label="Bhagavad Gita home" title="Home">ग</a>
+  <a class="dock-btn dock-btn--icon dock-btn--home" href="{{ "" | relURL }}" aria-label="Bhagavad Gita home">ग</a>
 
   {{ if $prevHref }}
-  <a class="dock-btn dock-btn--icon" href="{{ $prevHref }}" aria-label="Previous verse {{ $prevLabel }}" title="Previous ({{ $prevLabel }})">
+  <a class="dock-btn dock-btn--icon" href="{{ $prevHref }}" aria-label="Previous verse {{ $prevLabel }}">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
   </a>
   {{ else }}
@@ -151,21 +151,21 @@
     <svg class="dock-chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
   </button>
 
-  <button type="button" class="dock-btn dock-btn--pill dock-btn--lang" data-settings-toggle aria-controls="settings" aria-expanded="false" title="Toggle commentators and verse sections">
+  <button type="button" class="dock-btn dock-btn--pill dock-btn--lang" data-settings-toggle popovertarget="settings" aria-controls="settings" aria-expanded="false">
     <svg class="dock-sliders" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/><circle cx="5.5" cy="4" r="1.4" fill="currentColor"/><circle cx="10.5" cy="8" r="1.4" fill="currentColor"/><circle cx="6.5" cy="12" r="1.4" fill="currentColor"/></svg>
     <span class="lang-en">Sections</span>
     <span class="lang-hi" lang="hi">विभाग</span>
     <span class="dock-badge" data-dock-count>4/4</span>
   </button>
 
-  <button type="button" class="dock-btn dock-btn--icon dock-btn--bm" data-bookmark-current data-bm-ch="{{ $ch }}" data-bm-su="{{ $su }}" data-bm-ch-sa="{{ with $meta }}{{ .sa }}{{ end }}" data-bm-ch-en="{{ with $meta }}{{ .en }}{{ end }}" aria-pressed="false" aria-label="Bookmark verse {{ $ch }}.{{ $su }}" title="Bookmark verse">
+  <button type="button" class="dock-btn dock-btn--icon dock-btn--bm" data-bookmark-current data-bm-ch="{{ $ch }}" data-bm-su="{{ $su }}" data-bm-ch-sa="{{ with $meta }}{{ .sa }}{{ end }}" data-bm-ch-en="{{ with $meta }}{{ .en }}{{ end }}" aria-pressed="false" aria-label="Bookmark verse {{ $ch }}.{{ $su }}">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12a1 1 0 0 1 1 1v15l-7-4.5L5 20V5a1 1 0 0 1 1-1z"/></svg>
   </button>
 
-  <button type="button" class="dock-btn dock-btn--icon dock-btn--aa" data-appearance-toggle aria-controls="appearance" aria-expanded="false" aria-label="Appearance and text size" title="Appearance &amp; text size">Aa</button>
+  <button type="button" class="dock-btn dock-btn--icon dock-btn--aa" data-appearance-toggle popovertarget="appearance" aria-controls="appearance" aria-expanded="false" aria-label="Appearance and text size">Aa</button>
 
   {{ if $nextHref }}
-  <a class="dock-btn dock-btn--icon" href="{{ $nextHref }}" aria-label="Next verse {{ $nextLabel }}" title="Next ({{ $nextLabel }})">
+  <a class="dock-btn dock-btn--icon" href="{{ $nextHref }}" aria-label="Next verse {{ $nextLabel }}">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
   </a>
   {{ else }}

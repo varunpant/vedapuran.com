@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="text-scale" content="scale">
   <title>Rigveda: the complete Rig Veda for iPhone, iPad and Mac</title>
   <meta name="description" content="All 10,535 mantras of the Rig Veda in Sanskrit with Hindi and English, two-page book spread on Duo and iPad, word-by-word meanings, and offline semantic search.">
   <link rel="canonical" href="https://vedapuran.com/rigveda/">
@@ -51,6 +52,16 @@
 
   <link rel="preload" href="../fonts/tiro-sanskrit.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/vedapuran.css">
+  <script type="speculationrules">
+  {
+    "prefetch": [
+      {
+        "where": { "href_matches": "/*" },
+        "eagerness": "moderate"
+      }
+    ]
+  }
+  </script>
 
   <script type="application/ld+json">
   {
@@ -72,45 +83,48 @@
 </head>
 
 <body>
-  <nav class="crumb" aria-label="Site">
-    <a href="../" lang="sa" title="Vedapuran home">
-      <svg class="crumb-mark" viewBox="0 0 48 28" width="34" height="20" fill="none" aria-hidden="true">
-        <path d="M24 2c3.8 5.8 5.2 11 0 17.8-5.2-6.8-3.8-12 0-17.8Z" fill="url(#vp-crumb-g)"/>
-        <path d="M24 19.2c5.2-6.2 11.4-9 17.2-8.2-3.4 5.8-9 9.2-17.2 8.2Z" fill="url(#vp-crumb-g)" opacity=".85"/>
-        <path d="M24 19.2c-5.2-6.2-11.4-9-17.2-8.2 3.4 5.8 9 9.2 17.2 8.2Z" fill="url(#vp-crumb-g)" opacity=".85"/>
-        <path d="M24 20.2c7.2-2.8 14.4-2.8 20.6 0-5.2 3.4-12.4 3.8-20.6 0Z" fill="url(#vp-crumb-g)" opacity=".55"/>
-        <path d="M24 20.2c-7.2-2.8-14.4-2.8-20.6 0 5.2 3.4 12.4 3.8 20.6 0Z" fill="url(#vp-crumb-g)" opacity=".55"/>
-        <circle cx="24" cy="25.2" r="2.1" fill="#F7D884"/>
-        <defs>
-          <linearGradient id="vp-crumb-g" x1="3" y1="2" x2="45" y2="27" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stop-color="#C88C28"/>
-            <stop offset=".5" stop-color="#FCE498"/>
-            <stop offset="1" stop-color="#C88C28"/>
-          </linearGradient>
-        </defs>
-      </svg>
-      <span>वेद पुराण</span>
-    </a>
-  </nav>
-
-  <main class="app">
-    <div class="app-intro">
-      <h1 lang="sa">ऋग्वेद<span class="latin" lang="en">Rigveda</span></h1>
-      <p class="opening" lang="sa">अग्निमीळे पुरोहितं यज्ञस्य देवमृत्विजम्</p>
-      <p class="lede">The complete Rig Veda: 10,535 mantras in 1,028 hymns across ten mandalas, in Sanskrit with Hindi and English. One calm verse to a page on iPhone — and an open two-page book spread on Duo, iPad and Mac. Entirely offline.</p>
-      <a class="store" href="https://apps.apple.com/app/rigveda/id1480430857">
-        <img src="../img/app-store-badge/badge.png" alt="Download Rigveda on the App Store" width="512" height="162">
+  <header>
+    <nav class="crumb" aria-label="Site">
+      <a href="../" lang="sa">
+        <svg class="crumb-mark" viewBox="0 0 48 28" width="34" height="20" fill="none" aria-hidden="true">
+          <path d="M24 2c3.8 5.8 5.2 11 0 17.8-5.2-6.8-3.8-12 0-17.8Z" fill="url(#vp-crumb-g)"/>
+          <path d="M24 19.2c5.2-6.2 11.4-9 17.2-8.2-3.4 5.8-9 9.2-17.2 8.2Z" fill="url(#vp-crumb-g)" opacity=".85"/>
+          <path d="M24 19.2c-5.2-6.2-11.4-9-17.2-8.2 3.4 5.8 9 9.2 17.2 8.2Z" fill="url(#vp-crumb-g)" opacity=".85"/>
+          <path d="M24 20.2c7.2-2.8 14.4-2.8 20.6 0-5.2 3.4-12.4 3.8-20.6 0Z" fill="url(#vp-crumb-g)" opacity=".55"/>
+          <path d="M24 20.2c-7.2-2.8-14.4-2.8-20.6 0 5.2 3.4 12.4 3.8 20.6 0Z" fill="url(#vp-crumb-g)" opacity=".55"/>
+          <circle cx="24" cy="25.2" r="2.1" fill="#F7D884"/>
+          <defs>
+            <linearGradient id="vp-crumb-g" x1="3" y1="2" x2="45" y2="27" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#C88C28"/>
+              <stop offset=".5" stop-color="#FCE498"/>
+              <stop offset="1" stop-color="#C88C28"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span>वेद पुराण</span>
       </a>
-    </div>
+    </nav>
+  </header>
 
-    <figure class="phone">
-      <img src="../img/rigveda/app/v6-hero-360.webp" srcset="../img/rigveda/app/v6-hero-360.webp 360w, ../img/rigveda/app/v6-hero-720.webp 720w"
-           sizes="(max-width: 48rem) 72vw, 18.5rem" width="720" height="1564" fetchpriority="high" decoding="async"
-           alt="The Gayatri Mantra (Sukta 3.62.10) in Rigveda on iPhone with IAST transliteration, meaning, and word-by-word glossary.">
-    </figure>
-  </main>
+  <main class="app-main">
+    <section class="app-hero">
+      <div class="app-intro">
+        <h1 lang="sa">ऋग्वेद<span class="latin" lang="en">Rigveda</span></h1>
+        <p class="opening" lang="sa">अग्निमीळे पुरोहितं यज्ञस्य देवमृत्विजम्</p>
+        <p class="lede">The complete Rig Veda: 10,535 mantras in 1,028 hymns across ten mandalas, in Sanskrit with Hindi and English. One calm verse to a page on iPhone — and an open two-page book spread on Duo, iPad and Mac. Entirely offline.</p>
+        <a class="store" href="https://apps.apple.com/app/rigveda/id1480430857">
+          <img src="../img/app-store-badge/badge.svg" alt="Download Rigveda on the App Store" width="120" height="40" decoding="async">
+        </a>
+      </div>
 
-  <section class="tour" aria-label="What the app does">
+      <figure class="phone">
+        <img src="../img/rigveda/app/v6-hero-360.webp" srcset="../img/rigveda/app/v6-hero-360.webp 360w, ../img/rigveda/app/v6-hero-720.webp 720w"
+             sizes="(max-width: 48rem) 72vw, 18.5rem" width="720" height="1564" fetchpriority="high" decoding="async"
+             alt="The Gayatri Mantra (Sukta 3.62.10) in Rigveda on iPhone with IAST transliteration, meaning, and word-by-word glossary.">
+      </figure>
+    </section>
+
+    <section class="tour">
     <article class="feature">
       <div class="feature-text">
         <span class="device-tag">Duo &amp; Open Book</span>
@@ -208,10 +222,11 @@
       <h2>No account, no tracking, no network</h2>
       <p>The whole Rig Veda ships inside the app. There is no sign-in and no analytics, and it works on iPhone, iPad, Duo and Mac — on a plane, in a temple, or at home.</p>
       <a class="store" href="https://apps.apple.com/app/rigveda/id1480430857">
-        <img src="../img/app-store-badge/badge.png" alt="Download Rigveda on the App Store" width="512" height="162" loading="lazy">
+        <img src="../img/app-store-badge/badge.svg" alt="Download Rigveda on the App Store" width="120" height="40" loading="lazy" decoding="async">
       </a>
     </div>
   </section>
+  </main>
 
   <footer>
     <a href="support/">Support</a>
@@ -222,40 +237,7 @@
     <a href="../privacy/">Website privacy</a>
   </footer>
 
-  <script>
-    (function () {
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-      document.querySelectorAll('.phone, .tablet, .duo').forEach(function (el) {
-        var area = el.closest('.feature, .app') || el;
-        var maxY = el.classList.contains('duo') ? 7 : 10;
-        var maxX = el.classList.contains('duo') ? 5 : 7;
-        area.addEventListener('pointermove', function (e) {
-          var r = el.getBoundingClientRect();
-          var cx = r.left + r.width / 2;
-          var cy = r.top + r.height / 2;
-          var nx = Math.max(-1, Math.min(1, (e.clientX - cx) / (el.offsetWidth * 0.65)));
-          var ny = Math.max(-1, Math.min(1, (e.clientY - cy) / (el.offsetHeight * 0.65)));
-          var ry = nx * maxY;
-          var rx = -ny * maxX;
-          el.classList.add('is-tilting');
-          el.style.setProperty('--ry', ry.toFixed(2) + 'deg');
-          el.style.setProperty('--rx', rx.toFixed(2) + 'deg');
-          el.style.setProperty('--sx', (-ry * 0.9).toFixed(1) + 'px');
-          el.style.setProperty('--sy', (rx * 0.8).toFixed(1) + 'px');
-          el.style.setProperty('--mx', (((e.clientX - r.left) / r.width) * 100).toFixed(1) + '%');
-          el.style.setProperty('--my', (((e.clientY - r.top) / r.height) * 100).toFixed(1) + '%');
-        });
-        area.addEventListener('pointerleave', function () {
-          el.classList.remove('is-tilting');
-          el.style.setProperty('--ry', '0deg');
-          el.style.setProperty('--rx', '0deg');
-          el.style.setProperty('--sx', '0px');
-          el.style.setProperty('--sy', '0px');
-        });
-      });
-    })();
-  </script>
+  <script src="../js/tilt.js" defer></script>
   <script src="/cookies.js" defer></script>
 </body>
 </html>

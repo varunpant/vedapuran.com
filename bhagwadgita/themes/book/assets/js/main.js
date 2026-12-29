@@ -193,9 +193,6 @@
         shlokaReadBtn.setAttribute("aria-label", curRead
           ? "Verse " + here.chapter + "." + here.sutra + " marked as read. Activate to undo."
           : "Reading verse " + here.chapter + "." + here.sutra + ". Marks as read after 5 seconds.");
-        shlokaReadBtn.setAttribute("title", curRead
-          ? (currentLang === "hi" ? "पढ़ा गया (हटाने के लिए दबाएँ)" : "Marked as read (tap to undo)")
-          : (currentLang === "hi" ? "५ सेकंड में स्वतः पढ़ा चिह्नित होगा" : "Marks read automatically in 5s"));
         var vArc = shlokaReadBtn.querySelector("[data-verse-ring-arc]");
         if (vArc && curRead) vArc.style.strokeDashoffset = "0";
       }
@@ -325,33 +322,82 @@
     });
   }
 
-  /* ---------- panel manager (only one popover open at a time) ------- */
+  /* ---------- panel manager (native Popover API + fallback) --------- */
 
   var PANEL_IDS = ["appearance", "settings", "bookmarks", "progress"];
+  var SUPPORTS_POPOVER = typeof HTMLElement !== "undefined" && Object.hasOwn(HTMLElement.prototype, "popover");
+  var lastPanelTrigger = null;
 
-  function setPanel(id, open, fromDock) {
-    for (var i = 0; i < PANEL_IDS.length; i++) {
-      var pid = PANEL_IDS[i];
+  function isPanelOpen(el) {
+    if (!el) return false;
+    return SUPPORTS_POPOVER ? el.matches(":popover-open") : el.classList.contains("is-open");
+  }
+
+  function syncPanelAria(pid, isOpen) {
+    var btns = document.querySelectorAll("[data-" + pid + "-toggle]");
+    for (var b = 0; b < btns.length; b++) {
+      btns[b].setAttribute("aria-expanded", isOpen ? "true" : "false");
+    }
+  }
+
+  if (SUPPORTS_POPOVER) {
+    for (var pi = 0; pi < PANEL_IDS.length; pi++) {
+      (function (pid) {
+        var el = document.getElementById(pid);
+        if (!el) return;
+        el.addEventListener("toggle", function (e) {
+          var opened = e.newState === "open";
+          syncPanelAria(pid, opened);
+          if (opened && pid === "bookmarks") renderBookmarks();
+          if (opened && pid === "progress") syncProgressUI();
+        });
+      })(PANEL_IDS[pi]);
+    }
+  }
+
+  function setPanel(id, open, fromDock, triggerEl) {
+    if (SUPPORTS_POPOVER) {
+      if (!open || !id) {
+        for (var i = 0; i < PANEL_IDS.length; i++) {
+          var openEl = document.getElementById(PANEL_IDS[i]);
+          if (openEl && openEl.matches(":popover-open")) {
+            try { openEl.hidePopover(); } catch (e) {}
+          }
+        }
+        return;
+      }
+      var target = document.getElementById(id);
+      if (!target) return;
+      if (triggerEl) lastPanelTrigger = triggerEl;
+      target.classList.toggle("panel--dock", !!fromDock);
+      target.classList.toggle("panel--right", id === "progress" && !fromDock);
+      try { target.showPopover(); } catch (e) {}
+      return;
+    }
+
+    for (var k = 0; k < PANEL_IDS.length; k++) {
+      var pid = PANEL_IDS[k];
       var el = document.getElementById(pid);
       var shouldOpen = pid === id && open;
       if (el) {
-        el.hidden = !shouldOpen;
+        el.classList.toggle("is-open", shouldOpen);
         if (shouldOpen) {
           el.classList.toggle("panel--dock", !!fromDock);
           el.classList.toggle("panel--right", pid === "progress" && !fromDock);
         }
       }
-      var btns = document.querySelectorAll("[data-" + pid + "-toggle]");
-      for (var b = 0; b < btns.length; b++) {
-        btns[b].setAttribute("aria-expanded", shouldOpen ? "true" : "false");
-      }
+      syncPanelAria(pid, shouldOpen);
       if (shouldOpen && pid === "bookmarks") renderBookmarks();
       if (shouldOpen && pid === "progress") syncProgressUI();
     }
   }
 
-  function closeAllPanels() {
+  function closeAllPanels(restoreFocus) {
     setPanel("", false, false);
+    if (restoreFocus && lastPanelTrigger) {
+      lastPanelTrigger.focus({ preventScroll: true });
+      lastPanelTrigger = null;
+    }
   }
 
   for (var p = 0; p < PANEL_IDS.length; p++) {
@@ -359,33 +405,41 @@
       var btns = document.querySelectorAll("[data-" + pid + "-toggle]");
       for (var b = 0; b < btns.length; b++) {
         btns[b].addEventListener("click", function (e) {
-          e.stopPropagation();
           var el = document.getElementById(pid);
           if (!el) return;
           if (root.classList.contains("nav-open")) setNav(false);
           var fromDock = !!(this.closest && this.closest(".reader-dock"));
-          setPanel(pid, el.hidden, fromDock);
+          if (SUPPORTS_POPOVER) {
+            /* Positioning classes before native popovertarget toggles the popover */
+            el.classList.toggle("panel--dock", fromDock);
+            el.classList.toggle("panel--right", pid === "progress" && !fromDock);
+            lastPanelTrigger = this;
+          } else {
+            e.stopPropagation();
+            setPanel(pid, !isPanelOpen(el), fromDock, this);
+          }
         });
       }
     })(PANEL_IDS[p]);
   }
 
-  var crosses = document.querySelectorAll("[data-close-panel]");
-  for (var x = 0; x < crosses.length; x++) {
-    crosses[x].addEventListener("click", function () {
-      closeAllPanels();
+  if (!SUPPORTS_POPOVER) {
+    var crosses = document.querySelectorAll("[data-close-panel]");
+    for (var x = 0; x < crosses.length; x++) {
+      crosses[x].addEventListener("click", function () {
+        closeAllPanels(true);
+      });
+    }
+    document.addEventListener("click", function (e) {
+      for (var i = 0; i < PANEL_IDS.length; i++) {
+        var el = document.getElementById(PANEL_IDS[i]);
+        if (isPanelOpen(el) && !el.contains(e.target)) {
+          closeAllPanels(false);
+          break;
+        }
+      }
     });
   }
-
-  document.addEventListener("click", function (e) {
-    for (var i = 0; i < PANEL_IDS.length; i++) {
-      var el = document.getElementById(PANEL_IDS[i]);
-      if (el && !el.hidden && !el.contains(e.target)) {
-        closeAllPanels();
-        break;
-      }
-    }
-  });
 
   /* ---------- Mere-Bible-style left drawer + lazy 701-verse grid ---- */
 
@@ -430,6 +484,11 @@
       var active = tabs[i].getAttribute("data-nav-tab") === tabName;
       tabs[i].classList.toggle("is-active", active);
       tabs[i].setAttribute("aria-selected", active ? "true" : "false");
+      if (active) {
+        tabs[i].setAttribute("focusgroupstart", "");
+      } else {
+        tabs[i].removeAttribute("focusgroupstart");
+      }
     }
     for (var j = 0; j < panels.length; j++) {
       panels[j].hidden = panels[j].getAttribute("data-nav-panel") !== tabName;
@@ -444,11 +503,31 @@
         setNavTab(this.getAttribute("data-nav-tab"));
       });
     }
+    var navTabList = nav.querySelector(".sidenav__tabs");
+    if (navTabList && !Object.hasOwn(HTMLElement.prototype, "focusGroup")) {
+      navTabList.addEventListener("keydown", function (e) {
+        var idx = Array.prototype.indexOf.call(navTabBtns, document.activeElement);
+        if (idx === -1) return;
+        var nextIdx = -1;
+        if (e.key === "ArrowRight") nextIdx = (idx + 1) % navTabBtns.length;
+        else if (e.key === "ArrowLeft") nextIdx = (idx - 1 + navTabBtns.length) % navTabBtns.length;
+        else if (e.key === "Home") nextIdx = 0;
+        else if (e.key === "End") nextIdx = navTabBtns.length - 1;
+        if (nextIdx !== -1) {
+          e.preventDefault();
+          e.stopPropagation();
+          navTabBtns[nextIdx].focus();
+          setNavTab(navTabBtns[nextIdx].getAttribute("data-nav-tab"));
+        }
+      });
+    }
   }
+
+  var backgroundLandmarks = document.querySelectorAll("header.header, nav.rail, main#content, footer.footer, nav.reader-dock, .side-nav");
 
   function setNav(open, triggerEl) {
     if (open) {
-      closeAllPanels();
+      closeAllPanels(false);
       if (triggerEl) lastNavTrigger = triggerEl;
       syncProgressUI();
       if (nav && here) {
@@ -461,7 +540,13 @@
       }
     }
     root.classList.toggle("nav-open", open);
-    if (nav) nav.setAttribute("aria-hidden", open ? "false" : "true");
+    if (nav) {
+      nav.setAttribute("aria-hidden", open ? "false" : "true");
+      nav.inert = !open;
+    }
+    for (var bg = 0; bg < backgroundLandmarks.length; bg++) {
+      backgroundLandmarks[bg].inert = open;
+    }
     if (backdrop) backdrop.hidden = !open;
     for (var i = 0; i < toggles.length; i++) {
       toggles[i].setAttribute("aria-expanded", open ? "true" : "false");
@@ -508,14 +593,17 @@
     }, { passive: true });
   }
 
-  /* Accordion toggle: lazy-populate chapter verses + keep one chapter open */
+  /* Accordion toggle: lazy-populate chapter verses (+ exclusive fallback if details[name] unsupported) */
+  var SUPPORTS_DETAILS_NAME = typeof HTMLDetailsElement !== "undefined" && Object.hasOwn(HTMLDetailsElement.prototype, "name");
   var chapters = nav ? nav.querySelectorAll(".chapter") : [];
   for (var d = 0; d < chapters.length; d++) {
     chapters[d].addEventListener("toggle", function () {
       if (!this.open) return;
       populateChapterGrid(this);
-      for (var j = 0; j < chapters.length; j++) {
-        if (chapters[j] !== this) chapters[j].open = false;
+      if (!SUPPORTS_DETAILS_NAME) {
+        for (var j = 0; j < chapters.length; j++) {
+          if (chapters[j] !== this) chapters[j].open = false;
+        }
       }
     });
   }
@@ -845,10 +933,10 @@
           ? "बुकमार्क " + fmtNum(ch) + "." + fmtNum(su) + " हटाया गया"
           : "Removed bookmark " + ch + "." + su);
       } else {
-        var saCode = document.querySelector(".shloka-lines--sa code");
-        var iastCode = document.querySelector(".shloka-lines--iast code");
-        var firstSa = saCode ? saCode.textContent.trim().split("\n")[0].trim() : "";
-        var firstIast = iastCode ? iastCode.textContent.trim().split("\n")[0].trim() : "";
+        var saEl = document.querySelector(".shloka-lines--sa");
+        var iastEl = document.querySelector(".shloka-lines--iast");
+        var firstSa = saEl ? saEl.textContent.trim().split("\n")[0].trim() : "";
+        var firstIast = iastEl ? iastEl.textContent.trim().split("\n")[0].trim() : "";
         list.push({ ch: ch, su: su, chSa: chSa, chEn: chEn, sa: firstSa, iast: firstIast });
         writeBookmarks(list);
         showToast(currentLang === "hi"
@@ -874,6 +962,7 @@
 
   /* ---------- horizontal touch swipe + keyboard navigation ---------- */
 
+  var REDUCED_MOTION = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
   var swipeStage = document.querySelector("[data-swipe-stage]");
   var prevUrl = swipeStage ? swipeStage.getAttribute("data-prev-url") : "";
   var nextUrl = swipeStage ? swipeStage.getAttribute("data-next-url") : "";
@@ -917,7 +1006,9 @@
         dx = Math.max(-140, Math.min(140, curX * 0.55));
       }
 
-      pageEl.style.transform = "translate3d(" + dx + "px, 0, 0)";
+      if (!REDUCED_MOTION || !REDUCED_MOTION.matches) {
+        pageEl.style.transform = "translate3d(" + dx + "px, 0, 0)";
+      }
       if (prevHint) prevHint.style.opacity = curX > 24 && prevUrl ? Math.min(1, curX / 90) : 0;
       if (nextHint) nextHint.style.opacity = curX < -24 && nextUrl ? Math.min(1, -curX / 90) : 0;
     }, { passive: true });
@@ -925,16 +1016,27 @@
     function finishSwipe() {
       if (locked !== "h") return;
       var threshold = 52;
-      pageEl.classList.add("is-sliding");
+      var reduce = REDUCED_MOTION && REDUCED_MOTION.matches;
       if (dx > threshold && prevUrl) {
-        pageEl.style.transform = "translate3d(42%, 0, 0)";
-        pageEl.style.opacity = "0";
-        setTimeout(function () { window.location.href = prevUrl; }, 160);
+        if (reduce) {
+          window.location.href = prevUrl;
+        } else {
+          pageEl.classList.add("is-sliding");
+          pageEl.style.transform = "translate3d(42%, 0, 0)";
+          pageEl.style.opacity = "0";
+          setTimeout(function () { window.location.href = prevUrl; }, 160);
+        }
       } else if (dx < -threshold && nextUrl) {
-        pageEl.style.transform = "translate3d(-42%, 0, 0)";
-        pageEl.style.opacity = "0";
-        setTimeout(function () { window.location.href = nextUrl; }, 160);
+        if (reduce) {
+          window.location.href = nextUrl;
+        } else {
+          pageEl.classList.add("is-sliding");
+          pageEl.style.transform = "translate3d(-42%, 0, 0)";
+          pageEl.style.opacity = "0";
+          setTimeout(function () { window.location.href = nextUrl; }, 160);
+        }
       } else {
+        pageEl.classList.add("is-sliding");
         pageEl.style.transform = "";
         if (prevHint) prevHint.style.opacity = 0;
         if (nextHint) nextHint.style.opacity = 0;
@@ -949,18 +1051,18 @@
 
   /* ---------- auto-hide reader chrome on inactivity (2 min) --------- */
 
+  function anyOverlayOpen() {
+    if (root.classList.contains("nav-open")) return true;
+    for (var i = 0; i < PANEL_IDS.length; i++) {
+      var el = document.getElementById(PANEL_IDS[i]);
+      if (isPanelOpen(el)) return true;
+    }
+    return false;
+  }
+
   if (pageEl) {
     var IDLE_MS = 120000;
     var idleTimer = null;
-
-    function anyOverlayOpen() {
-      if (root.classList.contains("nav-open")) return true;
-      for (var i = 0; i < PANEL_IDS.length; i++) {
-        var el = document.getElementById(PANEL_IDS[i]);
-        if (el && !el.hidden) return true;
-      }
-      return false;
-    }
 
     function wakeChrome() {
       if (root.classList.contains("is-idle")) {
@@ -983,9 +1085,10 @@
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") {
       if (root.classList.contains("nav-open")) setNav(false);
-      closeAllPanels();
+      if (!SUPPORTS_POPOVER) closeAllPanels(true);
       return;
     }
+    if (anyOverlayOpen()) return;
     var tag = e.target && e.target.tagName;
     if (tag === "INPUT" || tag === "TEXTAREA" || e.metaKey || e.ctrlKey || e.altKey) return;
 

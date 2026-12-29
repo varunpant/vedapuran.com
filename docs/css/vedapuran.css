@@ -10,7 +10,9 @@
   font-display: swap;
 }
 
-@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
 
 :root {
   color-scheme: dark;
@@ -20,7 +22,7 @@
   --leaf: #E9CF94;
   --leaf-edge: #CFAE6A;
   --ink: #2A1709;
-  --sindoor: #B3261E;
+  --sindoor: #931D17;
   --kesari: #F39A1E;
   --leaf-soft: rgba(233, 207, 148, .9);
   --leaf-dim: rgba(233, 207, 148, .8);
@@ -60,9 +62,32 @@ a:focus-visible {
   border-radius: 4px;
 }
 
+.palm a:focus-visible {
+  outline-color: var(--ink);
+}
+
+.sr-only:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.ref {
+  font-variant-numeric: lining-nums tabular-nums;
+  font-weight: 600;
+  color: var(--gold);
+}
+
 /* ---- palm leaf: the one surface everything is written on ------- */
 
 .palm {
+  color-scheme: light;
   color: var(--ink);
   /* The fibre that runs the length of a leaf. */
   background:
@@ -112,9 +137,10 @@ a:focus-visible {
 .masthead h1 {
   margin: 0;
   font-weight: 400;
-  font-size: clamp(3.15rem, 11vw, 5rem);
+  font-size: clamp(3.15rem, 1.4rem + 5.5vw, 5rem);
   line-height: 1.18;
   color: var(--gold);
+  text-wrap: balance;
 }
 
 .masthead-sa {
@@ -161,9 +187,10 @@ a:focus-visible {
 .lede {
   max-width: 34rem;
   margin: 1.15rem auto 0;
-  font-size: clamp(1.06rem, 2.5vw, 1.2rem);
+  font-size: clamp(1.06rem, 0.98rem + 0.5vw, 1.2rem);
   line-height: 1.6;
   color: var(--leaf-soft);
+  text-wrap: pretty;
 }
 
 /* ---- hub: the pothi, one leaf per work -------------------------- */
@@ -255,7 +282,7 @@ a:focus-visible {
   padding-right: clamp(1.25rem, 4vw, 2.5rem);
   border-right: 1px solid rgba(42, 23, 9, .2);
   font-weight: 400;
-  font-size: clamp(1.9rem, 5vw, 2.45rem);
+  font-size: clamp(1.9rem, 1.35rem + 2.2vw, 2.45rem);
   line-height: 1.2;
   color: var(--sindoor);
   white-space: nowrap;
@@ -265,7 +292,7 @@ a:focus-visible {
 
 .opening {
   margin: 0;
-  font-size: clamp(1.15rem, 2.6vw, 1.35rem);
+  font-size: clamp(1.15rem, 1rem + 0.8vw, 1.35rem);
   line-height: 1.5;
 }
 
@@ -343,7 +370,7 @@ a:focus-visible {
   filter: drop-shadow(0 2px 10px rgba(252, 228, 152, .45));
 }
 
-.app .latin,
+.app-hero .latin,
 .doc .latin {
   display: block;
   margin-top: .45rem;
@@ -351,9 +378,16 @@ a:focus-visible {
   letter-spacing: .2em;
 }
 
-main.app {
+main.app-main {
+  max-width: none;
+  padding: 0;
+}
+
+.app-hero {
+  width: 100%;
   max-width: 64rem;
-  padding-top: clamp(2rem, 7vh, 4.5rem);
+  margin: 0 auto;
+  padding: clamp(2rem, 7vh, 4.5rem) 1.25rem 3rem;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   grid-template-areas: "intro phone";
@@ -362,23 +396,24 @@ main.app {
 }
 
 .app-intro  { grid-area: intro; }
-.app > .phone { grid-area: phone; }
+.app-hero > .phone { grid-area: phone; }
 
-.app h1 {
+.app-hero h1 {
   margin: 0;
   font-weight: 400;
-  font-size: clamp(3rem, 9vw, 4.5rem);
+  font-size: clamp(3rem, 1.5rem + 4.5vw, 4.5rem);
   line-height: 1.1;
   color: var(--gold);
+  text-wrap: balance;
 }
 
-.app .opening {
+.app-hero .opening {
   margin-top: 1rem;
   color: var(--leaf);
-  font-size: clamp(1.25rem, 3vw, 1.5rem);
+  font-size: clamp(1.25rem, 1.05rem + 1vw, 1.5rem);
 }
 
-.app .lede {
+.app-hero .lede {
   margin: .75rem 0 0;
   max-width: 30rem;
 }
@@ -402,8 +437,6 @@ main.app {
 .duo {
   --rx: 0deg;
   --ry: 0deg;
-  --sx: 0px;
-  --sy: 0px;
   --mx: 50%;
   --my: 50%;
   position: relative;
@@ -413,18 +446,15 @@ main.app {
   background: #1C0808;
   box-shadow:
     inset 0 0 0 1px rgba(224, 176, 74, .45),
-    var(--sx) calc(30px + var(--sy)) 54px -22px rgba(0, 0, 0, .74);
+    0 30px 54px -22px rgba(0, 0, 0, .74);
   transform: perspective(1100px) rotateX(var(--rx)) rotateY(var(--ry));
-  transition: transform .75s cubic-bezier(.16, 1, .3, 1), box-shadow .75s cubic-bezier(.16, 1, .3, 1);
-  will-change: transform;
+  transition: transform .75s cubic-bezier(.16, 1, .3, 1);
 }
 .phone.is-tilting,
 .tablet.is-tilting,
 .duo.is-tilting {
-  box-shadow:
-    inset 0 0 0 1px rgba(252, 228, 152, .65),
-    var(--sx) calc(32px + var(--sy)) 60px -20px rgba(0, 0, 0, .82);
-  transition: transform .24s cubic-bezier(.22, 1, .36, 1), box-shadow .28s ease-out;
+  will-change: transform;
+  transition: transform .24s cubic-bezier(.22, 1, .36, 1);
 }
 .phone::before,
 .tablet::before,
@@ -521,17 +551,24 @@ main.app {
 .feature .tablet { width: clamp(17rem, 32vw, 23.5rem); }
 .feature .duo    { width: clamp(20rem, 42vw, 31rem); }
 
+.feature:nth-child(n+2) {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 34rem;
+}
+
 .feature h2 {
   margin: 0;
   font-weight: 400;
-  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  font-size: clamp(1.75rem, 1.25rem + 1.8vw, 2.25rem);
   line-height: 1.2;
   color: var(--gold);
+  text-wrap: balance;
 }
 .feature p {
   max-width: 28rem;
   margin: .9rem 0 0;
   color: var(--leaf-soft);
+  text-wrap: pretty;
 }
 
 .closing {
@@ -539,6 +576,8 @@ main.app {
   max-width: 46rem;
   margin: 0 auto;
   padding: 1rem 1.25rem 3.5rem;
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 18rem;
 }
 .closing-leaf {
   position: relative;
@@ -562,9 +601,10 @@ main.app {
 .closing-leaf h2 {
   margin: 0;
   font-weight: 400;
-  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-size: clamp(1.5rem, 1.15rem + 1.4vw, 2rem);
   line-height: 1.25;
   color: var(--sindoor);
+  text-wrap: balance;
 }
 .closing-leaf p { max-width: 30rem; margin: .75rem auto 0; }
 .closing-leaf .store { margin-top: 1.4rem; }
@@ -606,7 +646,7 @@ footer a + a { margin-left: .8rem; }
 
 /* App page: one column, the phone between the pitch and the detail. */
 @media (max-width: 48rem) {
-  main.app {
+  .app-hero {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
       "intro"
@@ -623,7 +663,7 @@ footer a + a { margin-left: .8rem; }
   .feature .phone  { justify-self: center; width: min(16rem, 70vw); }
   .feature .tablet { justify-self: center; width: min(22rem, 86vw); }
   .feature .duo    { justify-self: center; width: min(28rem, 94vw); }
-  .app .lede { margin-left: auto; margin-right: auto; }
+  .app-hero .lede { margin-left: auto; margin-right: auto; }
   .phone {
     justify-self: center;
     width: min(17rem, 72vw);
@@ -661,9 +701,10 @@ main.doc { max-width: 42rem; padding-top: clamp(2rem, 6vh, 4rem); }
 .doc h1 {
   margin: 0;
   font-weight: 400;
-  font-size: clamp(2.6rem, 8vw, 3.5rem);
+  font-size: clamp(2.6rem, 1.6rem + 3.5vw, 3.5rem);
   line-height: 1.15;
   color: var(--gold);
+  text-wrap: balance;
 }
 .doc h1 .latin { font-size: 1.25rem; }
 .doc .lede { margin: 1rem 0 0; max-width: none; }
@@ -673,8 +714,9 @@ main.doc { max-width: 42rem; padding-top: clamp(2rem, 6vh, 4rem); }
   font-size: 1.6rem;
   line-height: 1.25;
   color: var(--gold);
+  text-wrap: balance;
 }
-.doc p { margin: .6rem 0 0; }
+.doc p { margin: .6rem 0 0; text-wrap: pretty; }
 .doc a { color: var(--gold); text-underline-offset: 3px; }
 .doc a:hover { color: #F0C868; }
 
@@ -715,8 +757,44 @@ main.doc { max-width: 42rem; padding-top: clamp(2rem, 6vh, 4rem); }
 .doc summary:hover { color: var(--gold); }
 .doc summary:focus-visible { outline: 3px solid var(--kesari); outline-offset: 2px; border-radius: 4px; }
 .doc details p { margin: 0 0 1rem; color: var(--leaf-soft); }
+.doc details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+.doc details:not([open])::details-content {
+  block-size: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .doc details::details-content {
+    transition: block-size .28s ease-in-out, content-visibility .28s ease-in-out, display .28s ease-in-out;
+    transition-behavior: allow-discrete;
+  }
+}
 .key {
   padding: 0 .35em;
   border: 1px solid rgba(233, 207, 148, .5);
   border-radius: 4px;
+}
+
+/* ---- Forced Colors Mode (Windows High Contrast) ----------------- */
+
+@media (forced-colors: active) {
+  .masthead-sa {
+    background: none;
+    color: CanvasText;
+    filter: none;
+  }
+  .card,
+  .closing-leaf,
+  .contact,
+  .device-tag {
+    border: 1px solid CanvasText;
+  }
+  a:focus-visible,
+  .palm a:focus-visible,
+  .card:has(.stretch:focus-visible),
+  .doc summary:focus-visible {
+    outline-color: Highlight;
+  }
 }
