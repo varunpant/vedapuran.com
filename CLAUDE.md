@@ -35,14 +35,12 @@ visitor accepts Google Analytics.
   `fonts/tiro-sanskrit.woff2` and **subset to the characters these pages use**.
   A letter the file lacks silently falls back to another face, so run
   `python3 tools/cut_font.py` after any copy change.
-- **Icons:** two palm leaves from the pothi, as the hub draws them: rounded
-  ends, red margin rules, string holes, on kumkum. The home-screen sizes add
-  lines of script hung from a shirorekha; the tab icon leaves them out, because
-  they blur at 16 px.
-  `favicon.svg` is the source for the tab icon. `favicon.ico` (16/32/48),
-  `apple-touch-icon.png` (180) and `icon-192/512.png` (full bleed, maskable)
-  are rasterised from it. The Gita site under `bhagwadgita/` keeps its own icon,
-  the app's mark.
+- **Icons:** the gold lotus from the masthead, on kumkum. `favicon.svg` is the
+  source; `favicon.ico` (16/32/48), `icon-96.png` (what Google Search shows),
+  `apple-touch-icon.png` (180) and `icon-192/512.png` (full bleed, maskable) are
+  rasterised from it. After changing one, raise the `?v=` on its links, or
+  browsers and Google keep the old one. The Gita site under `bhagwadgita/`
+  keeps its own icon, the app's mark.
 - **Sitemap:** run `python3 tools/make_sitemap.py` after adding or changing a
   page. It writes `src/sitemap.xml` with dates from git. The Gita site makes its
   own (`layouts/sitemap.xml`).
