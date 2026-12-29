@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-GitHub Pages repo for **vedapuran.com**. Pages serves `master` / `docs/`.
+GitHub Pages repo for **vedapuran.com**. Pages serves `main` / `docs/`.
 
 | Path | What | Built by |
 | --- | --- | --- |
@@ -118,7 +118,7 @@ bhagwadgita/
 ### Commands
 
 ```bash
-./publish.sh                        # build, commit everything, push master (= deploy)
+./publish.sh                        # build, commit everything, push main (= deploy)
 cd bhagwadgita && hugo server -D    # preview at localhost:1313/bhagwadgita/
 cd bhagwadgita && python3 main.py   # regenerate content/ (offline, no venv needed)
 ```

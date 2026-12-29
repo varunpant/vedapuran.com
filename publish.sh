@@ -1,6 +1,6 @@
 #!/bin/bash
 # Build the Bhagavad Gita site into docs/bhagwadgita/ and deploy.
-# GitHub Pages serves master/docs, so the commit *is* the deploy.
+# GitHub Pages serves main/docs, so the commit *is* the deploy.
 # The hub pages (src/ -> docs/) are hand-copied and not touched here.
 set -e
 cd "$(dirname "$0")"
@@ -12,4 +12,4 @@ git add .
 msg="rebuilding bhagwadgita `date`"
 [ $# -eq 1 ] && msg="$1"
 git commit -m "$msg"
-git push origin master
+git push origin main
