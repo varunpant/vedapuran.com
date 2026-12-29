@@ -1,0 +1,15 @@
+{{- /* Home, then each chapter followed by its verses, in reading order. Dates come
+from git (config.toml), so they move only when a page's own text does. Google
+ignores changefreq and priority, so they are left out. */ -}}
+{{ printf "<?xml version=\"1.0\" encoding=\"utf-8\"?>" | safeHTML }}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{{- define "sitemap-url" }}
+  <url><loc>{{ .Permalink }}</loc><lastmod>{{ .Lastmod.UTC.Format "2006-01-02T15:04:05Z" }}</lastmod></url>
+{{- end }}
+{{- template "sitemap-url" site.Home }}
+{{- range seq 18 }}
+{{- $verses := sort (where site.RegularPages "Params.chapter" .) "Params.sutra" }}
+{{- template "sitemap-url" (index $verses 0).CurrentSection }}
+{{- range $verses }}{{ template "sitemap-url" . }}{{ end }}
+{{- end }}
+</urlset>

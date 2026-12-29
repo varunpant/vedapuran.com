@@ -97,7 +97,7 @@
 <meta name="theme-color" content="#5B1616">
 <meta name="color-scheme" content="dark light">
 <meta name="apple-itunes-app" content="app-id=6808530056">
-<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<meta name="robots" content="{{ if eq .Kind "404" }}noindex{{ else }}index{{ end }}, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 
 {{/* LLM, Dublin Core & Scholarly Citation Metadata */}}

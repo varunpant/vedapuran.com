@@ -13,14 +13,16 @@ enableRobotsTXT = true
 # only produced empty pages for crawlers to index.
 disableKinds = ["taxonomy", "term"]
 
+# A page's last change is the last commit to its file, for the sitemap.
+enableGitInfo = true
+
 [params]
 	author = "baba"
 	description = "Read the complete Srimad Bhagavad Gita online — Sanskrit shloka with Hindi and English translation and commentary."
 	bio = ""
 
-[sitemap]
-	changefreq = "monthly"
-	priority = 0.7
+[frontmatter]
+	lastmod = [":git", "lastmod", "date"]
 
 [markup.goldmark.renderer]
 	unsafe = true

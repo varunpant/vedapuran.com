@@ -43,6 +43,9 @@ visitor accepts Google Analytics.
   `apple-touch-icon.png` (180) and `icon-192/512.png` (full bleed, maskable)
   are rasterised from it. The Gita site under `bhagwadgita/` keeps its own icon,
   the app's mark.
+- **Sitemap:** run `python3 tools/make_sitemap.py` after adding or changing a
+  page. It writes `src/sitemap.xml` with dates from git. The Gita site makes its
+  own (`layouts/sitemap.xml`).
 - **404.html** is served at any missing path, so its URLs are root-absolute.
 - **Rigveda page** (`rigveda/index.html`) is the app's marketing page, written
   for **version 2.0** (the SwiftUI rebuild: iPhone, iPad and Mac, iOS 17+).
