@@ -4,7 +4,7 @@ GitHub Pages repo for **vedapuran.com**. Pages serves `main` / `docs/`.
 
 | Path | What | Built by |
 | --- | --- | --- |
-| `src/` → `docs/` | Hand-written hub: landing page, `rigveda/` app pages (index, privacy, support), 404 | `rsync` (below) |
+| `src/` → `docs/` | Hand-written hub: landing page, app pages for `gita/` and the four Vedas (`rigveda/`, `yajurveda/`, `samaveda/`, `atharvaveda/`) (index, privacy, support), 404 | `rsync` (below) |
 | `bhagwadgita/` → `docs/bhagwadgita/` | Hugo site: all 701 verses of the Bhagavad Gita, served at **vedapuran.com/bhagwadgita/** | `./publish.sh` |
 
 `docs/` is build output **and** the deploy: whatever is committed there is live
@@ -52,6 +52,36 @@ visitor accepts Google Analytics.
   `design/screenshots/app-screenshots/v5/raw/iphone/`, converted to WebP at
   360 and 720 wide in `img/rigveda/app/`. When a newer store set lands, take
   its raw captures, not the captioned store frames.
+- **Yajurveda, Samaveda and Atharvaveda pages** follow the Rigveda page. Their
+  apps are not on the App Store yet: the hub leaves and the pages say so in a
+  `.soon` line. When one goes on sale, put the badge and the `apple-itunes-app`,
+  `al:ios` and `installUrl` entries in, as on the Rigveda page. Their screens are
+  the raw captures in each app repo's `appstore/screenshots/v1/raw/`.
+- **Two pages** show only on an open iPhone Duo, or on another iPhone held
+  sideways if turned on in Settings. iPad and Mac always show one page: never
+  say otherwise. The Duo pictures are real captures from `raw/duo/`.
+  Each app page has a section that stays in place while its four theme
+  pictures change on scroll (`.themes` in `vedapuran.css`); browsers without
+  scroll-driven animation, and readers who ask for less motion, see them in a
+  row. When a screen in the apps changes, replace its pictures here and in the
+  link previews (`img/*-ios-ipad-mac-app.jpg`), and raise their `?v=`.
+- **Wording:** formal, professional English in complete sentences. No slogans,
+  chatty phrases, jargon or contractions. Write "please contact us", not "write
+  to me". For offline use: "available without an internet connection". For
+  privacy: "No signup, no tracking, always on your device".
+- **Review after each pass:** after every change to the site, read all the text
+  on each changed page again, including titles, descriptions, picture
+  descriptions and the cookie notice. Correct anything informal, unclear or
+  untrue before showing it or publishing it.
+- **Google check:** every time, before publishing or when a review is
+  requested, first get the latest version of Google's `modern-web-guidance` skill
+  (`claude plugin update modern-web-guidance@googlechrome`, and always call its
+  tool as `npx -y modern-web-guidance@latest`), then run it on `src/`: its
+  `legacy-scan`, and the guides for anything that changed. Then run Lighthouse
+  on the changed pages from a local server. Fix what they find. When publishing, copy to
+  `docs/` and push only after that.
+- **Silent features:** the flower that marks a mantra also found in the Rig Veda
+  is never mentioned on the site.
 - `rigveda/support.html` is the App Store support page: contact (the address the
   privacy policy already publishes), common questions, requirements. Its
   answers and its iOS 15.5 requirement still describe **1.x**: update both

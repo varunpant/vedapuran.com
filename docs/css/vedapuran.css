@@ -317,6 +317,7 @@ a:focus-visible {
 .read {
   display: inline-flex;
   align-items: center;
+  gap: .28em; /* the space either side of the screen-reader words, which flex drops */
   min-height: 44px;
   color: var(--sindoor);
   font-size: 1.0625rem;
@@ -424,6 +425,15 @@ main.app-main {
   line-height: 0;
 }
 .store img { display: block; width: auto; height: 3.25rem; }
+/* An app that is announced but not on sale yet. */
+.soon {
+  display: inline-block;
+  margin-top: 1.5rem;
+  font-style: italic;
+  color: var(--leaf-dim);
+}
+.ways .soon { margin-top: 0; color: inherit; opacity: .8; }
+.closing-leaf .soon { color: inherit; }
 .alt-link {
   margin: .9rem 0 0;
   font-size: 1rem;
@@ -511,21 +521,6 @@ main.app-main {
 .phone img  { border-radius: 2rem; }
 .tablet img { border-radius: 1.1rem; }
 .duo img    { border-radius: .9rem; }
-
-.device-tag {
-  display: inline-block;
-  margin-bottom: .65rem;
-  padding: .18rem .7rem;
-  border-radius: 999px;
-  border: 1px solid rgba(224, 176, 74, .38);
-  background: rgba(224, 176, 74, .1);
-  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-  font-size: .72rem;
-  font-weight: 600;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: var(--gold);
-}
 
 /* ---- app page: the tour, one feature per row, sides alternating ---- */
 
@@ -662,7 +657,7 @@ footer a + a { margin-left: .8rem; }
   .feature p { margin-left: auto; margin-right: auto; }
   .feature .phone  { justify-self: center; width: min(16rem, 70vw); }
   .feature .tablet { justify-self: center; width: min(22rem, 86vw); }
-  .feature .duo    { justify-self: center; width: min(28rem, 94vw); }
+  .feature .duo    { justify-self: center; width: min(28rem, 100%); }
   .app-hero .lede { margin-left: auto; margin-right: auto; }
   .phone {
     justify-self: center;
@@ -670,6 +665,89 @@ footer a + a { margin-left: .8rem; }
     margin-top: 2.5rem;
   }
 }
+
+/* ---- app page: the four themes ------------------------------------
+   Four phones side by side. Where the browser can tie an animation to the
+   scroll, and motion is welcome, the section is pinned instead: one phone
+   stays in place and each theme is drawn up over the last. */
+
+.feature.themes, .feature.themes:nth-child(even) {
+  display: block;
+  content-visibility: visible;
+}
+.themes .feature-text { text-align: center; }
+.themes .feature-text p { margin-left: auto; margin-right: auto; }
+.theme-set {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1rem, 2.5vw, 2rem);
+  margin: 2.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.theme-set li { text-align: center; }
+.feature .theme-set .phone { width: 100%; margin: 0; border-radius: 1.9rem; }
+.theme-set .phone img { border-radius: 1.35rem; }
+.theme-set span { display: block; margin-top: 1rem; color: var(--leaf-soft); }
+@media (max-width: 48rem) {
+  .theme-set { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-height: 34rem) {
+  @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+    .feature.themes, .feature.themes:nth-child(even) {
+      height: 340vh;
+      padding: 0;
+      view-timeline: --themes block;
+    }
+    .themes-stage {
+      position: sticky;
+      top: 0;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      column-gap: clamp(3rem, 14vw, 13rem);
+      align-items: center;
+      height: 100vh;
+      height: 100svh;
+    }
+    .themes .feature-text { order: 2; text-align: left; }
+    .themes .feature-text p { margin-left: 0; margin-right: 0; }
+    .theme-set { display: grid; grid-template-columns: auto; margin: 0; }
+    .theme-set li { grid-area: 1 / 1; }
+    .feature .theme-set .phone {
+      width: min(17rem, (100svh - 8rem) / 2.2);
+      border-radius: 2.6rem;
+    }
+    .theme-set .phone img { border-radius: 2rem; }
+
+    .theme-set li + li .phone {
+      animation: theme-drawn linear both;
+      animation-timeline: --themes;
+    }
+    .theme-set span {
+      animation: theme-named linear both;
+      animation-timeline: --themes;
+    }
+    .theme-set li:nth-child(2) .phone { animation-range: contain 10% contain 28%; }
+    .theme-set li:nth-child(3) .phone { animation-range: contain 40% contain 58%; }
+    .theme-set li:nth-child(4) .phone { animation-range: contain 70% contain 88%; }
+    .theme-set li:nth-child(1) span { animation-name: theme-named-first; animation-range: contain 0% contain 19%; }
+    .theme-set li:nth-child(2) span { animation-range: contain 19% contain 49%; }
+    .theme-set li:nth-child(3) span { animation-range: contain 49% contain 79%; }
+    .theme-set li:nth-child(4) span { animation-name: theme-named-last; animation-range: contain 79% contain 100%; }
+
+    @media (max-width: 48rem) {
+      .themes-stage { grid-template-columns: minmax(0, 1fr); align-content: center; justify-items: center; row-gap: 1.5rem; }
+      .themes .feature-text { order: 0; text-align: center; }
+      .themes .feature-text p { margin-left: auto; margin-right: auto; }
+      .feature .theme-set .phone { width: min(16rem, 62vw, (100svh - 17rem) / 2.2); }
+    }
+  }
+}
+@keyframes theme-drawn { from { clip-path: inset(100% 0 0 0 round 0 0 2.6rem 2.6rem); } to { clip-path: inset(0 round 2.6rem); } }
+@keyframes theme-named { 0%, 100% { opacity: 0; } 12%, 88% { opacity: 1; } }
+@keyframes theme-named-first { 0%, 80% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes theme-named-last { 0% { opacity: 0; } 20%, 100% { opacity: 1; } }
 
 /* Hub: on a phone the title sits above the opening line. */
 @media (max-width: 34rem) {
@@ -752,7 +830,7 @@ main.doc { max-width: 42rem; padding-top: clamp(2rem, 6vh, 4rem); }
   cursor: pointer;
   padding: .75rem 0;
   color: var(--leaf);
-  list-style-position: outside;
+  list-style-position: inside;
 }
 .doc summary:hover { color: var(--gold); }
 .doc summary:focus-visible { outline: 3px solid var(--kesari); outline-offset: 2px; border-radius: 4px; }
@@ -788,9 +866,6 @@ main.doc { max-width: 42rem; padding-top: clamp(2rem, 6vh, 4rem); }
   .card,
   .closing-leaf,
   .contact,
-  .device-tag {
-    border: 1px solid CanvasText;
-  }
   a:focus-visible,
   .palm a:focus-visible,
   .card:has(.stretch:focus-visible),

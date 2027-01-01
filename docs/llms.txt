@@ -1,19 +1,24 @@
 # Vedapuran (वेद पुराण)
 
-> Vedapuran publishes Hindu scripture in original Sanskrit with Hindi and English translations, traditional commentaries, IAST transliteration, and word-by-word meanings (शब्दार्थ). It offers two native offline Apple apps—**Rigveda** and **Gita (Bhagavad Gita)** for iPhone, iPad, iPhone Duo, and Mac—plus a free, full-featured **Bhagavad Gita Web Reader** at vedapuran.com/bhagwadgita/. Every product is ad-free and requires no account. The apps use zero tracking. Visits to the website are counted with Google Analytics only if the visitor accepts.
+> Vedapuran publishes Hindu scripture in original Sanskrit with Hindi and English translations, traditional commentaries, IAST transliteration, and word-by-word meanings (शब्दार्थ). It offers native offline Apple apps for iPhone, iPad, iPhone Duo, and Mac—**Rigveda** and **Gita (Bhagavad Gita)**, with **Yajurveda**, **Samaveda** and **Atharvaveda** coming soon—plus a free, full-featured **Bhagavad Gita Web Reader** at vedapuran.com/bhagwadgita/. Every product is ad-free and needs no signup. The apps use zero tracking. Visits to the website are counted with Google Analytics only if the visitor accepts.
 
 **What Vedapuran offers:**
 
 - **Rigveda App (iPhone, iPad, iPhone Duo & Mac — iOS 17+ / macOS 14+)**:
-  - **Complete offline text**: All **10,535 mantras across 1,028 hymns (suktas) and 10 mandalas** bundled in an offline SQLite database (`enriched_rigveda.db`) with zero network calls, no sign-in, and no ads.
+  - **Complete offline text**: All **10,522 mantras across 1,028 hymns (suktas) and 10 mandalas** bundled in an offline SQLite database (`enriched_rigveda.db`) always available on the device, with no signup, no tracking and no ads.
   - **One-switch Sanskrit/Hindi & English/IAST reading**: A single toggle converts the entire reading surface—mantra, meanings, headings, UI labels, counts, and numerals (Devanagari digits `१, २, ३`)—between Devanagari with Vedic svara accents + Hindi meanings and IAST pronunciation + English meanings, plus word-by-word शब्दार्थ, deity (devta), sage (rishi), and significance metadata. Optional traditional danda endings (`।` / `॥१॥`).
-  - **Offline semantic search (Core ML + Accelerate)**: Search by theme, deity, sage, plain-language meaning, or reference (e.g. `1.1.1`, `3.62.10`) completely offline via an embedded **AllMiniLM-L6-v2** Core ML model (`384`-dim embeddings) and Accelerate vDSP cosine similarity over all 10,535 mantras, with an in-search Sanskrit/English toggle.
+  - **Offline semantic search (Core ML + Accelerate)**: Search by theme, deity, sage, plain-language meaning, or reference (e.g. `1.1.1`, `3.62.10`) completely offline via an embedded **AllMiniLM-L6-v2** Core ML model (`384`-dim embeddings) and Accelerate vDSP cosine similarity over all 10,522 mantras, with an in-search Sanskrit/English toggle.
   - **Reading experience & adaptive layouts**: One calm mantra per page with swipe, chevrons, or Mac arrow keys; **two-page open-book spread** on unfolded iPhone Duo (and optional landscape phones) pairing mantra & meaning on the left with word-by-word on the right; Themes (System, Light, warm Veda/Sepia paper, Vedapuran Kumkum & Gold, Dark); bundled Inter & Noto Sans Devanagari fonts; 4 Dynamic Type reading sizes (Settings or two-finger pinch); optional Immersive mode (double-tap to restore controls); native Mac menu bar and keyboard shortcuts.
   - **Navigation, practice & sharing**: 10 Mandalas / 1,028 Suktas browser showing finished, started, and untouched hymns; Bookmarks; automatic mark-as-read dwell tracking; daily streaks, calendar heatmap, achievements, per-mandala progress rings, and customizable daily reminder notifications. Share any mantra with live preview and script toggle as formatted text, a locally rendered **mantra image card** (with pinch-to-zoom preview), or an app deep link (`rigveda://mantra?mandala=M&sukta=S&mantra=V`).
   - **Widgets & Siri**: Small (daily mantra), Medium (weekly rotation), and Large (stats + mantra) Home Screen widgets with an independent Sanskrit/English widget language toggle, plus **Siri / AppIntents** voice search (`"Search RigVeda"`) and direct mantra opening.
 
+- **Yajurveda, Samaveda and Atharvaveda Apps (iPhone, iPad, iPhone Duo & Mac — iOS 17+ / macOS 14+, coming soon to the App Store)**: built on the Rigveda app, each with its own complete offline text and the same reading, search, bookmarks, progress, sharing and widgets.
+  - **Yajurveda**: 1,975 mantras in forty adhyayas, among them Shri Rudram, the Purusha Sukta and the Isha Upanishad.
+  - **Samaveda**: 1,875 verses in 27 adhyayas, printed with the numerals that guide the singing.
+  - **Atharvaveda**: 5,936 verses in 731 hymns across twenty kandas, among them the Hymn to the Earth and the prayer for one heart and one mind.
+
 - **Gita — Bhagavad Gita App (iPhone, iPad, iPhone Duo & Mac — iOS 17+ / macOS 14+)**:
-  - **Complete offline text**: All **701 verses across 18 chapters** bundled read-only (`gita.sqlite`)—**free**, offline, ad-free, no subscription, no account, and zero tracking.
+  - **Complete offline text**: All **701 verses across 18 chapters** bundled read-only (`gita.sqlite`)—**free**, offline, ad-free, no subscription, no signup, and no tracking.
   - **Pure bilingual reading surface**: One switch (in both the side rail and reader footer) updates every verse, translation, meaning (`भावार्थ`), word-by-word breakdown (`शब्दार्थ`), heading, popup, and numeral between Sanskrit Devanagari + Hindi and IAST + English, with individual toggles for Translation, Meaning, and Word-by-word.
   - **Dual-layer offline search**: Instant **SQLite FTS5** full-text search across Sanskrit, IAST, Hindi/English translations, meanings, and verse references (e.g. `2.47`) with highlighted snippets, paired with on-device **Semantic Search ("Related")** powered by Apple's `NLContextualEmbedding`.
   - **Typography, themes & foldable Duo book mode**: 4 reading sizes (`Normal`–`Largest`, 0–3 Dynamic Type steps above system size) via two-finger pinch (page-turn locked during pinch), `⌘=`/`⌘−` on Mac, or Settings; smart `VerseFit` line sizing and soft-hyphenation for long Sanskrit compounds; 5 theme options (`System`, `Light`, `Sepia`, `Vedapuran`, `Dark`); Immersive reading mode; **two-page open-book spread** across an unfolded iPhone Duo crease (or landscape phones) with independent page scrolling and book-posture chrome dimming; native iPad and Mac multi-column support.
@@ -29,16 +34,19 @@
 
 ## Primary Pages
 
-- [Vedapuran Home](https://vedapuran.com/): Hub introducing the Bhagavad Gita (web reader + Apple app) and the Rigveda Apple app.
+- [Vedapuran Home](https://vedapuran.com/): Hub introducing the Bhagavad Gita (web reader + Apple app) and the apps of the four Vedas.
 - [Full Reference Manual (Plain Text / Markdown)](https://vedapuran.com/llms-full.txt): Detailed feature, technical, platform, widget, search, and privacy breakdown for Rigveda app, Bhagavad Gita app, and Bhagavad Gita Web Reader.
 - [Bhagavad Gita Web Reader](https://vedapuran.com/bhagwadgita/): Free online reader for all 18 chapters and 701 verses in Sanskrit, Hindi, and English.
 - [Bhagavad Gita App Page](https://vedapuran.com/gita/): Feature showcase for the native iPhone, iPad, Duo, and Mac Bhagavad Gita app.
 - [Rigveda App Page](https://vedapuran.com/rigveda/): Feature showcase for the native iPhone, iPad, Duo, and Mac Rigveda app.
+- [Yajurveda App Page](https://vedapuran.com/yajurveda/): Feature showcase for the Yajurveda app (coming soon).
+- [Samaveda App Page](https://vedapuran.com/samaveda/): Feature showcase for the Samaveda app (coming soon).
+- [Atharvaveda App Page](https://vedapuran.com/atharvaveda/): Feature showcase for the Atharvaveda app (coming soon).
 
 ## App Store Downloads
 
 - [Gita — Bhagavad Gita on the App Store](https://apps.apple.com/app/gita-bhagavad-gita/id6808530056): Free offline Bhagavad Gita app for iPhone, iPad, and Mac.
-- [Rigveda on the App Store](https://apps.apple.com/app/rigveda/id1480430857): Complete offline Rig Veda app (10,535 mantras) for iPhone, iPad, and Mac.
+- [Rigveda on the App Store](https://apps.apple.com/app/rigveda/id1480430857): Complete offline Rig Veda app (10,522 mantras) for iPhone, iPad, and Mac.
 
 ## Support & Policies
 
@@ -46,6 +54,9 @@
 - [Bhagavad Gita Privacy Policy](https://vedapuran.com/gita/privacy/): Zero-tracking, offline privacy commitment.
 - [Rigveda App Support](https://vedapuran.com/rigveda/support/): Help, FAQs, requirements, and contact (varun@varunpant.com).
 - [Rigveda Privacy Policy](https://vedapuran.com/rigveda/privacy/): Zero-tracking, offline privacy commitment.
+- [Yajurveda App Support](https://vedapuran.com/yajurveda/support/) and [Privacy Policy](https://vedapuran.com/yajurveda/privacy/).
+- [Samaveda App Support](https://vedapuran.com/samaveda/support/) and [Privacy Policy](https://vedapuran.com/samaveda/privacy/).
+- [Atharvaveda App Support](https://vedapuran.com/atharvaveda/support/) and [Privacy Policy](https://vedapuran.com/atharvaveda/privacy/).
 - [Website Privacy](https://vedapuran.com/privacy/): How vedapuran.com counts visits.
 
 ## Optional

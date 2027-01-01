@@ -1,12 +1,12 @@
 # Vedapuran (वेद पुराण) — Complete Apps & Web Reader Reference
 
-> Canonical capability and product reference for Vedapuran (https://vedapuran.com/): two native offline Apple apps—**Rigveda** and **Gita (Bhagavad Gita)** for iPhone, iPad, iPhone Duo, and Mac—and the free **Bhagavad Gita Web Reader**.
+> Canonical capability and product reference for Vedapuran (https://vedapuran.com/): native offline Apple apps for iPhone, iPad, iPhone Duo, and Mac—**Rigveda** and **Gita (Bhagavad Gita)**, with **Yajurveda**, **Samaveda** and **Atharvaveda** coming soon—and the free **Bhagavad Gita Web Reader**.
 
 - Website Hub: https://vedapuran.com/
 - LLM Index: https://vedapuran.com/llms.txt
 - Contact & Developer: Varun Pant (varun@varunpant.com)
 - Languages: Sanskrit (Devanagari & IAST transliteration), Hindi (Devanagari), English
-- Privacy & Access: No accounts and no ads. The apps use zero tracking. Visits to the website are counted with Google Analytics only if the visitor accepts. Both apps ship their complete scripture and search indexes offline; the web reader stores all preferences, bookmarks, and progress strictly in browser `localStorage`.
+- Privacy & Access: No signup and no ads. The apps use zero tracking. Visits to the website are counted with Google Analytics only if the visitor accepts. The apps ship their complete scripture and search indexes offline; the web reader stores all preferences, bookmarks, and progress strictly in browser `localStorage`.
 
 ---
 
@@ -20,14 +20,14 @@
 - **URL Scheme / Deep Links**: `rigveda://mantra?mandala=<1..10>&sukta=<1..N>&mantra=<1..M>`
 
 ### Scripture Scope & Reading Model
-- **Complete corpus offline**: All **10,535 mantras across 1,028 hymns (suktas) and 10 mandalas** ship inside the bundled SQLite database (`enriched_rigveda.db`) — works on flights, in temples, or anywhere without internet.
+- **Complete corpus offline**: All **10,522 mantras across 1,028 hymns (suktas) and 10 mandalas** ship inside the bundled SQLite database (`enriched_rigveda.db`) and are available without an internet connection.
 - **One mantra per page**: Calm, uncluttered page-by-page reading with horizontal swipe, bottom chevrons, or Mac arrow keys; remembers and reopens at your exact last mantra.
 - **One-switch bilingual surface**: Toggling Sanskrit vs. English updates the entire reading experience—mantra text, translations, word-by-word glosses, UI headings, counts, and numerals (Devanagari digits `१, २, ३` in Sanskrit mode):
   - *Sanskrit mode*: Devanagari text with Vedic svara accents, optional traditional verse endings (`।` and `॥१॥`), Hindi meaning, Hindi word-by-word (`शब्दार्थ`), significance, deity (`देवता`), and sage (`ऋषि`).
   - *English mode*: IAST Roman pronunciation transliteration, English meaning, English word-by-word breakdown, significance, deity, and rishi metadata.
 
 ### Offline On-Device Semantic Search & Siri
-- **Fully offline vector search**: Bundles `AllMiniLM-L6-v2` (Core ML, `384`-dim embeddings) + pre-computed vectors for all 10,535 mantras, ranked via `Accelerate` vDSP cosine similarity (~5 ms on A12+).
+- **Fully offline vector search**: Bundles `AllMiniLM-L6-v2` (Core ML, `384`-dim embeddings) + pre-computed vectors for all 10,522 mantras, ranked via `Accelerate` vDSP cosine similarity (~5 ms on A12+).
 - **Query flexibly**: Search by meaning, theme, deity, sage, or direct reference (`1.1.1`, `3.62.10`), and switch search result presentation between Sanskrit and English inline.
 - **Siri & Shortcuts (`AppIntents`)**: Ask Siri to `"Search RigVeda"` (`SearchMantraIntent`, powered by the same offline vector engine and returning top spoken matches) or jump straight into a mantra (`OpenMantraIntent`).
 
@@ -112,3 +112,13 @@
 - **5-Second Visibility-Aware Progress Tracker**: Animates a circular progress ring while the tab is visible and automatically marks a verse read after 5 seconds (with manual mark/undo toggle and a safe two-tap reset), updating header, drawer, and chapter progress rings—plus a **"Continue reading"** resume banner returning to your last visited verse.
 - **Bookmarks**: Save and remove verses locally in `localStorage` (sorted in book order with shloka/IAST snippets and count badge).
 - **Gestures, Keyboard & Auto-Hide Chrome**: Horizontal touch swipe between previous/next verses, `ArrowLeft` / `ArrowRight` keyboard turning, `Escape` to close drawers/panels, and automatic chrome fade after 2 minutes of inactivity for distraction-free reading.
+
+---
+
+## 4. Yajurveda, Samaveda and Atharvaveda Apps (coming soon to the App Store)
+
+Built on the Rigveda app, with the same reading, search, bookmarks, progress, sharing, themes and widgets. Requirements: iOS 17.0+, iPadOS 17.0+, or macOS 14.0+.
+
+- **Yajurveda** (https://vedapuran.com/yajurveda/): 1,975 mantras of the Shukla Yajurveda in 40 adhyayas, among them Shri Rudram, the Purusha Sukta and the Isha Upanishad.
+- **Samaveda** (https://vedapuran.com/samaveda/): 1,875 verses of the Kauthuma Samhita in 27 adhyayas and 466 hymns, printed with the numerals that guide the singing.
+- **Atharvaveda** (https://vedapuran.com/atharvaveda/): 5,936 verses in 731 hymns and 20 kandas.

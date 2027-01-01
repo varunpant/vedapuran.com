@@ -58,7 +58,7 @@
 
   const supportsPopover = Object.hasOwn(HTMLElement.prototype, 'popover');
   const banner = make('section', { className: 'cookies' },
-    make('p', {}, 'Can we use Google Analytics cookies to count visits? ', make('a', { href: '/privacy/' }, 'Privacy')),
+    make('p', {}, 'May we use Google Analytics cookies to count visits? ', make('a', { href: '/privacy/' }, 'Privacy')),
     make('div', {}, make('button', { type: 'button', value: 'no' }, 'Decline'), make('button', { type: 'button', value: 'yes' }, 'Accept')),
   );
   banner.setAttribute('aria-label', 'Cookies');
