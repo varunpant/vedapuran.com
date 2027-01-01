@@ -42,9 +42,9 @@
 
 ## Support & Policies
 
-- [Bhagavad Gita App Support](https://vedapuran.com/gita/support/): Help, FAQs, requirements, and contact (varun@varunpant.com).
+- [Bhagavad Gita App Support](https://vedapuran.com/gita/support/): Help, FAQs, requirements, and contact (contact@vedapuran.com).
 - [Bhagavad Gita Privacy Policy](https://vedapuran.com/gita/privacy/): Zero-tracking, offline privacy commitment.
-- [Rigveda App Support](https://vedapuran.com/rigveda/support/): Help, FAQs, requirements, and contact (varun@varunpant.com).
+- [Rigveda App Support](https://vedapuran.com/rigveda/support/): Help, FAQs, requirements, and contact (contact@vedapuran.com).
 - [Rigveda Privacy Policy](https://vedapuran.com/rigveda/privacy/): Zero-tracking, offline privacy commitment.
 - [Website Privacy](https://vedapuran.com/privacy/): How vedapuran.com counts visits.
 

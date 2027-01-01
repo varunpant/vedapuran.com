@@ -4,7 +4,7 @@
 
 - Website Hub: https://vedapuran.com/
 - LLM Index: https://vedapuran.com/llms.txt
-- Contact & Developer: Varun Pant (varun@varunpant.com)
+- Contact: contact@vedapuran.com
 - Languages: Sanskrit (Devanagari & IAST transliteration), Hindi (Devanagari), English
 - Privacy & Access: No signup and no ads. The apps use zero tracking. Visits to the website are counted with Google Analytics only if the visitor accepts. The apps ship their complete scripture and search indexes offline; the web reader stores all preferences, bookmarks, and progress strictly in browser `localStorage`.
 

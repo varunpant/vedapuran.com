@@ -7,8 +7,8 @@ and root Vedapuran site cards.
 
 Reads directly from Hugo's content/chapter-*/sutra-*.md (no sqlite needed).
 Run:
-    /Users/varunpant/Github/APPS/RigVeda/.venv/bin/python bhagwadgita/tools/make_og_images.py
-    /Users/varunpant/Github/APPS/RigVeda/.venv/bin/python bhagwadgita/tools/make_og_images.py --sample
+    ../RigVeda/.venv/bin/python bhagwadgita/tools/make_og_images.py
+    ../RigVeda/.venv/bin/python bhagwadgita/tools/make_og_images.py --sample
 """
 
 import glob
@@ -47,8 +47,8 @@ GOLD_MID = (224, 176, 78)
 CREAM = (246, 232, 200)
 CREAM_SOFT = (218, 194, 148)
 
-HALANT_SEMI = "/Users/varunpant/Github/APPS/RigVeda/appstore/store-template/assets/Halant-SemiBold.ttf"
-HALANT_REG = "/Users/varunpant/Github/APPS/RigVeda/appstore/store-template/assets/Halant-Regular.ttf"
+HALANT_SEMI = os.path.expanduser("~/Github/APPS/RigVeda/appstore/store-template/assets/Halant-SemiBold.ttf")
+HALANT_REG = os.path.expanduser("~/Github/APPS/RigVeda/appstore/store-template/assets/Halant-Regular.ttf")
 DEVA_BOLD = HALANT_SEMI if os.path.exists(HALANT_SEMI) else "/System/Library/Fonts/Supplemental/DevanagariMT.ttc"
 DEVA_REG = HALANT_REG if os.path.exists(HALANT_REG) else "/System/Library/Fonts/Supplemental/DevanagariMT.ttc"
 LATIN_REG = "/System/Library/Fonts/Supplemental/Georgia.ttf"
