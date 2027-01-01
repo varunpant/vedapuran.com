@@ -44,6 +44,9 @@ visitor accepts Google Analytics.
 - **Sitemap:** run `python3 tools/make_sitemap.py` after adding or changing a
   page. It writes `src/sitemap.xml` with dates from git. The Gita site makes its
   own (`layouts/sitemap.xml`).
+- **Structured data:** run `python3 tools/make_structured_data.py` after changing a
+  question on a support page or adding an app page. It writes the breadcrumbs, and
+  the questions and answers as the page words them.
 - **404.html** is served at any missing path, so its URLs are root-absolute.
 - **Rigveda page** (`rigveda/index.html`) is the app's marketing page, written
   for **version 2.0** (the SwiftUI rebuild: iPhone, iPad and Mac, iOS 17+).
@@ -82,11 +85,10 @@ visitor accepts Google Analytics.
   `docs/` and push only after that.
 - **Silent features:** the flower that marks a mantra also found in the Rig Veda
   is never mentioned on the site.
-- `rigveda/support.html` is the App Store support page: contact (the address the
-  privacy policy already publishes), common questions, requirements. Its
-  answers and its iOS 15.5 requirement still describe **1.x**: update both
-  when 2.0 ships (side rail instead of a bottom toolbar, iOS 17). `privacy.html` still has its
-  original styling.
+- `rigveda/support.html` and `rigveda/privacy.html` only redirect to the
+  `support/` and `privacy/` folders: old App Store links still use them.
+- **Contact:** the public address is contact@vedapuran.com on every page. Never
+  put a personal name or address on the site.
 
 ---
 
